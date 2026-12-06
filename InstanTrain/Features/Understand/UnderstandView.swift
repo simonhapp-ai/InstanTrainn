@@ -10,6 +10,7 @@ struct UnderstandView: View {
     @State private var question = ""
     @State private var askedQuestion: AskedQuestion?
     @State private var editing: MuscleGroup?
+    @State private var path = NavigationPath()
     @Environment(AppModel.self) private var model
 
     private var previewZone: BodyZone? {
@@ -28,7 +29,7 @@ struct UnderstandView: View {
         let _ = session.store.revision
         let stats = WeekStats.compute(repository: session.workoutRepository, catalog: workout.catalog)
 
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Card {
@@ -106,6 +107,10 @@ struct UnderstandView: View {
             .onAppear {
                 if let muscle = model.bodyMapPreview?.muscle { selected = DetailMuscle(rawValue: muscle) }
                 if model.bodyMapPreview?.edit == true { editing = selected?.group }
+                if let slug = model.articlePreview, let article = ArticleLibrary.bundled.first(where: { $0.slug == slug }) {
+                    model.articlePreview = nil
+                    path.append(article)
+                }
             }
             #endif
         }

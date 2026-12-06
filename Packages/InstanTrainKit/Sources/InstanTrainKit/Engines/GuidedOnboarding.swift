@@ -26,7 +26,7 @@ public enum OnboardingQuestion: String, CaseIterable, Sendable, Hashable, Identi
         case .goal: "Welchen Sport machst du und was willst du erreichen? Gibt es ein Wunschgewicht oder einen Bereich, der dir wichtig ist?"
         case .experience: "Seit wann trainierst du, wo – und wie teilst du dein Training auf?"
         case .schedule: "Wie oft pro Woche und wie lange willst du trainieren? Was hast du zuhause?"
-        case .strength: "Welche Gewichte schaffst du? Zum Beispiel Bankdrücken, Kniebeuge, Kreuzheben – und wie viele Klimmzüge?"
+        case .strength: "Welche Gewichte schaffst du? Zum Beispiel Bankdrücken, Kniebeuge, Kreuzheben, Schulterdrücken, Curls – und wie viele Klimmzüge?"
         case .endurance: "Wie schnell läufst du 5 km, wie viele Liegestütze schaffst du am Stück und wie lange hältst du den Unterarmstütz?"
         case .limits: "Gibt es Schmerzen oder Verletzungen, auf die wir achten sollen?"
         }
@@ -38,7 +38,7 @@ public enum OnboardingQuestion: String, CaseIterable, Sendable, Hashable, Identi
         case .goal: "„Krafttraining und Laufen, Muskeln aufbauen, vor allem Oberkörper, Ziel 85 Kilo“"
         case .experience: "„Seit zwei Jahren im Gym, Push Pull Beine“"
         case .schedule: "„Dreimal die Woche, eine Stunde. Zuhause Kurzhanteln“"
-        case .strength: "„Bankdrücken 80 Kilo mal 5, Kniebeuge 100 mal 5, 8 Klimmzüge“"
+        case .strength: "„Bankdrücken 80 Kilo mal 5, Schulterdrücken 40 mal 8, Curls 30 mal 10, 8 Klimmzüge“"
         case .endurance: "„5 Kilometer in 25 Minuten, 30 Liegestütze, eine Minute Plank“"
         case .limits: "„Meine Schulter zwickt manchmal“ – oder „Nein, alles gut“"
         }

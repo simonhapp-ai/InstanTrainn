@@ -161,7 +161,7 @@ public struct StrengthProfile: Hashable, Sendable {
     /// A working weight for `reps` reps with ~2 reps in reserve, rounded down to the exercise's step.
     public func workingWeight(for exercise: ExerciseDefinition, reps: Int, repsInReserve: Int = 2) -> Double? {
         guard let oneRepMax = estimatedOneRepMax(for: exercise), reps > 0 else { return nil }
-        let raw = WorkoutMath.weight(forOneRepMax: oneRepMax, reps: reps + repsInReserve)
+        let raw = WorkoutMath.weight(forOneRepMax: oneRepMax, reps: reps + repsInReserve, repScale: exercise.repScale)
         return max(exercise.minimumLoad, WorkoutMath.roundDownToStep(raw, step: exercise.weightStep))
     }
 
@@ -174,7 +174,7 @@ public struct StrengthProfile: Hashable, Sendable {
     }
 
     public static func rangeWeight(oneRepMax: Double, exercise: ExerciseDefinition) -> Double {
-        let raw = WorkoutMath.weight(forOneRepMax: oneRepMax, reps: workingRange.upperBound)
+        let raw = WorkoutMath.weight(forOneRepMax: oneRepMax, reps: workingRange.upperBound, repScale: exercise.repScale)
         return max(exercise.minimumLoad, WorkoutMath.roundDownToStep(raw, step: exercise.weightStep))
     }
 
@@ -182,7 +182,7 @@ public struct StrengthProfile: Hashable, Sendable {
     /// the smallest dumbbell and see how it goes).
     public func startsAtMinimum(_ exercise: ExerciseDefinition) -> Bool {
         guard let oneRepMax = estimatedOneRepMax(for: exercise) else { return false }
-        return WorkoutMath.weight(forOneRepMax: oneRepMax, reps: Self.workingRange.upperBound) < exercise.minimumLoad
+        return WorkoutMath.weight(forOneRepMax: oneRepMax, reps: Self.workingRange.upperBound, repScale: exercise.repScale) < exercise.minimumLoad
     }
 
     /// Target reps (or seconds) for body-weight and hold exercises from the endurance values.
@@ -301,7 +301,7 @@ public enum StrengthProfileBuilder {
                   exercise.unitType == .weightReps, exercise.loadType == .total || exercise.loadType == .perHand,
                   reps > 0, reps <= 15, weight > 0 else { return nil }
             let effective = min(WorkoutMath.maxRepsForEstimate, reps + max(0, min(rir ?? 0, 5)))
-            let total = WorkoutMath.estimatedOneRepMax(weight: weight, reps: effective) * exercise.loadType.totalLoadMultiplier
+            let total = WorkoutMath.estimatedOneRepMax(weight: weight, reps: effective, repScale: exercise.repScale) * exercise.loadType.totalLoadMultiplier
             return total / relative
         }
 

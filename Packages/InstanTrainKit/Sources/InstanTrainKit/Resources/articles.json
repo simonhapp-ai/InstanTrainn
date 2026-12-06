@@ -31,29 +31,29 @@
     "id": "A1000000-0000-4000-8000-000000000003",
     "slug": "rir-intensitaet",
     "title": "RIR: Wie nah ans Muskelversagen?",
-    "summary": "Reps in Reserve helfen dir, hart genug zu trainieren, ohne dich zu zerstören.",
-    "body": "> Beende die meisten Sätze mit 1–3 Wiederholungen im Tank.\n\n**RIR** (Reps in Reserve) beschreibt, wie viele saubere Wiederholungen du am Satzende noch geschafft hättest. RIR 2 heißt: Zwei wären noch gegangen.\n\n::: visual rir\n\n### Empfehlung\n- **Grundübungen** (Kniebeuge, Bankdrücken, Kreuzheben): RIR 1–3. Die Technik bleibt sauber, das Verletzungsrisiko klein.\n- **Isolationsübungen** (Curls, Seitheben, Beinstrecker): RIR 0–2. Hier ist Muskelversagen unkritisch.\n- Ganz ans Versagen musst du nicht: Sätze mit RIR 1–2 bauen fast gleich viel Muskeln auf und kosten weniger Erholung.\n\n### So lernst du es\nSchätze nach jedem Satz deine RIR. Liegst du regelmäßig bei 4 oder mehr, ist das Gewicht zu leicht – die doppelte Progression erhöht es dann automatisch.",
+    "summary": "Wie nah ans Muskelversagen? Für Muskeln näher, für Kraft fast egal – das zeigt eine Meta-Regression von 2024.",
+    "body": "> Beende die meisten Sätze mit 1–3 Wiederholungen im Tank. Willst du Muskeln, geh bei Isolation ruhig näher ran.\n\n**RIR** (Reps in Reserve) beschreibt, wie viele saubere Wiederholungen du am Satzende noch geschafft hättest. RIR 2 heißt: Zwei wären noch gegangen.\n\n::: visual rir\n\n### Was die Studien sagen\nRobinson et al. haben 2024 alle Studien zur Nähe am Muskelversagen zusammen ausgewertet – und dabei RIR als fließenden Wert betrachtet statt nur „Versagen ja/nein“:\n\n::: visual failure-curve\n\n- **Muskelaufbau** wird besser, je näher du ans Versagen gehst. Sätze mit 5+ RIR sind deutlich weniger wirksam.\n- **Kraft** steigt über einen weiten RIR-Bereich praktisch gleich. Für Kraft musst du nicht ans Limit.\n- Die ACSM-Empfehlung 2026 bestätigt: Echtes Muskelversagen ist für die meisten **kein Muss**.\n\n### Empfehlung nach Ziel\n- **Muskelaufbau:** Grundübungen RIR 1–3, Isolation RIR 0–2.\n- **Maximalkraft:** schwere Sätze mit RIR 2–3 – du bleibst frisch für mehr gute Sätze.\n- **Fit bleiben:** RIR 2–4 reicht, Hauptsache regelmäßig.\n\n### So lernst du es\nDie meisten unterschätzen anfangs, wie viel noch geht – besonders bei vielen Wiederholungen. Schätze nach jedem Satz deine RIR; die App fragt bei neuen Übungen „0 · 1–2 · 3+ hätte ich noch geschafft“ und lernt daraus.\n\n### Quellen\n- Robinson ZP et al. (2024): Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy – A Series of Meta-Regressions. Sports Medicine 54(9).\n- Refalo MC et al. (2023): Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy – A Systematic Review with Meta-analysis. Sports Medicine 53.\n- ACSM Position Stand 2026 (Medicine & Science in Sports & Exercise).",
     "tags": [
       "progression",
       "intensität",
       "training"
     ],
     "muscle_groups": [],
-    "reading_minutes": 2
+    "reading_minutes": 3
   },
   {
     "id": "A1000000-0000-4000-8000-000000000011",
     "slug": "wochenvolumen",
     "title": "Wie viele Sätze pro Woche?",
-    "summary": "Rund 10–16 harte Sätze pro Muskel und Woche – verteilt auf mindestens zwei Tage.",
-    "body": "> Zähl harte Sätze pro Muskel und Woche – nicht Übungen und nicht Stunden.\n\nDas **Wochenvolumen** ist die Zahl harter Sätze (RIR 0–3), die ein Muskel pro Woche bekommt. Mehr Sätze bringen mehr Wachstum – bis zu einem Punkt, ab dem nur noch die Erholung leidet.\n\n::: visual weekly-volume\n\n### Richtwerte\n- **Einsteiger:** 6–10 Sätze pro Muskel und Woche reichen völlig.\n- **Fortgeschrittene:** 10–14 Sätze.\n- **Erfahrene:** 12–16 Sätze, mehr nur gezielt für einzelne Muskeln.\n- Verteile sie auf **mindestens zwei Tage**: Zweimal pro Woche wirkt besser als alles an einem Tag.\n\n### Wie die App zählt\nEin Satz zählt voll für den Hauptmuskel und halb für mithelfende Muskeln: Bankdrücken ist 1 Satz Brust, ½ Trizeps und ½ Schulter. So wird dein Volumen nicht doppelt gezählt. Dein Plan hält diese Bereiche automatisch ein.",
+    "summary": "Wie viele harte Sätze pro Muskel – und ab wann mehr nichts mehr bringt. Stand: ACSM 2026.",
+    "body": "> Zähl harte Sätze pro Muskel und Woche – ab etwa 10 wächst du gut, über 18–20 bringt jeder weitere Satz kaum noch etwas.\n\nDas **Wochenvolumen** ist die Zahl harter Sätze (1–3 Wiederholungen vor dem Muskelversagen), die ein Muskel pro Woche bekommt. Es ist der stärkste Hebel für Muskelaufbau, den du selbst steuern kannst.\n\n::: visual weekly-volume\n\n### Was die Studien sagen\n- Die neue **Empfehlung des American College of Sports Medicine (2026)** wertet 137 Übersichtsarbeiten mit über 30 000 Teilnehmenden aus: Für Muskelaufbau sind **mindestens etwa 10 Sätze pro Muskel und Woche** sinnvoll.\n- Eine große Meta-Regression (Pelland et al.) zeigt: Mehr Sätze bringen mehr – aber mit **abnehmendem Ertrag**. Der zehnte Satz bringt weniger als der zweite, ab rund 18–20 Sätzen ist der Zusatznutzen klein.\n- Für **Maximalkraft** zählt Volumen weniger: Schon 2–3 schwere Sätze pro Übung, zweimal pro Woche, bringen den Großteil.\n\n### Richtwerte in der App\n- **Neu dabei:** 6–10 Sätze – am Anfang wächst du auch mit wenig.\n- **Unter 1 Jahr:** 8–12 Sätze.\n- **1–3 Jahre:** 10–16 Sätze.\n- **Über 3 Jahre:** 12–18 Sätze, mehr nur gezielt für einzelne Muskeln.\n- Verteile sie auf **mindestens zwei Tage** pro Woche.\n\n### Wie die App zählt\nEin Satz zählt voll für den Hauptmuskel und halb für mithelfende Muskeln: Bankdrücken ist 1 Satz Brust, ½ Trizeps und ½ Schulter. Genau diese „fraktionale“ Zählung hat in der Meta-Regression die Daten am besten erklärt. Tipp auf das **?** neben „Deine Woche“ im Plan, um deine Zahlen zu sehen.\n\n### Quellen\n- ACSM Position Stand 2026: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults – An Overview of Reviews. Medicine & Science in Sports & Exercise.\n- Pelland JC et al. (2024, Preprint SportRxiv; Sports Medicine): The Resistance Training Dose-Response – Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gain.",
     "tags": [
       "hypertrophie",
       "volumen",
       "training"
     ],
     "muscle_groups": [],
-    "reading_minutes": 2
+    "reading_minutes": 3
   },
   {
     "id": "A1000000-0000-4000-8000-000000000004",
@@ -179,5 +179,36 @@
     ],
     "muscle_groups": [],
     "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000013",
+    "slug": "1rm-schaetzung",
+    "title": "Wie genau ist dein geschätztes Maximum?",
+    "summary": "Aus einem Satz das 1RM schätzen – wie gut das klappt und warum die Beinpresse anders rechnet.",
+    "body": "> Aus 3–10 Wiederholungen schätzt die App dein Maximum meist auf wenige Prozent genau. Je mehr Wiederholungen, desto ungenauer.\n\nDein **1RM** ist das Gewicht, das du genau einmal schaffst. Niemand muss das testen: Aus einem harten Satz lässt es sich gut schätzen. Die App nutzt dafür die bewährten Formeln von Brzycki (bis 10 Wdh.) und Epley (darüber).\n\n::: visual reps-percent\n\n### Was die Studien sagen\n- Eine Meta-Regression mit **952 Tests aus 269 Studien** (Nuzzo et al. 2024) zeigt: Bei 80 % deines Maximums schaffen die meisten etwa **8 Wiederholungen beim Bankdrücken – aber rund 13 an der Beinpresse**.\n- Geschlecht, Alter und Trainingserfahrung ändern diesen Zusammenhang kaum. Die **Übung** ist der größte Faktor.\n- Über ~15 Wiederholungen wird jede Schätzung unsicher. Die App zählt deshalb höchstens 15.\n\n### Was die App daraus macht\n- An der **Beinpresse** zählen deine Wiederholungen weniger stark: 200 kg × 13 ergibt ≈ 250 kg statt 290 kg. So werden Startgewichte für verwandte Übungen nicht zu schwer.\n- **Wiederholungen im Tank** zählen mit: 80 kg × 8 mit „2 wären noch gegangen“ wird wie ein 10er-Maximum gerechnet.\n- Dein eigenes Training gewinnt immer: Sobald du die Übung loggst, ersetzt dein echter Satz jede Schätzung.\n\n### Quellen\n- Nuzzo JL et al. (2024): Maximal Number of Repetitions at Percentages of the One Repetition Maximum – A Meta-Regression and Moderator Analysis of Sex, Age, Training Status, and Exercise. Sports Medicine 54(2): 303–321.\n- Schoenfeld BJ et al. (2021): Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance – A Re-Examination of the Repetition Continuum. Sports 9(2): 32.",
+    "tags": [
+      "kraft",
+      "grundlagen",
+      "1rm",
+      "progression"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 3
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000014",
+    "slug": "acsm-2026-empfehlungen",
+    "title": "Was die Forschung 2026 empfiehlt",
+    "summary": "Was 137 Übersichtsarbeiten über Kraft, Muskelaufbau und Power sagen – und wie dein Plan das umsetzt.",
+    "body": "> Jeden großen Muskel zweimal pro Woche, das Ziel bestimmt Gewicht und Sätze – der Rest ist Geschmack.\n\nDas **American College of Sports Medicine** hat 2026 seine Empfehlung zum Krafttraining erneuert – die erste seit 2009. Grundlage sind 137 Übersichtsarbeiten mit über 30 000 Menschen.\n\n::: visual goal-dose\n\n### Für jedes Ziel\n- **Basis für alle:** alle großen Muskelgruppen an **mindestens 2 Tagen pro Woche**.\n- **Kraft:** schwer – etwa **80 % des Maximums** und mehr, also rund 4–8 Wiederholungen, **2–3 Sätze** pro Übung, wichtige Übungen zuerst.\n- **Muskelaufbau:** vor allem genug Volumen – **etwa 10 Sätze pro Muskel und Woche** und mehr; das Gewicht darf leicht oder schwer sein, solange der Satz hart ist.\n- **Power/Schnellkraft:** mittlere Lasten (30–70 %), so schnell wie möglich hochdrücken.\n\n### Was weniger wichtig ist als gedacht\n- Training **bis zum Muskelversagen** – kein Muss.\n- **Maschine oder Hantel** – beides funktioniert.\n- **Komplizierte Periodisierung** – für die meisten kein spürbarer Vorteil.\n- Zuhause mit Bändern oder Körpergewicht trainieren – wirkt ebenfalls.\n\n### So setzt dein Plan das um\nDein Ziel steuert die Wiederholungen (Kraft 4–6 bei den Hauptübungen, Muskelaufbau 6–12, Ausdauer 12–15), die Zahl der Tage sorgt für zweimal pro Woche pro Muskel, und das Wochenvolumen bleibt im Richtwert für deine Erfahrung. Tippe im Plan auf das **?**, um das für deinen Plan zu sehen.\n\n### Quellen\n- ACSM Position Stand 2026: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults – An Overview of Reviews. Medicine & Science in Sports & Exercise.\n- Currier BS et al. (2023): Resistance training prescription for muscle strength and hypertrophy in healthy adults – a systematic review and Bayesian network meta-analysis. British Journal of Sports Medicine 57(18).",
+    "tags": [
+      "grundlagen",
+      "training",
+      "kraft",
+      "hypertrophie",
+      "plan"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 3
   }
 ]

@@ -174,6 +174,9 @@ struct ArticleVisualView: View {
         case .proteinTiming: ProteinTimingBars()
         case .energyBalance: EnergyBalanceBars()
         case .cardioZones: CardioZonesBar()
+        case .failureCurve: FailureCurve()
+        case .repsPercent: RepsPercentChart()
+        case .goalDose: GoalDoseTiles()
         }
     }
 }
@@ -318,28 +321,122 @@ private struct WeeklyVolumeScale: View {
     var body: some View {
         DiagramTitle(title: "Sätze pro Muskel und Woche", caption: "Zieh den Regler: Wo liegt deine Woche?")
         Chart {
-            RectangleMark(xStart: .value("von", 0), xEnd: .value("bis", 6), y: .value("Zone", "Woche"))
-                .foregroundStyle(Theme.ink.opacity(0.25))
-            RectangleMark(xStart: .value("von", 6), xEnd: .value("bis", 16), y: .value("Zone", "Woche"))
-                .foregroundStyle(Theme.accent.opacity(0.8))
-            RectangleMark(xStart: .value("von", 16), xEnd: .value("bis", 24), y: .value("Zone", "Woche"))
-                .foregroundStyle(Theme.negative.opacity(0.35))
-            RuleMark(x: .value("Sätze", sets)).foregroundStyle(Theme.ink).lineStyle(StrokeStyle(lineWidth: 3))
+            ForEach(Array(stride(from: 0.0, through: 24, by: 0.5)), id: \.self) { x in
+                LineMark(x: .value("Sätze", x), y: .value("Wachstum", Self.gain(x)))
+                    .foregroundStyle(Theme.accent).interpolationMethod(.monotone)
+            }
+            RectangleMark(xStart: .value("von", 10), xEnd: .value("bis", 20), yStart: .value("", 0), yEnd: .value("", 1))
+                .foregroundStyle(Theme.positive.opacity(0.12))
+            PointMark(x: .value("Sätze", sets), y: .value("Wachstum", Self.gain(sets)))
+                .foregroundStyle(Theme.ink).symbolSize(120)
         }
         .chartXScale(domain: 0...24)
+        .chartYScale(domain: 0...1)
         .chartYAxis(.hidden)
-        .chartXAxis { AxisMarks(values: [0, 6, 10, 16, 24]) { AxisValueLabel() } }
-        .frame(height: 60)
+        .chartXAxis { AxisMarks(values: [0, 6, 10, 16, 20, 24]) { AxisValueLabel() } }
+        .frame(height: 130)
+        .accessibilityLabel("Kurve: Wachstum steigt mit den Sätzen und flacht ab etwa 18 bis 20 Sätzen ab")
         Slider(value: $sets, in: 0...24, step: 1).tint(Theme.accent).accessibilityLabel("Sätze pro Woche")
         Text(text).font(.footnote).foregroundStyle(.secondary)
     }
 
+    /// Diminishing returns (shape after Pelland et al.; illustrative, not a fitted value).
+    static func gain(_ sets: Double) -> Double { 1 - exp(-sets / 8) }
+
     private var text: String {
+        let share = Int((Self.gain(sets) / Self.gain(24) * 100).rounded())
         switch Int(sets) {
-        case ..<6: "\(Int(sets)) Sätze: eher Erhalt als Aufbau."
-        case 6..<10: "\(Int(sets)) Sätze: genug für Einsteiger."
-        case 10...16: "\(Int(sets)) Sätze: der Bereich für Fortgeschrittene."
-        default: "\(Int(sets)) Sätze: mehr bringt kaum mehr – die Erholung leidet."
+        case ..<6: return "\(Int(sets)) Sätze: eher Erhalt als Aufbau."
+        case 6..<10: return "\(Int(sets)) Sätze: genug für Einsteiger (≈ \(share) % des Möglichen)."
+        case 10...20: return "\(Int(sets)) Sätze: der empfohlene Bereich (≈ \(share) %)."
+        default: return "\(Int(sets)) Sätze: kaum mehr Wachstum (≈ \(share) %) – aber deutlich mehr Erholung nötig."
+        }
+    }
+}
+
+/// Robinson et al. 2024: hypertrophy improves closer to failure, strength is flat.
+private struct FailureCurve: View {
+    var body: some View {
+        DiagramTitle(title: "Nähe zum Muskelversagen", caption: "Je weniger im Tank, desto mehr Muskelwachstum – Kraft bleibt fast gleich.")
+        Chart {
+            ForEach(0...8, id: \.self) { rir in
+                LineMark(x: .value("RIR", rir), y: .value("Effekt", 1 - Double(rir) * 0.085), series: .value("Ziel", "Muskelaufbau"))
+                    .foregroundStyle(by: .value("Ziel", "Muskelaufbau"))
+                LineMark(x: .value("RIR", rir), y: .value("Effekt", 0.82 - Double(rir) * 0.012), series: .value("Ziel", "Kraft"))
+                    .foregroundStyle(by: .value("Ziel", "Kraft"))
+                    .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
+            }
+        }
+        .chartForegroundStyleScale(["Muskelaufbau": Theme.accent, "Kraft": Theme.training])
+        .chartXScale(domain: .automatic(includesZero: true, reversed: true))
+        .chartYAxis(.hidden)
+        .chartXAxisLabel("Wiederholungen im Tank (RIR)")
+        .frame(height: 150)
+        .accessibilityLabel("Muskelaufbau steigt, je näher am Versagen. Kraft bleibt über alle RIR-Werte etwa gleich.")
+        Text("Vereinfachte Darstellung der Meta-Regression – die Richtung ist belegt, die genaue Steigung noch nicht.")
+            .font(.caption2).foregroundStyle(.secondary)
+    }
+}
+
+/// Nuzzo et al. 2024: reps at %1RM – bench press vs. leg press.
+private struct RepsPercentChart: View {
+    @State private var percent = 80.0
+
+    var body: some View {
+        DiagramTitle(title: "Wiederholungen bei % vom Maximum", caption: "Dieselbe Last, andere Übung – andere Wiederholungen.")
+        Chart {
+            ForEach(Array(stride(from: 60, through: 100, by: 2)), id: \.self) { p in
+                LineMark(x: .value("%", p), y: .value("Wdh.", Self.reps(percent: Double(p), scale: 1)), series: .value("Übung", "Bankdrücken"))
+                    .foregroundStyle(by: .value("Übung", "Bankdrücken"))
+                LineMark(x: .value("%", p), y: .value("Wdh.", Self.reps(percent: Double(p), scale: 1.6)), series: .value("Übung", "Beinpresse"))
+                    .foregroundStyle(by: .value("Übung", "Beinpresse"))
+            }
+            RuleMark(x: .value("%", percent)).foregroundStyle(Theme.ink.opacity(0.5))
+        }
+        .chartForegroundStyleScale(["Bankdrücken": Theme.training, "Beinpresse": Theme.accent])
+        .chartXScale(domain: 60...100)
+        .chartXAxisLabel("% vom 1RM")
+        .frame(height: 150)
+        Slider(value: $percent, in: 60...100, step: 5).tint(Theme.accent).accessibilityLabel("Prozent vom Maximum")
+        Text("Bei \(Int(percent)) %: Bankdrücken ≈ \(Int(Self.reps(percent: percent, scale: 1).rounded())) Wdh., Beinpresse ≈ \(Int(Self.reps(percent: percent, scale: 1.6).rounded())) Wdh.")
+            .font(.footnote).foregroundStyle(.secondary)
+    }
+
+    /// Inverse Brzycki/Epley (the app's formula), scaled per exercise.
+    static func reps(percent: Double, scale: Double) -> Double {
+        let f = percent / 100
+        guard f < 1 else { return 1 }
+        let brzycki = 37 - 36 * f
+        let reps = brzycki <= 10 ? brzycki : 30 * (1 / f - 1)
+        return max(1, reps * scale)
+    }
+}
+
+/// ACSM 2026 in three tiles: load, sets, reps per goal.
+private struct GoalDoseTiles: View {
+    private let goals: [(String, String, String, String, Color)] = [
+        ("Kraft", "≥ 80 %", "2–3 Sätze / Übung", "4–8 Wdh.", Theme.training),
+        ("Muskelaufbau", "30–85 %", "≈ 10+ Sätze / Muskel / Woche", "6–30 Wdh., nah am Versagen", Theme.accent),
+        ("Power", "30–70 %", "explosiv hochdrücken", "wenige, schnelle Wdh.", Theme.positive),
+    ]
+
+    var body: some View {
+        DiagramTitle(title: "Das Ziel bestimmt die Dosis", caption: "Basis für alle: jeder große Muskel 2× pro Woche.")
+        VStack(spacing: 8) {
+            ForEach(goals, id: \.0) { goal in
+                HStack(spacing: 12) {
+                    Text(goal.1).font(.headline.weight(.heavy)).monospacedDigit().foregroundStyle(goal.4)
+                        .frame(width: 76, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(goal.0).font(.subheadline.weight(.bold))
+                        Text("\(goal.2) · \(goal.3)").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(10)
+                .background(goal.4.opacity(0.1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .accessibilityElement(children: .combine)
+            }
         }
     }
 }

@@ -196,6 +196,9 @@ the chevron goes one level up, a tap beside the body goes back to the whole body
   dumbbell, one stack plate). A known lift moves related families strongly and distant ones a little
   (`affinity`, weighted with the experience prior); reps in reserve count as reps. `StrengthRealismTests`
   keep typical people in realistic gym numbers – extend them when touching standards.
+* Rules follow current research (ACSM position stand 2026, Pelland 2024 volume, Robinson 2024 RIR, Nuzzo 2024
+  reps-at-%1RM): weekly volume `MuscleVolume.weeklyTarget` ≤ 18, leg press reps scaled (`ExerciseDefinition.repScale`).
+  `ScienceCheckTests` guard them; `PlanExplanation` (the "?" next to "Deine Woche") explains every plan with sources.
 * New exercises calibrate themselves: after the first set the logger shows "0 · 1–2 · 3+ hätte ich noch
   geschafft" (`WorkoutService.calibrate`), stored as `rir` – no pop-up, optional.
 * Building a training yourself: `TrainingEntryView` ("Eintragen", Home/Plan/Fortschritt) – dictated or picked,
@@ -214,7 +217,7 @@ the chevron goes one level up, a tap beside the body goes back to the whole body
   Remaining `List`/`Form` screens use `.themedList()` until they are rebuilt.
 
 
-Debug screenshots without tapping: launch with `-uiPreview home|plan|understand|progress|profile|week|checkin|calendar|workout|workout-next|workout-advance|workout-switch|workout-listening|workout-camera|workout-consent|workout-proposal|workout-notfound|onboarding|week-adjust|week-adjust-preview|plan-adapted|plan-sports|plan-setup|sport-session|welcome|login|intro-<plan|understand|progress>|entry|home-day`
+Debug screenshots without tapping: launch with `-uiPreview home|plan|understand|progress|profile|week|checkin|calendar|workout|workout-next|workout-advance|workout-switch|workout-listening|workout-camera|workout-consent|workout-proposal|workout-notfound|onboarding|week-adjust|week-adjust-preview|plan-adapted|plan-sports|plan-setup|plan-why|article-<slug>|sport-session|welcome|login|intro-<plan|understand|progress>|entry|home-day`
 (onboarding stages: `onboarding-tap|planmode|build|anchors|voice|voicedemo|confirm|final|photo|account`, `tap` starts on the sport step; body map: `understand[-<zone>[-<muscle>]]`, e.g. `understand-chest-upperChest`; profile pages: `profile-goal|personal|settings`).
 After every UI change render the affected previews in light **and** dark mode and look at them.
 

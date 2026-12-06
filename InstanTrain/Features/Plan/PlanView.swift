@@ -10,6 +10,7 @@ struct PlanView: View {
     @State private var setup: SetupTarget?
     @State private var expandedDay: Int?
     @State private var adjusting: WeekTarget?
+    @State private var explaining: PlanExplanation?
 
     /// Which plan and week the "Woche anpassen" sheet is for.
     struct WeekTarget: Identifiable {
@@ -92,7 +93,20 @@ struct PlanView: View {
                             }
                         }
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Deine Woche").font(.title3.weight(.semibold))
+                            HStack {
+                                Text("Deine Woche").font(.title3.weight(.semibold))
+                                Spacer()
+                                Button {
+                                    explaining = PlanExplanation.make(plan: plan, experience: session.profile.experience,
+                                                                      library: workout.catalog.all)
+                                } label: {
+                                    Image(systemName: "questionmark").font(.subheadline.weight(.heavy))
+                                        .foregroundStyle(Theme.training).frame(width: 30, height: 30)
+                                }
+                                .buttonStyle(.tile(corner: 15))
+                                .frame(minWidth: 44, minHeight: 44)
+                                .accessibilityLabel("Warum sieht mein Plan so aus?")
+                            }
                             ForEach(plan.days) { day in
                                 PlanDayCard(day: day, isExpanded: expandedDay == day.weekday,
                                             isDone: stats.completedWeekdays.contains(day.weekday)) {
@@ -119,6 +133,9 @@ struct PlanView: View {
                                scrollsToPreview: target.scrollsToPreview)
                     .environment(session).environment(workout)
             }
+            .sheet(item: $explaining) { explanation in
+                PlanExplanationView(explanation: explanation)
+            }
             .onAppear(perform: openPreviewIfNeeded)
             .sheet(item: $setup) { target in
                 switch target {
@@ -134,6 +151,10 @@ struct PlanView: View {
         if model.opensPlanSetup {
             model.opensPlanSetup = false
             setup = .new
+        }
+        if model.opensPlanExplanation, let plan = session.plans.currentPlan() {
+            model.opensPlanExplanation = false
+            explaining = PlanExplanation.make(plan: plan, experience: session.profile.experience, library: workout.catalog.all)
         }
         guard let preview = model.weekAdjustPreview, let plan = session.plans.currentPlan() else { return }
         model.weekAdjustPreview = nil

@@ -27,10 +27,12 @@ public enum MuscleVolume {
     /// (roughly 8–16 hard sets; beginners respond to less, advanced lifters need more).
     public static func weeklyTarget(for experience: ExperienceLevel) -> ClosedRange<Double> {
         switch experience {
+        // ACSM 2026 position stand: ≥ 10 sets per muscle and week for hypertrophy, diminishing
+        // returns above ≈ 18–20 (fractional counting, Pelland et al. 2024). Beginners grow on less.
         case .new: 6...10
         case .underOneYear: 8...12
-        case .oneToThreeYears: 10...14
-        case .moreThanThreeYears: 12...16
+        case .oneToThreeYears: 10...16
+        case .moreThanThreeYears: 12...18
         }
     }
 

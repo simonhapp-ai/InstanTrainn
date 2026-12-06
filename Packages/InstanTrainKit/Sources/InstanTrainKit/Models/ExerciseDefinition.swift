@@ -171,3 +171,10 @@ public struct ExerciseDefinition: Codable, Hashable, Sendable, Identifiable {
         return definition
     }
 }
+
+public extension ExerciseDefinition {
+    /// How many more reps this exercise allows at the same %1RM than the bench-press-like default.
+    /// Only where the evidence is clear: the leg press (Nuzzo et al. 2024, Sports Med 54:303 –
+    /// 13 instead of 8 reps at 80 % 1RM). Everything else uses the general table (1.0).
+    var repScale: Double { name == "Leg Press" || name == "Single Leg Press" ? 1.6 : 1.0 }
+}

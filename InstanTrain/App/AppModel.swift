@@ -60,6 +60,8 @@ final class AppModel {
     var weekAdjustPreview: (text: String, scrolls: Bool)?
     /// `-uiPreview plan-setup`: the plan setup opens on "Was willst du trainieren?".
     var opensPlanSetup = false
+    var opensPlanExplanation = false
+    var articlePreview: String?
     /// `-uiPreview home-day`: Heute scrolled to "Dein Tag" with a check-in (screenshots only).
     var scrollsToDayCard = false
     /// `-uiPreview entry`: the "Eintragen" sheet with a dictated training (screenshots only).
@@ -398,7 +400,13 @@ final class AppModel {
         }
         switch screen {
         case "plan": selectedTab = .plan
+        case "plan-why":
+            selectedTab = .plan
+            opensPlanExplanation = true
         case "understand": selectedTab = .understand
+        case let name where name.hasPrefix("article-"):
+            selectedTab = .understand
+            articlePreview = String(name.dropFirst("article-".count))
         case let name where name.hasPrefix("understand-"):
             let parts = name.split(separator: "-").dropFirst().map(String.init)
             let names = parts.filter { $0 != "edit" }

@@ -456,6 +456,14 @@ struct PlaceRhythmFields: View {
 struct StrengthAnchorsStep: View {
     @Binding var draft: OnboardingDraft
     static let anchors = ["Bench Press", "Squat", "Lat Pulldown"]
+    /// Optional extra lifts: each measures a family the three anchors only estimate
+    /// (shoulders, arms, rows, hinge, leg machines) – more measured families = a more exact profile.
+    static let moreAnchors: [(title: String, names: [String])] = [
+        ("Schultern", ["Overhead Press", "Lateral Raise"]),
+        ("Arme", ["Barbell Curl", "Triceps Pushdown"]),
+        ("Rücken & Beine", ["Seated Cable Row", "Deadlift", "Leg Press", "Leg Curl"]),
+    ]
+    @State private var showsMore = false
 
     var body: some View {
         let profile = draft.strengthProfile()
@@ -464,6 +472,23 @@ struct StrengthAnchorsStep: View {
                        message: "Kennst du einen Satz, den du sauber schaffst? Schon ein Wert überträgt sich auf alle verwandten Übungen.")
             ForEach(Self.anchors.compactMap(ExerciseLibrary.exercise(named:))) { exercise in
                 AnchorRow(exercise: exercise, unit: draft.units, benchmark: binding(for: exercise))
+            }
+            if showsMore || hasExtraValues {
+                ForEach(Self.moreAnchors, id: \.title) { group in
+                    SectionLabel(group.title)
+                    ForEach(group.names.compactMap(ExerciseLibrary.exercise(named:))) { exercise in
+                        AnchorRow(exercise: exercise, unit: draft.units, benchmark: binding(for: exercise))
+                    }
+                }
+            } else {
+                Button {
+                    withAnimation(Theme.Motion.standard) { showsMore = true }
+                } label: {
+                    Label("Mehr Übungen: Schultern, Arme, Rücken", systemImage: "plus")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.secondary)
+                .accessibilityHint("Weitere Übungen eintragen, damit Schultern und Arme gemessen statt geschätzt werden")
             }
             Card {
                 SectionLabel("Live-Kraftprofil")
@@ -474,6 +499,11 @@ struct StrengthAnchorsStep: View {
             }
             .animation(Theme.Motion.focus, value: draft.benchmarks)
         }
+    }
+
+    private var hasExtraValues: Bool {
+        let extra = Set(Self.moreAnchors.flatMap(\.names).compactMap { ExerciseLibrary.exercise(named: $0)?.id })
+        return draft.benchmarks.contains { extra.contains($0.exerciseId) }
     }
 
     private func binding(for exercise: ExerciseDefinition) -> Binding<StrengthBenchmark?> {
@@ -509,8 +539,8 @@ struct AnchorRow: View {
             if let current = benchmark {
                 HStack(spacing: 10) {
                     stepper(value: SetFormatter.weight(current.weight, unit: unit), label: unit.symbol,
-                            minus: { update { $0.weight = max(exercise.weightStep, $0.weight - 2.5) } },
-                            plus: { update { $0.weight += 2.5 } })
+                            minus: { update { $0.weight = max(exercise.weightStep, $0.weight - weightStep) } },
+                            plus: { update { $0.weight += weightStep } })
                     stepper(value: "\(current.reps)", label: "Wdh.",
                             minus: { update { $0.reps = max(1, $0.reps - 1) } },
                             plus: { update { $0.reps = min(20, $0.reps + 1) } })
@@ -519,10 +549,17 @@ struct AnchorRow: View {
         }
     }
 
+    /// 2,5 kg for bars and stacks, the dumbbell step per hand.
+    private var weightStep: Double { exercise.loadType == .perHand ? exercise.weightStep : 2.5 }
+
     private var defaultWeight: Double {
         switch exercise.name {
         case "Squat": 60
-        case "Lat Pulldown": 50
+        case "Deadlift": 80
+        case "Leg Press": 100
+        case "Overhead Press", "Barbell Curl": 30
+        case "Triceps Pushdown", "Leg Curl": 30
+        case "Lateral Raise": 8
         default: 50
         }
     }

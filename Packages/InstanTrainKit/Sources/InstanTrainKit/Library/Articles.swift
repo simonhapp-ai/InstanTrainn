@@ -122,6 +122,9 @@ public enum ArticleVisual: String, CaseIterable, Sendable, Hashable {
     case proteinTiming = "protein-timing"
     case energyBalance = "energy-balance"
     case cardioZones = "cardio-zones"
+    case failureCurve = "failure-curve"
+    case repsPercent = "reps-percent"
+    case goalDose = "goal-dose"
 }
 
 /// One rendered piece of an article body. Bodies are a tiny Markdown subset plus

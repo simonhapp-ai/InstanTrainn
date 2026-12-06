@@ -16,17 +16,27 @@ public enum WorkoutMath {
     public static let maxRepsForEstimate = 15
 
     public static func estimatedOneRepMax(weight: Double, reps: Int) -> Double {
+        estimatedOneRepMax(weight: weight, reps: reps, repScale: 1)
+    }
+
+    /// `repScale` > 1: the exercise allows more reps at the same %1RM (leg press ≈ 1.6 – Nuzzo et al.
+    /// 2024: 13 instead of 8 reps at 80 %), so its reps count as fewer "bench-like" reps.
+    public static func estimatedOneRepMax(weight: Double, reps: Int, repScale: Double) -> Double {
         guard weight > 0, reps > 0 else { return 0 }
         if reps == 1 { return weight }
-        let r = Double(min(reps, maxRepsForEstimate))
+        let r = max(1, Double(min(reps, maxRepsForEstimate)) / max(1, repScale))
         return r <= 10 ? weight * 36 / (37 - r) : weight * (1 + r / 30)
     }
 
     /// The inverse: the weight that matches `oneRepMax` for `reps` reps (same hybrid formula).
     public static func weight(forOneRepMax oneRepMax: Double, reps: Int) -> Double {
+        weight(forOneRepMax: oneRepMax, reps: reps, repScale: 1)
+    }
+
+    public static func weight(forOneRepMax oneRepMax: Double, reps: Int, repScale: Double) -> Double {
         guard oneRepMax > 0, reps > 0 else { return 0 }
         if reps == 1 { return oneRepMax }
-        let r = Double(reps)
+        let r = max(1, Double(reps) / max(1, repScale))
         return r <= 10 ? oneRepMax * (37 - r) / 36 : oneRepMax / (1 + r / 30)
     }
 

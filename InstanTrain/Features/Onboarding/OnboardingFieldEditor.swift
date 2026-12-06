@@ -131,7 +131,7 @@ struct OnboardingFieldEditor: View {
         case .lifts:
             Text("Ein Satz, den du sauber schaffst, reicht – die App rechnet ihn auf alle Übungen um.")
                 .font(.subheadline).foregroundStyle(.secondary)
-            ForEach(["Bench Press", "Squat", "Deadlift", "Overhead Press"], id: \.self) { key in
+            ForEach(["Bench Press", "Squat", "Deadlift", "Overhead Press", "Lat Pulldown", "Seated Cable Row", "Barbell Curl", "Triceps Pushdown", "Lateral Raise", "Leg Press"], id: \.self) { key in
                 if let exercise = ExerciseLibrary.exercise(named: key) {
                     AnchorRow(exercise: exercise, unit: .kg, benchmark: liftBinding(key, exercise: exercise))
                 }
