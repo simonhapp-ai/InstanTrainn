@@ -46,8 +46,8 @@ final class ScienceCheckTests: XCTestCase {
                                                       sessionMinutes: 60, experience: .oneToThreeYears, goal: .maintenance,
                                                       subGoals: [.strength]), userId: UUID())
         let explanation = PlanExplanation.make(plan: plan, experience: .oneToThreeYears)
-        XCTAssertEqual(explanation.sections.map(\.title), ["Aufbau der Woche", "Übungsauswahl", "Sätze, Wiederholungen, Pausen", "Wochenvolumen"])
-        XCTAssertTrue(explanation.sections[2].points.contains { $0.contains("4–6 Wiederholungen") })
+        XCTAssertEqual(explanation.sections.map(\.title), ["Aufbau der Woche", "Phase & Stil", "Übungsauswahl", "Sätze, Wiederholungen, Pausen", "Wochenvolumen"])
+        XCTAssertTrue(explanation.sections[3].points.contains { $0.contains("4–6 Wiederholungen") })
         XCTAssertEqual(Set(MuscleVolume.majorMuscles), Set(explanation.muscles.filter(\.isMajor).map(\.muscle)))
         XCTAssertFalse(explanation.sources.isEmpty)
     }

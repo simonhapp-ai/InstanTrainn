@@ -248,11 +248,10 @@ struct GoalEditView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 CardSection("Programm") {
-                    SegmentTiles(options: GoalPhase.allCases, title: \.displayName, selection: Binding(
+                    PhaseSlider(phase: Binding(
                         get: { session.profile.goalPhase },
                         set: { phase in session.updateProfile { $0.goalPhase = phase; $0.goalPhaseStartedAt = .now } }
                     ))
-                    Text(session.profile.goalPhase.detail).font(.footnote).foregroundStyle(.secondary)
                     CardRow(title: "Bis", showsDivider: false) {
                         DatePicker("Bis", selection: Binding(
                             get: { session.profile.goalEndDate ?? Calendar.current.date(byAdding: .weekOfYear, value: 12, to: .now)! },
@@ -418,12 +417,12 @@ struct IntegerField: View {
 
 struct SettingsListView: View {
     @Environment(SessionServices.self) private var session
-    @AppStorage("reminder.enabled") private var reminderEnabled = false
-    @AppStorage("reminder.hour") private var reminderHour = 18
+    @State private var notificationSettings: NotificationSettings?
+    @AppStorage(LiveActivityController.enabledKey) private var liveActivityEnabled = false
     /// Same key as `ExerciseChangeFlow.photoConsentKey` (false until the user allows it).
     @AppStorage(ExerciseChangeFlow.photoConsentKey) private var aiMachinePhotos = false
     @State private var healthMessage: String?
-    @State private var reminderMessage: String?
+    @State private var notificationMessage: String?
 
     var body: some View {
         ScrollView {
@@ -468,22 +467,45 @@ struct SettingsListView: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
 
-                CardSection("Erinnerung") {
-                    CardRow(title: "Trainingserinnerung", showsDivider: reminderEnabled) {
-                        Toggle("Trainingserinnerung", isOn: Binding(
-                            get: { reminderEnabled },
-                            set: { enabled in Task { await setReminder(enabled) } }
+                CardSection("Sperrbildschirm") {
+                    CardRow(title: "Live-Aktivität im Training", showsDivider: false) {
+                        Toggle("Live-Aktivität im Training", isOn: $liveActivityEnabled).labelsHidden().tint(Theme.accent)
+                    }
+                    Text("Sätze abhaken, Gewichte ändern und die Pause sehen – direkt auf dem Sperrbildschirm, nur während eines Trainings.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+
+                CardSection("Benachrichtigungen") {
+                    CardRow(title: "Benachrichtigungen", showsDivider: notificationSettings != nil) {
+                        Toggle("Benachrichtigungen", isOn: Binding(
+                            get: { notificationSettings != nil },
+                            set: { on in Task { await setNotifications(on) } }
                         ))
                         .labelsHidden()
                         .tint(Theme.accent)
                     }
-                    if reminderEnabled {
-                        CardRow(title: "Täglich um \(reminderHour):00 Uhr", showsDivider: false) {
-                            Stepper("Uhrzeit", value: $reminderHour, in: 5...22).labelsHidden()
-                                .onChange(of: reminderHour) { _, _ in Task { await setReminder(true) } }
+                    if let settings = notificationSettings {
+                        ForEach(NotificationKind.allCases) { kind in
+                            CardRow(title: kind.displayName, subtitle: kind.detail, showsDivider: true) {
+                                Toggle(kind.displayName, isOn: Binding(
+                                    get: { settings.enabled.contains(kind) },
+                                    set: { on in update { if on { $0.enabled.insert(kind) } else { $0.enabled.remove(kind) } } }
+                                ))
+                                .labelsHidden()
+                                .tint(Theme.accent)
+                            }
+                        }
+                        CardRow(title: "Check-in um \(settings.morningHour):00 Uhr", showsDivider: true) {
+                            Stepper("Check-in-Uhrzeit", value: Binding(get: { settings.morningHour }, set: { hour in update { $0.morningHour = hour } }),
+                                    in: 6...11).labelsHidden()
+                        }
+                        CardRow(title: "Training um \(settings.trainingHour):00 Uhr", showsDivider: false) {
+                            Stepper("Trainings-Uhrzeit", value: Binding(get: { settings.trainingHour }, set: { hour in update { $0.trainingHour = hour } }),
+                                    in: 12...20).labelsHidden()
                         }
                     }
-                    if let reminderMessage { Text(reminderMessage).font(.footnote).foregroundStyle(.secondary) }
+                    Text(notificationMessage ?? "Höchstens zwei am Tag, nie nachts. Erledigtes wird nicht erinnert – hast du schon trainiert oder eingecheckt, kommt nichts.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
 
                 CardSection("Synchronisierung") {
@@ -500,18 +522,28 @@ struct SettingsListView: View {
         }
         .background(Theme.background)
         .navigationTitle("Einstellungen")
+        .onAppear { notificationSettings = session.notifications.settings }
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func setReminder(_ enabled: Bool) async {
-        if enabled {
-            let ok = await session.reminders.enableDailyReminder(hour: reminderHour, minute: 0)
-            reminderEnabled = ok
-            reminderMessage = ok ? nil : "Mitteilungen sind für diese App in den Einstellungen ausgeschaltet."
+    private func setNotifications(_ on: Bool) async {
+        if on {
+            let granted = await session.notifications.enable()
+            notificationSettings = session.notifications.settings
+            notificationMessage = granted ? nil : "Mitteilungen sind für InstanTrain in den iOS-Einstellungen ausgeschaltet."
         } else {
-            session.reminders.disableReminder()
-            reminderEnabled = false
+            session.notifications.disableAll()
+            notificationSettings = nil
         }
+        session.rescheduleNotifications()
+    }
+
+    private func update(_ change: (inout NotificationSettings) -> Void) {
+        guard var settings = notificationSettings else { return }
+        change(&settings)
+        notificationSettings = settings
+        session.notifications.settings = settings
+        session.rescheduleNotifications()
     }
 }
 

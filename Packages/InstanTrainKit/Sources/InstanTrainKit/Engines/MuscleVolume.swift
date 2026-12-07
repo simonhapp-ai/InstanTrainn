@@ -9,7 +9,7 @@ public enum MuscleVolume {
     public static let secondaryWeight = 0.5
 
     public static func sets(for exercise: ExerciseDefinition, count: Int) -> [MuscleGroup: Double] {
-        guard count > 0 else { return [:] }
+        guard count > 0, exercise.movementPattern.countsAsStrengthVolume else { return [:] }
         var result: [MuscleGroup: Double] = [exercise.muscleGroup: Double(count)]
         for muscle in exercise.secondaryMuscles where muscle != exercise.muscleGroup {
             result[muscle, default: 0] += Double(count) * secondaryWeight
@@ -33,6 +33,18 @@ public enum MuscleVolume {
         case .underOneYear: 8...12
         case .oneToThreeYears: 10...16
         case .moreThanThreeYears: 12...18
+        }
+    }
+
+    /// The phase moves inside the experience range: bulk the upper part, cut the lower part
+    /// (volume can drop a lot while strength and muscle are kept – Spiering et al. 2021).
+    public static func weeklyTarget(for experience: ExperienceLevel, phase: GoalPhase) -> ClosedRange<Double> {
+        let range = weeklyTarget(for: experience)
+        let width = range.upperBound - range.lowerBound
+        switch phase {
+        case .bulk: return (range.lowerBound + width / 2)...range.upperBound
+        case .maintenance: return range
+        case .cut: return max(4, range.lowerBound - 2)...(range.lowerBound + width / 2)
         }
     }
 

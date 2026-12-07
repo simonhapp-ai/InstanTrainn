@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct InstanTrainApp: App {
@@ -10,9 +11,14 @@ struct InstanTrainApp: App {
             RootView()
                 .environment(model)
                 .onOpenURL { model.handle(url: $0) }
+                .task {
+                    UNUserNotificationCenter.current().delegate = NotificationRouter.shared
+                    NotificationRouter.shared.open = { [model] url in model.handle(url: url) }
+                }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.sceneBecameActive() }
+            if phase == .background { model.sceneWentToBackground() }
         }
     }
 }

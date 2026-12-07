@@ -21,6 +21,8 @@ public struct PlanRequest: Hashable, Sendable {
     public var disciplines: [TrainingDiscipline]
     /// Easy running pace from the endurance profile (seconds per km) for pace hints.
     public var easyPaceSecondsPerKm: Int?
+    /// Volume style (default) or few sets to failure.
+    public var style: TrainingStyle = .volume
 
     public init(
         name: String? = nil, location: TrainingLocation, equipment: Set<AvailableEquipment>, weekdays: [Int],
@@ -44,6 +46,12 @@ public struct PlanRequest: Hashable, Sendable {
         self.preferredExerciseIds = preferredExerciseIds
         self.split = split
         self.restSeconds = restSeconds
+    }
+
+    public func with(style: TrainingStyle) -> PlanRequest {
+        var copy = self
+        copy.style = style
+        return copy
     }
 
     /// Only weight training (the classic plan without sport sessions).
@@ -263,7 +271,8 @@ public enum PlanGenerator {
         let days = zip(weekdays, zip(kinds, week)).map { weekday, pair -> PlanDay in
             let exercises = ordered(pair.1).map {
                 PlannedExercise(exerciseId: $0.exercise.id, sets: $0.sets, repMin: $0.reps.lowerBound, repMax: $0.reps.upperBound,
-                                restSeconds: restSeconds(for: $0, request: request))
+                                restSeconds: restSeconds(for: $0, request: request),
+                                toFailure: request.style == .fewToFailure && $0.exercise.usesWeight ? true : nil)
             }
             return PlanDay(weekday: weekday, workout: PlannedWorkout(title: pair.0.title, focus: pair.0.focus, exercises: exercises))
         }
@@ -320,8 +329,9 @@ public enum PlanGenerator {
     /// (isolation first, then the latest exercise of the week) and tops up major muscles below
     /// the floor where the session still has time.
     static func balance(_ week: inout [[Item]], request: PlanRequest) {
-        let target = MuscleVolume.weeklyTarget(for: request.experience)
+        let target = weeklyTarget(for: request)
         let budget = setBudget(minutes: request.sessionMinutes)
+        let maxSets = request.style == .fewToFailure ? 2 : maximumSets
 
         // 1. Cap: never more than the upper end (+ one set of slack for the secondary halves).
         func reduce(_ muscle: MuscleGroup) -> Bool {
@@ -360,7 +370,7 @@ public enum PlanGenerator {
             for day in week.indices {
                 let daySets = week[day].reduce(0) { $0 + $1.sets }
                 guard daySets < budget,
-                      let index = week[day].firstIndex(where: { $0.exercise.muscleGroup == muscle && $0.sets < maximumSets })
+                      let index = week[day].firstIndex(where: { $0.exercise.muscleGroup == muscle && $0.sets < maxSets })
                 else { continue }
                 // Never push another muscle over its cap.
                 let extra = MuscleVolume.sets(for: week[day][index].exercise, count: 1)
@@ -449,7 +459,9 @@ public enum PlanGenerator {
         if exercise.unitType == .bodyweightReps && exercise.loadType == .bodyweight { return max(min(5, exercise.targetReps), exercise.targetReps - 4)...exercise.targetReps }
         if request.subGoals.contains(.strength) && slot.isMain && exercise.isCompound { return 4...6 }
         if request.subGoals.contains(.endurance) { return 12...15 }
-        if slot.isMain && exercise.isCompound { return request.goal == .cut ? 6...8 : 6...10 }
+        // Main lifts: maingain and cut keep them heavy (5–8 – strength is what's kept on a cut),
+        // bulk a little higher (6–10) for more volume per set.
+        if slot.isMain && exercise.isCompound { return request.goal == .bulk ? 6...10 : 5...8 }
         return exercise.repRange
     }
 
@@ -458,16 +470,27 @@ public enum PlanGenerator {
     static func restSeconds(for item: Item, request: PlanRequest) -> Int {
         if let chosen = request.restSeconds { return chosen }
         if request.subGoals.contains(.endurance) { return 60 }
-        if item.isMainCompound { return request.subGoals.contains(.strength) ? 180 : 150 }
+        if item.isMainCompound { return request.subGoals.contains(.strength) || request.style == .fewToFailure ? 180 : 150 }
         return RestTimer.recommendedSeconds(for: item.exercise)
     }
 
     static func sets(for slot: Slot, request: PlanRequest) -> Int {
+        if request.style == .fewToFailure { return 2 } // top set + back-off
+        let base: Int
         switch request.experience {
-        case .new: return slot.isMain ? 3 : 2
-        case .underOneYear, .oneToThreeYears: return 3
-        case .moreThanThreeYears: return slot.isMain ? 4 : 3
+        case .new: base = slot.isMain ? 3 : 2
+        case .underOneYear, .oneToThreeYears: base = 3
+        case .moreThanThreeYears: base = slot.isMain ? 4 : 3
         }
+        return request.goal == .cut ? max(minimumSets, base - 1) : base
+    }
+
+    /// Weekly hard sets per muscle for the request: experience × phase; sets to failure count
+    /// about double, so that style aims for roughly half (≥ 4 – two per session at 2×/week).
+    static func weeklyTarget(for request: PlanRequest) -> ClosedRange<Double> {
+        let target = MuscleVolume.weeklyTarget(for: request.experience, phase: request.goal)
+        guard request.style == .fewToFailure else { return target }
+        return max(4, (target.lowerBound / 2).rounded())...max(6, (target.upperBound / 2).rounded())
     }
 
     /// Suggested training days for a number of sessions (spread with rest days).

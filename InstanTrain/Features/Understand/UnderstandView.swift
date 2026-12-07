@@ -97,23 +97,31 @@ struct UnderstandView: View {
             .background(Theme.background)
             .navigationTitle("Verstehen")
             .navigationDestination(for: Article.self) { article in
-                ArticleView(article: article).onAppear { session.markFirstStep(.article) }
+                ArticleView(article: article).onAppear {
+                    session.markFirstStep(.article)
+                    session.notifications.markRead(article)
+                }
             }
             .navigationDestination(for: ExerciseDefinition.self) { ExerciseHistoryView(exercise: $0) }
             .sheet(item: $askedQuestion) { asked in AskView(question: asked.text).environment(session) }
             .sheet(item: $editing) { SessionMuscleEditor(muscle: $0).environment(session).environment(workout) }
             .task { await session.articles.refreshIfNeeded() }
+            .onAppear(perform: openRequestedArticle)
+            .onChange(of: model.articlePreview) { _, _ in openRequestedArticle() }
             #if DEBUG
             .onAppear {
                 if let muscle = model.bodyMapPreview?.muscle { selected = DetailMuscle(rawValue: muscle) }
                 if model.bodyMapPreview?.edit == true { editing = selected?.group }
-                if let slug = model.articlePreview, let article = ArticleLibrary.bundled.first(where: { $0.slug == slug }) {
-                    model.articlePreview = nil
-                    path.append(article)
-                }
             }
             #endif
         }
+    }
+
+    /// From a notification tap (or a debug preview): open that article.
+    private func openRequestedArticle() {
+        guard let slug = model.articlePreview else { return }
+        model.articlePreview = nil
+        if let article = session.articles.articles.first(where: { $0.slug == slug }) { path.append(article) }
     }
 
     /// Personal header: who this map belongs to and how strong they are overall.

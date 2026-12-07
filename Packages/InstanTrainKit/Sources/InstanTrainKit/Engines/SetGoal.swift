@@ -47,7 +47,8 @@ public enum SetGoalEngine {
         lastSets: [LoggedSet],
         bestRecent: LoggedSet?,
         exercise: ExerciseDefinition,
-        repRange: ClosedRange<Int>? = nil
+        repRange: ClosedRange<Int>? = nil,
+        phase: GoalPhase = .maintenance
     ) -> SetGoal? {
         guard let previous = sameSet(setNumber, in: lastSets) else { return nil }
         let range = repRange ?? exercise.repRange
@@ -69,11 +70,19 @@ public enum SetGoalEngine {
                     reps += 1
                 }
             default:
-                if previous.reps >= range.upperBound, step > 0 {
-                    weight = previous.weight + step
-                    reps = range.lowerBound
-                } else {
-                    reps += 1
+                switch phase {
+                case .cut:
+                    // Keep the weight – more reps only up to the top of the range, then hold.
+                    reps = min(previous.reps + 1, max(previous.reps, range.upperBound))
+                case .bulk, .maintenance:
+                    // Bulk pushes: one rep short of the top already earns the next weight.
+                    let threshold = phase == .bulk ? range.upperBound - 1 : range.upperBound
+                    if previous.reps >= threshold, step > 0 {
+                        weight = previous.weight + step
+                        reps = range.lowerBound
+                    } else {
+                        reps += 1
+                    }
                 }
             }
         }
@@ -81,6 +90,15 @@ public enum SetGoalEngine {
         let candidate = LoggedSet(setNumber: previous.setNumber, weight: weight, reps: reps)
         return SetGoal(weight: weight, reps: reps, previous: previous,
                        isNewBest: beats(candidate, best: bestRecent ?? previous, exercise: exercise))
+    }
+
+    /// "Wenige Sätze bis zum Versagen": the back-off set after today's top set – about 10 % lighter
+    /// (rounded down to a real step), aiming for the top set's reps again.
+    public static func backOff(after top: LoggedSet, exercise: ExerciseDefinition, setNumber: Int) -> SetGoal? {
+        guard top.reps > 0, exercise.unitType == .weightReps, top.weight > 0 else { return nil }
+        let weight = max(exercise.minimumLoad, WorkoutMath.roundDownToStep(top.weight * 0.9, step: exercise.weightStep))
+        return SetGoal(weight: weight, reps: top.reps, previous: LoggedSet(setNumber: setNumber, weight: top.weight, reps: top.reps),
+                       isNewBest: false)
     }
 
     /// Heavier (less assistance), or the same load for more reps, or a higher estimated 1RM.

@@ -13,7 +13,7 @@ struct SportPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                ForEach(TrainingDiscipline.allCases) { sport in
+                ForEach(TrainingDiscipline.offered) { sport in
                     let rank = sports.firstIndex(of: sport)
                     Button { toggle(sport) } label: {
                         VStack(alignment: .leading, spacing: 6) {
@@ -48,7 +48,7 @@ struct SportPicker: View {
         guard let first = sports.first else { return "Wähle mindestens eine Sportart." }
         return sports.count > 1
             ? "Die Reihenfolge zählt: \(first.displayName) bekommt die meisten Tage."
-            : "Mehrere möglich – zum Beispiel Kraftsport und Laufen."
+            : "Beides möglich: Gym & Gewichte plus Hyrox-Tage mit Läufen und Stationen."
     }
 
     private func toggle(_ sport: TrainingDiscipline) {
@@ -65,8 +65,8 @@ struct PlanSportStep: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            StepHeader(eyebrow: eyebrow, title: "Was willst du trainieren?",
-                       message: "Wähle eine oder mehrere Sportarten. Danach geht es darum, wo du trainierst und was du dort hast.")
+            StepHeader(eyebrow: eyebrow, title: "Was trainierst du?",
+                       message: "Gym, Hyrox oder beides. Danach geht es darum, wo du trainierst und was du dort hast.")
             SportPicker(sports: Binding(get: { draft.disciplines ?? [] }, set: { draft.disciplines = $0 }))
         }
     }

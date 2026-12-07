@@ -143,34 +143,37 @@ struct PlanPreferencesStep: View {
     }
 }
 
+/// Phase (Bulk · Maingain · Cut) and style – the two things that shape weights, reps and sets.
 struct PlanGoalsStep: View {
     @Binding var draft: OnboardingDraft
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            StepHeader(eyebrow: "Trainingsplan", title: "Worauf legst du Wert?",
-                       message: "Unterziele formen deinen Plan – z. B. mehr Core oder Ausgleich für Haltung.")
-            VStack(spacing: 10) {
-                ForEach(SubGoal.allCases) { goal in
-                    let selected = draft.subGoals.contains(goal)
-                    Button {
-                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                            if selected { draft.subGoals.removeAll { $0 == goal } } else { draft.subGoals.append(goal) }
-                        }
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: goal.symbol).font(.title3).foregroundStyle(Theme.accent).frame(width: 32)
-                            Text(goal.displayName).font(.body.weight(.medium))
-                            Spacer()
-                            Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                                .font(.title3).foregroundStyle(selected ? Theme.accent : Color.secondary.opacity(0.4))
+            StepHeader(eyebrow: "Trainingsplan", title: "Phase & Stil",
+                       message: "Stärker werden willst du so oder so. Die Phase und dein Stil bestimmen, wie viele Sätze du machst und wann das Gewicht steigt.")
+            PhaseSlider(phase: $draft.goal)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Wie trainierst du am liebsten?").font(.headline)
+                ForEach(TrainingStyle.allCases) { style in
+                    Button { withAnimation(Theme.Motion.standard) { draft.style = style } } label: {
+                        HStack(alignment: .top, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(style.displayName).font(.body.weight(.heavy))
+                                Text(style.example).font(.subheadline).foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 8)
+                            Image(systemName: draft.style == style ? "checkmark.circle.fill" : "circle")
+                                .font(.title3.weight(.bold)).foregroundStyle(draft.style == style ? Theme.accent : Theme.border)
                         }
                         .padding(14)
-                        .background(Theme.cardBackground, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: Theme.corner).stroke(selected ? Theme.accent : .clear, lineWidth: 2))
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(selected ? .isSelected : [])
+                    .buttonStyle(.tile(selected: draft.style == style))
+                    .accessibilityAddTraits(draft.style == style ? .isSelected : [])
+                }
+                if draft.style == .fewToFailure {
+                    Text("Kniebeuge und Kreuzheben gehen bis 1 Wiederholung vor dem Versagen – echtes Versagen ist dort ohne Sicherung riskant.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
             }
         }

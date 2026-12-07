@@ -134,12 +134,25 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 * Food will later come from the nutrition app / other trackers via an API; until then only the check-in status.
 * Colour rule: training = blue (`Theme.training`), brand orange for actions and the streak.
 
+* **Notifications** are local only (`NotificationPlanner` in Kit → `NotificationScheduler`): check-in morning, training on
+  plan days, streak only on an open free day, Sunday progress, one unread article a week. Rebuilt when the app becomes
+  active/goes to the background so done things are never reminded; opt-in, one toggle per kind.
+  The **first LOS** asks two in-app questions before the workout starts (`StartPermissionSheet`): Live Activity
+  (`LiveActivityController.enabledKey`, off until yes), then notifications (the iOS alert follows a yes). Asked once.
+
 ## Plans & adapted weeks
 
-* The plan setup (and the tap onboarding) asks **"Was willst du trainieren?" first** (`TrainingDiscipline`: Kraftsport,
-  Calisthenics, Laufen, Hyrox, Ausdauer, Mobility, Teamsport-Athletik; tap order = priority), then place + equipment
-  (`AvailableEquipment`, strength vs. cardio/Hyrox stations). The sports live on `profiles.disciplines` and
-  `training_plans.disciplines` – changing them in the profile offers `rebuildPlan`, so profile and plan never disagree.
+* **Slim configuration.** One slider **Bulk · Maingain · Cut** (`GoalPhase`, `PhaseSlider`) replaces goal, sub-goals and
+  phase – everyone wants to get stronger. Cut = least volume and keeps the weight (reps first), Maingain = middle (reps up
+  to the top of the range, then weight), Bulk = most volume and raises the weight earliest (`MuscleVolume.weeklyTarget(for:phase:)`,
+  `SetGoalEngine.goal(phase:)`). No wish weight in the onboarding.
+* Sports offered: **Gym & Gewichte and Hyrox only** (`TrainingDiscipline.offered`); team sport and running as sports are
+  gone (old values stay decodable). Calisthenics is a **place** (`TrainingLocation.park`: pull-up bar + dip bars), not a
+  sport. Running, cardio machines and mobility stay **loggable exercises** (`MovementPattern.cardio`/`.mobility`, never
+  counted as strength volume). Bring sports back only when users ask.
+* **Training style** is a switch in the plan (`TrainingStyle`: Volumen · Wenige Sätze bis zum Versagen), never in the
+  onboarding: `plan.applying(_:)`; failure style = warm-up, one top set to failure (squat/deadlift 1 RIR), one back-off
+  ~10 % lighter (`SetGoalEngine.backOff`), 2 sets per exercise, half the weekly volume. The set logger shows one hint line.
 * Plans can be generated or **self-built** (`PlanBuildMode`, in the onboarding after place and in the plan setup):
   `CustomPlanBuilder` (Kit) saves the days exactly as picked (`CustomPlanBuildStep` + `PlanExercisePicker`, works without
   an account; exercises created there live in `OnboardingDraft.customExercises` until the account exists).
@@ -217,7 +230,7 @@ the chevron goes one level up, a tap beside the body goes back to the whole body
   Remaining `List`/`Form` screens use `.themedList()` until they are rebuilt.
 
 
-Debug screenshots without tapping: launch with `-uiPreview home|plan|understand|progress|profile|week|checkin|calendar|workout|workout-next|workout-advance|workout-switch|workout-listening|workout-camera|workout-consent|workout-proposal|workout-notfound|onboarding|week-adjust|week-adjust-preview|plan-adapted|plan-sports|plan-setup|plan-why|article-<slug>|sport-session|welcome|login|intro-<plan|understand|progress>|entry|home-day`
+Debug screenshots without tapping: launch with `-uiPreview home|plan|understand|progress|profile|week|checkin|calendar|workout|workout-next|workout-advance|workout-switch|workout-listening|workout-camera|workout-consent|workout-proposal|workout-notfound|onboarding|week-adjust|week-adjust-preview|plan-adapted|plan-sports|plan-setup|plan-why|permission-live|permission-notifications|article-<slug>|sport-session|welcome|login|intro-<plan|understand|progress>|entry|home-day`
 (onboarding stages: `onboarding-tap|planmode|build|anchors|voice|voicedemo|confirm|final|photo|account`, `tap` starts on the sport step; body map: `understand[-<zone>[-<muscle>]]`, e.g. `understand-chest-upperChest`; profile pages: `profile-goal|personal|settings`).
 After every UI change render the affected previews in light **and** dark mode and look at them.
 

@@ -42,6 +42,10 @@ final class AppModel {
     var isActivityCalendarPresented = false
     /// The daily check-in ("Wie geht's dir heute?") – first open of a day.
     var isCheckInPresented = false
+    /// The first "LOS" asks for Live Activities, then notifications, before the workout starts.
+    var startPermission: StartPermissionStep?
+    @ObservationIgnored private var pendingStart: PlannedWorkout?
+    static let askedStartPermissionsKey = "permissions.askedOnFirstStart"
     /// Re-running the onboarding for an existing account (from the profile).
     var isOnboardingReplayPresented = false
     /// One-time explanation of a tab (Plan, Verstehen, Fortschritt) on its first visit.
@@ -50,6 +54,8 @@ final class AppModel {
     @ObservationIgnored private var suppressesIntros = false
     /// Screenshots don't get the daily check-in either (except `-uiPreview checkin`).
     @ObservationIgnored private var suppressesCheckIn = false
+    /// An article to open in Verstehen (notification tap or `-uiPreview article-<slug>`).
+    var articlePreview: String?
     #if DEBUG
     /// `-uiPreview onboarding-<stage>` opens the quick onboarding at that stage (screenshots only).
     var onboardingPreviewStage: String?
@@ -61,7 +67,6 @@ final class AppModel {
     /// `-uiPreview plan-setup`: the plan setup opens on "Was willst du trainieren?".
     var opensPlanSetup = false
     var opensPlanExplanation = false
-    var articlePreview: String?
     /// `-uiPreview home-day`: Heute scrolled to "Dein Tag" with a check-in (screenshots only).
     var scrollsToDayCard = false
     /// `-uiPreview entry`: the "Eintragen" sheet with a dictated training (screenshots only).
@@ -266,7 +271,7 @@ final class AppModel {
     /// or another sheet. Dismissing it is fine; the Heute box keeps the entry point.
     func promptCheckInIfNeeded(now: Date = .now) {
         guard !suppressesCheckIn, let session, session.needsCheckIn(now: now), !isWorkoutPresented, sportSession == nil,
-              tabIntro == nil, !isProfilePresented, !isEntryPresented, !isStartWorkoutPresented, !isCheckInPresented else { return }
+              tabIntro == nil, !isProfilePresented, !isEntryPresented, !isStartWorkoutPresented, !isCheckInPresented, startPermission == nil else { return }
         let key = "checkin.prompted.\(session.user.id.uuidString).\(DailyCheckIn.dayKey(now))"
         guard !defaults.bool(forKey: key) else { return }
         defaults.set(true, forKey: key)
@@ -400,6 +405,8 @@ final class AppModel {
         }
         switch screen {
         case "plan": selectedTab = .plan
+        case "permission-live", "permission-notifications":
+            startPermission = screen == "permission-live" ? .liveActivity : .notifications
         case "plan-why":
             selectedTab = .plan
             opensPlanExplanation = true
@@ -504,6 +511,16 @@ final class AppModel {
             } else {
                 startTodaysWorkout()
             }
+        case "checkin":
+            selectedTab = .home
+            if session?.checkIn() == nil, session?.workout.isActive != true { isCheckInPresented = true }
+        case "today":
+            selectedTab = .home
+        case "progress":
+            selectedTab = .progress
+        case "article":
+            selectedTab = .understand
+            articlePreview = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "slug" }?.value
         default:
             break
         }
@@ -528,12 +545,42 @@ final class AppModel {
 
     func start(_ workout: PlannedWorkout) {
         guard let session else { return }
+        if !session.workout.isActive, !suppressesCheckIn, !UserDefaults.standard.bool(forKey: Self.askedStartPermissionsKey) {
+            pendingStart = workout
+            startPermission = .liveActivity
+            return
+        }
         if workout.isSession && !session.workout.isActive {
             sportSession = workout
             return
         }
         if !session.workout.isActive { session.workout.startWorkout(planned: workout) }
         isWorkoutPresented = true
+    }
+
+    /// One answer in the two-step question; after the second the workout starts either way.
+    func answerStartPermission(_ yes: Bool) {
+        switch startPermission {
+        case .liveActivity:
+            UserDefaults.standard.set(yes, forKey: LiveActivityController.enabledKey)
+            startPermission = .notifications
+        case .notifications:
+            UserDefaults.standard.set(true, forKey: Self.askedStartPermissionsKey)
+            startPermission = nil
+            Task {
+                if yes, let session {
+                    _ = await session.notifications.enable()
+                    session.rescheduleNotifications()
+                }
+                // After the iOS alert (if any) is gone: start what the user tapped.
+                if let workout = pendingStart {
+                    pendingStart = nil
+                    start(workout)
+                }
+            }
+        case nil:
+            break
+        }
     }
 
     func handleQuickAction(_ action: WorkoutQuickAction) async {
@@ -551,5 +598,11 @@ final class AppModel {
         guard let session else { return }
         if !session.workout.isActive { session.workout.restoreActiveWorkout() }
         session.sync.scheduleSync(after: .milliseconds(300))
+        session.rescheduleNotifications()
+    }
+
+    /// Leaving the app: plan the reminders from the final state of the day.
+    func sceneWentToBackground() {
+        session?.rescheduleNotifications()
     }
 }

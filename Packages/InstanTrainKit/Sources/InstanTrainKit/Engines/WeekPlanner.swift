@@ -305,7 +305,7 @@ public enum WeekPlanner {
         // 5. Frequency for the focus: a session with time left gets a short block for a focus muscle
         //    it does not train yet (pull-ups on the calisthenics day) – never above the weekly target.
         var extras: [Extra] = []
-        let target = MuscleVolume.weeklyTarget(for: request.experience)
+        let target = MuscleVolume.weeklyTarget(for: request.experience, phase: request.goal)
         for index in sessions.indices {
             for muscle in focus {
                 let session = sessions[index]

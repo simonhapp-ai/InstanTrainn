@@ -67,6 +67,9 @@ struct MainTabView: View {
         .sheet(isPresented: $model.isProfilePresented) {
             ProfileView().environment(session).environment(workout)
         }
+        .sheet(item: $model.startPermission) { step in
+            StartPermissionSheet(step: step) { model.answerStartPermission($0) }
+        }
         .sheet(isPresented: $model.isCheckInPresented) {
             DailyCheckInView().environment(session)
         }

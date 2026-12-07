@@ -74,6 +74,37 @@ public enum CustomPlanBuilder {
 }
 
 public extension TrainingPlan {
+    /// The plan's style: few sets to failure when every strength exercise is planned that way.
+    var style: TrainingStyle {
+        let exercises = days.flatMap(\.workout.exercises)
+        return !exercises.isEmpty && exercises.allSatisfy(\.isToFailure) ? .fewToFailure : .volume
+    }
+
+    /// Switches every strength exercise to a style: few to failure = 2 sets (top + back-off), longer
+    /// rest for compounds; back to volume = 3 sets (the generator's usual count).
+    func applying(_ style: TrainingStyle, library: [ExerciseDefinition] = ExerciseLibrary.exercises) -> TrainingPlan {
+        var plan = self
+        let index = Dictionary(library.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for dayIndex in plan.days.indices {
+            for i in plan.days[dayIndex].workout.exercises.indices {
+                var item = plan.days[dayIndex].workout.exercises[i]
+                let exercise = index[item.exerciseId]
+                guard exercise?.usesWeight == true || exercise == nil else { continue }
+                switch style {
+                case .fewToFailure:
+                    item.toFailure = true
+                    item.sets = 2
+                    if exercise?.isCompound == true { item.restSeconds = max(item.restSeconds ?? 0, 180) }
+                case .volume:
+                    item.toFailure = nil
+                    if item.sets < 3 { item.sets = 3 }
+                }
+                plan.days[dayIndex].workout.exercises[i] = item
+            }
+        }
+        return plan
+    }
+
     /// Put together by the user ("Selbst bauen"): never regenerated behind their back.
     var isSelfBuilt: Bool { !days.isEmpty && days.allSatisfy { $0.workout.focus == .free && $0.workout.blocks == nil } }
 }

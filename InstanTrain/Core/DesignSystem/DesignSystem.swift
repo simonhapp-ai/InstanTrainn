@@ -434,13 +434,18 @@ extension CardSection where Trailing == EmptyView {
 /// A row inside a card: label left, value/control right, thin divider below (except the last).
 struct CardRow<Value: View>: View {
     let title: String
+    /// Optional explanation under the title (what exactly a setting does).
+    var subtitle: String?
     var showsDivider = true
     @ViewBuilder var value: Value
 
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 12) {
-                Text(title).font(.body.weight(.semibold))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.body.weight(.semibold))
+                    if let subtitle { Text(subtitle).font(.caption).foregroundStyle(.secondary) }
+                }
                 Spacer(minLength: 8)
                 value
             }

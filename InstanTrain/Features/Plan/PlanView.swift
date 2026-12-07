@@ -96,8 +96,25 @@ struct PlanView: View {
                             HStack {
                                 Text("Deine Woche").font(.title3.weight(.semibold))
                                 Spacer()
+                                Menu {
+                                    Picker("Trainingsstil", selection: Binding(
+                                        get: { base.style },
+                                        set: { style in session.plans.save(base.applying(style, library: workout.catalog.all)) }
+                                    )) {
+                                        ForEach(TrainingStyle.allCases) { style in
+                                            Text(style.displayName).tag(style)
+                                        }
+                                    }
+                                } label: {
+                                    Text(base.style == .fewToFailure ? "Bis Versagen" : "Volumen")
+                                        .font(.caption.weight(.heavy)).foregroundStyle(Theme.training)
+                                        .padding(.horizontal, 10).frame(height: 30)
+                                }
+                                .buttonStyle(.tile(corner: 15))
+                                .frame(minHeight: 44)
+                                .accessibilityLabel("Trainingsstil: \(base.style.displayName)")
                                 Button {
-                                    explaining = PlanExplanation.make(plan: plan, experience: session.profile.experience,
+                                    explaining = PlanExplanation.make(plan: plan, experience: session.profile.experience, phase: session.profile.goalPhase,
                                                                       library: workout.catalog.all)
                                 } label: {
                                     Image(systemName: "questionmark").font(.subheadline.weight(.heavy))
@@ -377,9 +394,12 @@ struct PlanSetupFlow: View {
     private func next() {
         if step == .summary {
             if mode == .custom {
-                session.plans.save(customPlan())
+                session.plans.save(customPlan().applying(draft.style, library: workout.catalog.all))
             } else {
                 session.createPlan(from: draft.planRequest, replacing: existing)
+            }
+            if session.profile.goalPhase != draft.goal {
+                session.updateProfile { $0.goalPhase = draft.goal; $0.goalPhaseStartedAt = .now }
             }
             dismiss()
             return
@@ -416,6 +436,7 @@ struct PlanSetupFlow: View {
             customDays = CustomPlanBuilder.days(from: existing)
             customName = existing.name
             if existing.isSelfBuilt { mode = .custom }
+            draft.style = existing.style
             draft.disciplines = existing.sports
             draft.location = existing.location
             draft.equipment = Set(existing.equipment)

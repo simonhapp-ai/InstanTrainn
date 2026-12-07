@@ -163,6 +163,28 @@ public enum SubGoal: String, Codable, CaseIterable, Sendable, Hashable, Identifi
 }
 
 /// Equipment that can be available at a training location.
+/// How hard and how many sets: the usual volume style or few sets to failure (top set + back-off).
+public enum TrainingStyle: String, Codable, CaseIterable, Sendable, Hashable, Identifiable {
+    case volume
+    case fewToFailure = "few_to_failure"
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .volume: "Mehrere Sätze"
+        case .fewToFailure: "Wenige Sätze bis zum Versagen"
+        }
+    }
+
+    public var example: String {
+        switch self {
+        case .volume: "Bankdrücken: 3 × 8–10, jeweils 1–3 Wiederholungen im Tank"
+        case .fewToFailure: "Bankdrücken: aufwärmen → 1 Satz bis nichts mehr geht → 1 Satz mit 10 % weniger, wieder bis zum Versagen"
+        }
+    }
+}
+
 public enum AvailableEquipment: String, Codable, CaseIterable, Sendable, Hashable, Identifiable {
     case barbell, rack, bench, dumbbells
     case pullUpBar = "pull_up_bar"
@@ -227,7 +249,8 @@ public enum AvailableEquipment: String, Codable, CaseIterable, Sendable, Hashabl
 }
 
 public enum TrainingLocation: String, Codable, CaseIterable, Sendable, Hashable, Identifiable {
-    case gym, home, other
+    /// Calisthenics isn't a sport of its own but a place: a park with bars (or a hotel gym-less week).
+    case gym, home, park, other
 
     public var id: String { rawValue }
 
@@ -235,6 +258,7 @@ public enum TrainingLocation: String, Codable, CaseIterable, Sendable, Hashable,
         switch self {
         case .gym: "Gym"
         case .home: "Zuhause"
+        case .park: "Calisthenics-Park"
         case .other: "Unterwegs"
         }
     }
@@ -243,6 +267,7 @@ public enum TrainingLocation: String, Codable, CaseIterable, Sendable, Hashable,
         switch self {
         case .gym: "dumbbell.fill"
         case .home: "house.fill"
+        case .park: "figure.gymnastics"
         case .other: "suitcase.fill"
         }
     }
@@ -251,6 +276,7 @@ public enum TrainingLocation: String, Codable, CaseIterable, Sendable, Hashable,
         switch self {
         case .gym: AvailableEquipment.typicalGym
         case .home: [.dumbbells]
+        case .park: [.pullUpBar, .dipBars]
         case .other: []
         }
     }
@@ -406,14 +432,20 @@ public struct PlannedExercise: Codable, Hashable, Sendable, Identifiable {
     public var repMax: Int
     /// Rest after each set (seconds); nil = recommendation for the exercise type.
     public var restSeconds: Int?
+    /// "Wenige Sätze bis zum Versagen": set 1 is a top set to failure, the next sets are back-off
+    /// sets ≈ 10 % lighter (after a warm-up that isn't logged). nil = the usual 1–3 reps in reserve.
+    public var toFailure: Bool?
 
-    public init(exerciseId: UUID, sets: Int, repMin: Int, repMax: Int, restSeconds: Int? = nil) {
+    public init(exerciseId: UUID, sets: Int, repMin: Int, repMax: Int, restSeconds: Int? = nil, toFailure: Bool? = nil) {
         self.exerciseId = exerciseId
         self.sets = sets
         self.repMin = repMin
         self.repMax = repMax
         self.restSeconds = restSeconds
+        self.toFailure = toFailure
     }
+
+    public var isToFailure: Bool { toFailure == true }
 
     enum CodingKeys: String, CodingKey {
         case sets
@@ -421,6 +453,7 @@ public struct PlannedExercise: Codable, Hashable, Sendable, Identifiable {
         case repMin = "rep_min"
         case repMax = "rep_max"
         case restSeconds = "rest_seconds"
+        case toFailure = "to_failure"
     }
 }
 

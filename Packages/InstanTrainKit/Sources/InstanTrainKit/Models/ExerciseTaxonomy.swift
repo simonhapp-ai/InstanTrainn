@@ -51,7 +51,14 @@ public enum MovementPattern: String, Codable, CaseIterable, Sendable, Hashable {
     case rearDeltFly = "rear_delt_fly"
     case coreFlexion = "core_flexion"
     case antiExtension = "anti_extension"
+    /// Stretches and mobility drills – logged in seconds, never counted as hard sets.
+    case mobility
+    /// Treadmill, rower, bike, rope … – logged in seconds, never counted as hard sets.
+    case cardio
     case other
+
+    /// Mobility and cardio are logged but don't build strength volume.
+    public var countsAsStrengthVolume: Bool { self != .mobility && self != .cardio }
 }
 
 public enum Equipment: String, Codable, CaseIterable, Sendable, Hashable {

@@ -17,6 +17,8 @@ protocol LiveActivityControlling: AnyObject {
 
 @MainActor
 final class LiveActivityController: LiveActivityControlling {
+    /// Off until the user says yes on the first "LOS" (or in Einstellungen).
+    static let enabledKey = "liveActivity.enabled"
     private let analytics: ProductAnalytics?
     /// Only ids are kept on the main actor; `Activity` objects are looked up where they are used.
     private var activityId: String?
@@ -49,6 +51,7 @@ final class LiveActivityController: LiveActivityControlling {
             activityId = nil
             activityWorkoutId = nil
         }
+        guard UserDefaults.standard.bool(forKey: Self.enabledKey) else { return }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             AppLog.workout.info("Live Activities are disabled by the user")
             return

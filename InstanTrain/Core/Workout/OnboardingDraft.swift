@@ -13,6 +13,8 @@ struct OnboardingDraft: Codable, Equatable {
     var targetWeightKg: Double?
     var units: WeightUnit = .kg
     var goal: GoalPhase = .maintenance
+    /// Plan style – set in the plan setup, the onboarding keeps the default.
+    var style: TrainingStyle = .volume
     var programWeeks = 12
     var experience: ExperienceLevel = .underOneYear
     var benchmarks: [StrengthBenchmark] = []
@@ -46,7 +48,11 @@ struct OnboardingDraft: Codable, Equatable {
     var age: Int? { birthYear.map { Calendar.current.component(.year, from: .now) - $0 } }
 
     var sports: [TrainingDiscipline] {
-        get { disciplines?.isEmpty == false ? disciplines! : [.strength] }
+        // Only what is offered (voice answers may name running etc.): gym and/or Hyrox.
+        get {
+            let offered = (disciplines ?? []).filter(TrainingDiscipline.offered.contains)
+            return offered.isEmpty ? [.strength] : offered
+        }
         set { disciplines = newValue.isEmpty ? nil : newValue }
     }
 
@@ -55,6 +61,7 @@ struct OnboardingDraft: Codable, Equatable {
                     experience: experience, goal: goal, subGoals: subGoals, injuries: injuries,
                     preferredExerciseIds: preferredExerciseIds, split: split ?? .automatic, restSeconds: restSeconds,
                     disciplines: sports, easyPaceSecondsPerKm: endurance.easyPaceSecondsPerKm)
+            .with(style: style)
     }
 
     /// Profile preview while the user is still typing.

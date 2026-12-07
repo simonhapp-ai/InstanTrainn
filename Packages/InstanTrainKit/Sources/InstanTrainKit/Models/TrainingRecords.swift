@@ -19,22 +19,44 @@ public enum WeightUnit: String, Codable, CaseIterable, Sendable, Hashable {
     public var symbol: String { rawValue }
 }
 
+/// The one setting that shapes weights, reps and sets: bulk, maingain or cut (a slider, in this order).
+/// Food belongs to InstanTrack – here the phase only changes how hard the plan pushes.
 public enum GoalPhase: String, Codable, CaseIterable, Sendable, Hashable {
     case bulk, cut, maintenance
 
+    /// Slider order: Bulk · Maingain · Cut.
+    public static let sliderOrder: [GoalPhase] = [.bulk, .maintenance, .cut]
+
     public var displayName: String {
         switch self {
-        case .bulk: "Aufbau"
-        case .cut: "Definition"
-        case .maintenance: "Halten"
+        case .bulk: "Bulk"
+        case .cut: "Cut"
+        case .maintenance: "Maingain"
         }
     }
 
     public var detail: String {
         switch self {
-        case .bulk: "Muskeln aufbauen, leichter Kalorienüberschuss"
-        case .cut: "Fett verlieren, Kraft halten"
-        case .maintenance: "Stärker werden bei stabilem Gewicht"
+        case .bulk: "Muskeln und Kraft aufbauen – mit Kalorienüberschuss"
+        case .cut: "Fett verlieren, Muskeln und Kraft halten"
+        case .maintenance: "Bei gleichem Körpergewicht stärker werden"
+        }
+    }
+
+    /// "Das heißt für dich: …" – what the plan does differently.
+    public var planText: String {
+        switch self {
+        case .bulk: "Mehr Sätze pro Woche, und sobald du kurz vor dem oberen Wiederholungsziel bist, geht das Gewicht hoch."
+        case .cut: "Weniger Sätze, schwere Gewichte bleiben. Ziel ist, dein Gewicht zu halten – Steigerung nur über Wiederholungen."
+        case .maintenance: "Mittleres Volumen. Erst Wiederholungen sammeln, dann Gewicht erhöhen – nicht jedes Training muss schwerer sein."
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .bulk: "arrow.up.right"
+        case .cut: "scissors"
+        case .maintenance: "equal"
         }
     }
 }

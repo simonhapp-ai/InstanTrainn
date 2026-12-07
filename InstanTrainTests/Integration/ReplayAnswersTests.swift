@@ -37,8 +37,8 @@ final class ReplayAnswersTests: XCTestCase {
     func testAGeneratedPlanKeepsItsIdNameAndSports() throws {
         let session = try makeSession()
         let original = session.createPlan(from: PlanRequest(
-            name: "Laufplan", location: .home, equipment: [], weekdays: [2, 4, 6], sessionMinutes: 45,
-            experience: .oneToThreeYears, goal: .maintenance, disciplines: [.running]))
+            name: "Hyroxplan", location: .home, equipment: [], weekdays: [2, 4, 6], sessionMinutes: 45,
+            experience: .oneToThreeYears, goal: .maintenance, disciplines: [.hyrox]))
         var draft = OnboardingDraft()
         draft.weekdays = [1, 3, 5]
         draft.location = .home
@@ -47,8 +47,8 @@ final class ReplayAnswersTests: XCTestCase {
 
         let current = try XCTUnwrap(session.plans.currentPlan())
         XCTAssertEqual(current.id, original.id)
-        XCTAssertEqual(current.name, "Laufplan")
-        XCTAssertEqual(current.sports, [.running], "a runner does not get a strength plan")
+        XCTAssertEqual(current.name, "Hyroxplan")
+        XCTAssertEqual(current.sports, [.hyrox], "a Hyrox athlete does not get a strength plan")
         XCTAssertEqual(current.weekdays, [1, 3, 5], "the new answers are used")
         XCTAssertEqual(session.plans.plans().filter(\.isActive).count, 1)
     }

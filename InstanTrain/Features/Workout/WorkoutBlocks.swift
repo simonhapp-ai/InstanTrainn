@@ -475,6 +475,7 @@ struct SetCard: View {
                         .transition(.opacity.combined(with: .move(edge: .top)))
                 }
                 if let goal = workout.setGoal(for: entry) { goalRow(goal) }
+                if workout.isToFailure(exercise.id) { failureHint }
                 steppers
                 completeButton
                 if !workout.canComplete(entryId: entry.id), exercise.usesWeight, draft.weight == 0 {
@@ -618,6 +619,20 @@ struct SetCard: View {
     }
 
     /// "Neuer PR-Vorschlag: 65 × 11 · +1 Wdh." – one tap puts it into the set.
+    /// Top set + back-off: one line on what this set is (no modal).
+    private var failureHint: some View {
+        let first = done.isEmpty
+        let safe = exercise.movementPattern == .squat || exercise.movementPattern == .hinge
+        let warmUp = draft.weight > 0 && exercise.usesWeight
+            ? " Vorher 1–2 Aufwärmsätze, z. B. \(display.withUnit(WorkoutMath.roundDownToStep(draft.weight * 0.6, step: exercise.weightStep))) × 8." : ""
+        let text = first
+            ? "Topsatz: bis zum Versagen\(safe ? " (1 Wdh. Reserve)" : "").\(warmUp)"
+            : "Back-off: etwa 10 % leichter, wieder bis zum Versagen."
+        return Label(text, systemImage: first ? "flame.fill" : "arrow.down.right")
+            .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     private func goalRow(_ goal: SetGoal) -> some View {
         let taken = abs(draft.weight - goal.weight) < 0.001 && draft.reps == goal.reps
         let text = display.set(goal.asLoggedSet, exercise: exercise)

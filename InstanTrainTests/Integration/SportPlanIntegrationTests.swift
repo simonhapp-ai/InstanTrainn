@@ -22,17 +22,17 @@ final class SportPlanIntegrationTests: XCTestCase {
     func testSportsFlowFromOnboardingIntoProfileAndPlan() throws {
         let session = try makeSession()
         var draft = OnboardingDraft()
-        draft.disciplines = [.running, .strength]
+        draft.disciplines = [.hyrox, .strength]
         draft.weekdays = [1, 2, 4, 5]
         draft.endurance = EnduranceBenchmarks(fiveKSeconds: 1_500)
         let plan = session.applyOnboarding(draft)
 
-        XCTAssertEqual(session.profile.disciplines, [.running, .strength])
-        XCTAssertEqual(plan.disciplines, [.running, .strength])
-        XCTAssertEqual(plan.days.filter(\.workout.isSession).count, 2)
-        XCTAssertEqual(plan.days.filter { $0.workout.discipline == .strength }.count, 2)
+        XCTAssertEqual(session.profile.disciplines, [.hyrox, .strength])
+        XCTAssertEqual(plan.disciplines, [.hyrox, .strength])
+        XCTAssertEqual(plan.days.filter(\.workout.isSession).count, 1)
+        XCTAssertEqual(plan.days.filter { $0.workout.discipline == .strength }.count, 3)
         // Paces come from the 5-km time in the profile.
-        XCTAssertTrue(plan.days.compactMap(\.workout.blocks).flatMap { $0 }.contains { $0.note == "≈ 6:15 min/km" })
+        XCTAssertTrue(plan.days.compactMap(\.workout.blocks).flatMap { $0 }.contains { $0.note?.contains("min/km") == true })
 
         // Changing the sports in the profile rebuilds the same plan (id and weeks stay).
         let rebuilt = session.rebuildPlan(plan, sports: [.strength])

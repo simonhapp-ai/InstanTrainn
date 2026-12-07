@@ -43,12 +43,12 @@ public struct PlanExplanation: Hashable, Sendable {
     ]
 
     public static func make(
-        plan: TrainingPlan, experience: ExperienceLevel?,
+        plan: TrainingPlan, experience: ExperienceLevel?, phase: GoalPhase = .maintenance,
         library: [ExerciseDefinition] = ExerciseLibrary.exercises
     ) -> PlanExplanation {
         let index = Dictionary(library.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let level = experience ?? .underOneYear
-        let target = MuscleVolume.weeklyTarget(for: level)
+        let target = MuscleVolume.weeklyTarget(for: level, phase: phase)
         let strengthDays = plan.days.filter { !$0.workout.exercises.isEmpty }
         let planned = strengthDays.flatMap(\.workout.exercises)
         let volume = MuscleVolume.total(planned.compactMap { item in index[item.exerciseId].map { (exercise: $0, sets: item.sets) } })
@@ -72,7 +72,19 @@ public struct PlanExplanation: Hashable, Sendable {
         if plan.sports.contains(where: { $0 != .strength }) {
             structure.append("Ausdauer- und Sporttage sind nach Priorität deiner Sportarten verteilt; dieselbe Belastung kommt nie zweimal hintereinander.")
         }
+        if plan.location == .park {
+            structure.append("Calisthenics-Park: nur Klimmzugstange, Barren und dein Körpergewicht – schwerer wird es über Hebel und Varianten statt über Scheiben.")
+        }
         sections.append(Section(title: "Aufbau der Woche", symbol: "calendar", points: structure))
+
+        var shape = ["**\(phase.displayName):** \(phase.planText)"]
+        switch plan.style {
+        case .volume:
+            shape.append("**Volumen:** mehrere Arbeitssätze mit 1–3 Wiederholungen Reserve – gut planbar und erholungsfreundlich.")
+        case .fewToFailure:
+            shape.append("**Wenige Sätze bis zum Versagen:** nach dem Aufwärmen ein Topsatz bis zum Versagen, dann ein Back-off-Satz etwa 10 % leichter. Weniger Sätze reichen, weil jeder Satz maximal fordert (Robinson 2024). Kniebeuge und Kreuzheben mit 1 Wdh. Reserve.")
+        }
+        sections.append(Section(title: "Phase & Stil", symbol: "slider.horizontal.3", points: shape))
 
         // 2. Exercise choice.
         var choice: [String] = []

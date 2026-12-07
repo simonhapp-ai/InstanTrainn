@@ -26,7 +26,7 @@ extension OnboardingDraft {
 
     /// Takes over everything the voice/text onboarding recognised; unknown fields keep their value.
     mutating func apply(_ profile: OnboardingProfile) {
-        if let goal = profile.goal { quickGoal = goal }
+        if let goal = profile.goal { self.goal = goal.phase }
         if let experience = profile.experience { self.experience = experience }
         if let location = profile.location { setLocation(location) }
         if let days = profile.daysPerWeek { daysPerWeek = days }
@@ -299,25 +299,11 @@ struct GoalExperienceFields: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            if header { StepHeader(eyebrow: "Schritt 2 von 5", title: "Ziel & Erfahrung") }
-            Text("Dein Ziel").font(.headline)
-            ForEach(OnboardingGoal.allCases) { goal in
-                Button { draft.quickGoal = goal } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: goal.symbol).font(.title3.weight(.bold)).foregroundStyle(Theme.accent).frame(width: 32)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(goal.displayName).font(.body.weight(.heavy))
-                            Text(goal.detail).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: draft.quickGoal == goal ? "checkmark.circle.fill" : "circle")
-                            .font(.title3.weight(.bold)).foregroundStyle(draft.quickGoal == goal ? Theme.accent : Theme.border)
-                    }
-                    .padding(14)
-                }
-                .buttonStyle(.tile(selected: draft.quickGoal == goal))
-                .accessibilityAddTraits(draft.quickGoal == goal ? .isSelected : [])
+            if header {
+                StepHeader(eyebrow: "Schritt 2 von 5", title: "Bulk, Maingain oder Cut?",
+                           message: "Stärker werden willst du so oder so. Die Phase bestimmt nur, wie viele Sätze du machst und wann das Gewicht steigt.")
             }
+            PhaseSlider(phase: $draft.goal)
             BodyWeightGoalFields(draft: $draft)
             BasicsFields(draft: $draft)
             Text("Deine Erfahrung").font(.headline).padding(.top, 4)
@@ -332,7 +318,6 @@ struct GoalExperienceFields: View {
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
-            FocusPicker(subGoals: $draft.subGoals)
         }
     }
 }
@@ -345,13 +330,8 @@ struct BodyWeightGoalFields: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Dein Körpergewicht (optional)").font(.headline).padding(.top, 4)
-            HStack(spacing: 10) {
-                weightField("Jetzt", value: $draft.weightKg)
-                Image(systemName: "arrow.right").font(.subheadline.weight(.heavy)).foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-                weightField("Wunsch", value: $draft.targetWeightKg)
-            }
-            Text("Hilft bei realistischen Startgewichten und zeigt dir später deinen Weg zum Wunschgewicht.")
+            weightField("Jetzt", value: $draft.weightKg)
+            Text("Hilft bei realistischen Startgewichten.")
                 .font(.caption).foregroundStyle(.secondary)
         }
     }

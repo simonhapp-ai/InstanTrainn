@@ -219,11 +219,7 @@ private struct GoalStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             StepHeader(eyebrow: "Ziel", title: "Was ist dein Programm?", message: "Du kannst es jederzeit im Profil ändern.")
-            VStack(spacing: 10) {
-                ForEach(GoalPhase.allCases, id: \.self) { goal in
-                    SelectableCard(title: goal.displayName, detail: goal.detail, isSelected: draft.goal == goal) { draft.goal = goal }
-                }
-            }
+            PhaseSlider(phase: $draft.goal)
             VStack(alignment: .leading, spacing: 10) {
                 Text("Wie lange?").font(.headline)
                 Picker("Dauer", selection: $draft.programWeeks) {

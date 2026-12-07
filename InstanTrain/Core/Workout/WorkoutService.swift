@@ -55,6 +55,8 @@ final class WorkoutService {
     @ObservationIgnored private let clock: () -> Date
     /// Profile values (benchmarks, body weight …) for the strength profile.
     @ObservationIgnored var profileInputs: () -> StrengthProfileInputs
+    /// Bulk · Maingain · Cut – decides when the weight goes up.
+    @ObservationIgnored var goalPhase: () -> GoalPhase = { .maintenance }
 
     // MARK: State
     var unit: WeightUnit = .kg {
@@ -467,10 +469,22 @@ final class WorkoutService {
     /// Today's goal for the next set of an entry: the same set of the last workout plus one step
     /// (nil without history – then the start is an estimate and labelled as such).
     func setGoal(for entry: WorkoutExerciseEntry) -> SetGoal? {
-        guard let exercise = exercise(for: entry), let last = lastPerformance(for: exercise.id) else { return nil }
-        return SetGoalEngine.goal(setNumber: completedSets(for: entry.id).count + 1, lastSets: last.sets,
+        guard let exercise = exercise(for: entry) else { return nil }
+        let done = completedSets(for: entry.id)
+        // Few sets to failure: after today's top set the back-off follows from it (about −10 %).
+        if isToFailure(exercise.id), let top = done.first {
+            return SetGoalEngine.backOff(after: LoggedSet(setNumber: 1, weight: top.weight, reps: top.reps),
+                                         exercise: exercise, setNumber: done.count + 1)
+        }
+        guard let last = lastPerformance(for: exercise.id) else { return nil }
+        return SetGoalEngine.goal(setNumber: done.count + 1, lastSets: last.sets,
                                   bestRecent: bestRecentSet(for: exercise.id), exercise: exercise,
-                                  repRange: plannedRepRange(for: exercise.id))
+                                  repRange: plannedRepRange(for: exercise.id), phase: goalPhase())
+    }
+
+    /// The plan marks this exercise as "top set to failure + back-off".
+    func isToFailure(_ exerciseId: UUID) -> Bool {
+        plannedWorkout?.exercises.first(where: { $0.exerciseId == exerciseId })?.isToFailure == true
     }
 
     /// Puts the goal into the current set (one tap on the goal row).

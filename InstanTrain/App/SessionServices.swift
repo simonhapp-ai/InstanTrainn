@@ -22,7 +22,7 @@ final class SessionServices {
     @ObservationIgnored let gemini: GeminiService
     @ObservationIgnored let health: HealthDataService
     @ObservationIgnored let analytics: ProductAnalytics
-    @ObservationIgnored let reminders = ReminderScheduler()
+    @ObservationIgnored let notifications: NotificationScheduler
 
     private(set) var profile: UserProfile
     @ObservationIgnored let defaults: UserDefaults
@@ -56,6 +56,7 @@ final class SessionServices {
         self.profiles = profiles
         self.plans = PlanRepository(store: store)
         self.articles = ArticleStore(client: supabase)
+        self.notifications = NotificationScheduler(defaults: defaults)
         self.exercisePhotos = ExercisePhotoStore(userId: user.id)
         self.analytics = analytics
         self.health = health
@@ -75,6 +76,7 @@ final class SessionServices {
         )
         workout.unit = profile.units
         workout.profileInputs = { [weak self] in self?.strengthInputs ?? StrengthProfileInputs() }
+        workout.goalPhase = { [weak self] in self?.profile.goalPhase ?? .maintenance }
         workout.weeklyGoal = { [weak self] in max(1, self?.plans.currentPlan()?.days(forWeekOf: .now).count ?? 3) }
         workout.refreshStrengthProfile()
 
@@ -426,4 +428,29 @@ final class SessionServices {
         workout.reloadHistory()
         if !workout.isActive { workout.restoreActiveWorkout() }
     }
+
+    // MARK: Notifications
+
+    /// Everything `NotificationPlanner` needs, read from today's data.
+    func notificationInput(now: Date = .now) -> NotificationPlanner.Input {
+        let plan = plans.currentPlan()
+        let calendar = Calendar.current
+        let weekStart = TrainingPlan.weekStart(of: now, calendar: calendar)
+        let thisWeek = workoutRepository.completedWorkouts().filter { $0.startedAt >= weekStart && $0.startedAt <= now }.count
+        let goal = OnboardingGoal(subGoals: profile.subGoals ?? [])
+        let article = NotificationPlanner.unreadArticle(articles.articles, read: notifications.readArticles, goal: goal)
+        return NotificationPlanner.Input(
+            now: now,
+            plannedTitle: { day in plan?.forWeek(of: day).day(on: day)?.workout.title },
+            today: streakDay(now),
+            streak: dailyStreak(now: now),
+            workoutsThisWeek: thisWeek,
+            unreadArticle: article.map { (slug: $0.slug, title: $0.title) }
+        )
+    }
+
+    func rescheduleNotifications() {
+        notifications.scheduleSoon { [weak self] in self?.notificationInput() }
+    }
+
 }

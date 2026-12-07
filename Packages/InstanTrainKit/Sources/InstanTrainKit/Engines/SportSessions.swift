@@ -9,9 +9,13 @@ public enum TrainingDiscipline: String, Codable, CaseIterable, Sendable, Hashabl
 
     public var id: String { rawValue }
 
+    /// What the app offers to choose: the gym and Hyrox (trained in the gym too). The other sports
+    /// stay decodable so older plans and profiles still load – they are just not offered any more.
+    public static let offered: [TrainingDiscipline] = [.strength, .hyrox]
+
     public var displayName: String {
         switch self {
-        case .strength: "Kraftsport"
+        case .strength: "Gym & Gewichte"
         case .calisthenics: "Calisthenics"
         case .running: "Laufen"
         case .hyrox: "Hyrox"
@@ -23,7 +27,7 @@ public enum TrainingDiscipline: String, Codable, CaseIterable, Sendable, Hashabl
 
     public var detail: String {
         switch self {
-        case .strength: "Muskeln und Kraft mit Gewichten"
+        case .strength: "Maschinen, Hanteln, Körpergewicht"
         case .calisthenics: "Kraft mit dem eigenen Körper"
         case .running: "Locker, Intervalle, langer Lauf"
         case .hyrox: "Laufen, Kraft und Stationen"
