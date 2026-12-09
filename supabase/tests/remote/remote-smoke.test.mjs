@@ -378,6 +378,69 @@ test('gemini-parser: onboarding, exercise change and machine photo stay inside t
   }
 })
 
+// ---- InstanTrack (schema `track`): friends, delivery queue, chat photos -----------
+
+/** PostgREST in the `track` schema (supabase-swift: client.schema("track")). */
+async function trackRest(user, path, { method = 'GET', body, prefer } = {}) {
+  const headers = { apikey: PUBLISHABLE, Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json',
+    'Accept-Profile': 'track', 'Content-Profile': 'track' }
+  if (prefer) headers.Prefer = prefer
+  const response = await fetch(`${URL_}/rest/v1/${path}`, { method, headers, body: body && JSON.stringify(body) })
+  const text = await response.text()
+  return { status: response.status, json: text ? JSON.parse(text) : null }
+}
+
+const storage = (user, path, init = {}) => fetch(`${URL_}/storage/v1/object/${path}`, {
+  ...init, headers: { apikey: PUBLISHABLE, Authorization: `Bearer ${user.token}`, ...init.headers },
+})
+
+test('InstanTrack: friend code, message with photo, fetch-and-delete (skipped until `track` is exposed)', async (t) => {
+  const probe = await trackRest(users.a, 'profiles?select=id')
+  if (probe.status === 406 || probe.json?.code === 'PGRST106') {
+    t.skip('schema track is not exposed yet (Dashboard → Data API → Exposed schemas)')
+    return
+  }
+  assert.equal(probe.status, 200, JSON.stringify(probe.json))
+  for (const [key, name] of [['a', 'Smoke A'], ['b', 'Smoke B']]) {
+    const created = await trackRest(users[key], 'profiles?select=friend_code', { method: 'POST', body: { id: users[key].upperId, display_name: name },
+      prefer: 'return=representation' })
+    assert.equal(created.status, 201, JSON.stringify(created.json))
+    users[key].code = created.json[0].friend_code
+    assert.match(users[key].code, /^[A-Z2-9]{8}$/)
+  }
+  const added = await trackRest(users.a, 'rpc/add_friend', { method: 'POST', body: { code: users.b.code.toLowerCase() } })
+  assert.equal(added.status, 200, JSON.stringify(added.json))
+  assert.equal(added.json[0].display_name, 'Smoke B')
+
+  // A sends a check-in with a photo, exactly like the app (lowercase path, upsert ignore-duplicates).
+  const message = id()
+  const path = `${users.a.id.toLowerCase()}/${message.toLowerCase()}.jpg`
+  const jpeg = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=', 'base64')
+  const upload = await storage(users.a, `track-chat/${path}`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' } })
+  assert.equal(upload.status, 200, await upload.text())
+  const forged = await storage(users.a, `track-chat/${users.b.id}/x.jpg`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg' } })
+  assert.ok(forged.status >= 400, 'upload into someone else\'s folder')
+  const row = { id: message, sender_id: users.a.upperId, recipient_id: users.b.upperId, kind: 'check_in',
+    body: { slot: 'morning', title: 'Skyr', emojis: '🥣', kcal: 320, day_progress: 0.2 }, photo_path: path, sent_at: iso() }
+  for (let i = 0; i < 2; i++) {
+    const sent = await trackRest(users.a, 'messages?on_conflict=id', { method: 'POST', body: row, prefer: 'resolution=ignore-duplicates,return=minimal' })
+    assert.equal(sent.status, 201, JSON.stringify(sent.json))
+  }
+
+  // B fetches, downloads the photo, deletes both.
+  const inbox = await trackRest(users.b, `messages?select=id,sender_id,kind,body,photo_path,sent_at&recipient_id=eq.${users.b.id}`)
+  assert.equal(inbox.status, 200)
+  assert.equal(inbox.json.length, 1)
+  assert.equal(inbox.json[0].body.kcal, 320)
+  const download = await storage(users.b, `authenticated/track-chat/${path}`)
+  assert.equal(download.status, 200)
+  const removed = await storage(users.b, 'track-chat', { method: 'DELETE', body: JSON.stringify({ prefixes: [path] }), headers: { 'Content-Type': 'application/json' } })
+  assert.equal(removed.status, 200)
+  assert.equal((await removed.json()).length, 1, 'recipient may delete the delivered photo')
+  assert.equal((await trackRest(users.b, `messages?id=eq.${message}`, { method: 'DELETE' })).status, 204)
+  assert.deepEqual((await trackRest(users.a, 'messages?select=id')).json, [])
+})
+
 // ---- account deletion (also the cleanup) -------------------------------------
 
 test('delete_my_account removes the user and all of their data', async () => {

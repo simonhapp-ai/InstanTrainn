@@ -8,56 +8,17 @@
 // claims the same way PostgREST sets them).
 import { test, before } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { PGlite } from '@electric-sql/pglite'
+import { createDb, as as asUser, rejects } from './harness.mjs'
 
-const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), '../../migrations')
 const USER_A = '0a000000-0000-4000-8000-00000000000a'
 const USER_B = '0b000000-0000-4000-8000-00000000000b'
 const BENCH = 'e1000000-0000-4000-8000-000000000001'
 
 let db
-
-const bootstrap = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create role service_role nologin bypassrls;
-  create schema auth;
-  create table auth.users (
-    id uuid primary key,
-    email text,
-    raw_user_meta_data jsonb default '{}'::jsonb
-  );
-  create function auth.uid() returns uuid language sql stable as $$
-    select nullif(current_setting('request.jwt.claims', true)::jsonb ->> 'sub', '')::uuid
-  $$;
-  grant usage on schema auth to anon, authenticated;
-  grant execute on function auth.uid() to anon, authenticated;
-`
-
-/** Runs statements as a signed-in user (or anon when uid is null) inside a transaction. */
-async function as(uid, sql, params = []) {
-  return db.transaction(async (tx) => {
-    await tx.query(`set local role ${uid === 'service' ? 'service_role' : uid ? 'authenticated' : 'anon'}`)
-    await tx.query(`select set_config('request.jwt.claims', $1, true)`, [
-      JSON.stringify(uid ? { sub: uid, role: 'authenticated' } : { role: 'anon' }),
-    ])
-    return tx.query(sql, params)
-  })
-}
-
-async function rejects(promise, pattern) {
-  await assert.rejects(promise, (error) => pattern.test(String(error.message)), `expected error matching ${pattern}`)
-}
+const as = (uid, sql, params) => asUser(db, uid, sql, params)
 
 before(async () => {
-  db = new PGlite()
-  await db.exec(bootstrap)
-  for (const file of readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
-    await db.exec(readFileSync(join(migrationsDir, file), 'utf8'))
-  }
+  db = await createDb()
   await db.query(`insert into auth.users (id, email, raw_user_meta_data) values
     ($1, 'a@example.test', '{"display_name":"A"}'), ($2, 'b@example.test', '{}')`, [USER_A, USER_B])
 

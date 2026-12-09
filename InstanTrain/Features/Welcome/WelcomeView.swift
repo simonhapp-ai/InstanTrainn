@@ -212,8 +212,8 @@ struct WelcomeView: View {
 /// Provider details live in `Impressum` (the same as the other apps of the provider).
 enum PrivacyPolicy {
     /// Bump to ask everybody again after a material change.
-    static let version = "1.3"
-    static let date = "3. Dezember 2026"
+    static let version = "1.4"
+    static let date = "9. Dezember 2026"
     static let controller = "\(Impressum.owner), \(Impressum.business) · \(Impressum.street), \(Impressum.city) · Kontakt: \(Impressum.email)"
 
     static let sections: [(title: String, text: String)] = [
@@ -223,7 +223,7 @@ enum PrivacyPolicy {
         ("Lokal zuerst",
          "Alles, was du einträgst, wird zuerst auf deinem Gerät gespeichert. Ohne Konto verlassen deine Trainings- und Körperdaten und dein Befinden dein Gerät nicht."),
         ("Konto und Synchronisierung",
-         "Mit einem Konto (E-Mail, „Mit Apple anmelden“ oder Google) speichern wir Trainings, Pläne, Körpergewicht, deinen täglichen Check-in und Profilangaben zusätzlich in einer Datenbank bei unserem Hosting-Anbieter Supabase. Zugriffsregeln (Row Level Security) sorgen dafür, dass nur du deine Daten lesen kannst. Von Apple oder Google erhalten wir nur, was du freigibst – in der Regel E-Mail und Name."),
+         "Mit einem Konto (E-Mail, „Mit Apple anmelden“ oder Google) speichern wir Trainings, Pläne, Körpergewicht, deinen täglichen Check-in und Profilangaben zusätzlich in einer Datenbank bei unserem Hosting-Anbieter Supabase. Zugriffsregeln (Row Level Security) sorgen dafür, dass nur du deine Daten lesen kannst. Von Apple oder Google erhalten wir nur, was du freigibst – in der Regel E-Mail und Name. Dasselbe Instan-Konto funktioniert auch in unserer App InstanTrack; dort gelten für Freunde und Chat deren eigene Datenschutzhinweise. Deine Trainingsdaten siehst nur du."),
         ("Gesundheitsbezogene Daten",
          "Training, Körpergewicht, Verletzungen und dein täglicher Check-in (wie es dir geht, z. B. „krank“, und wie das Essen lief) können Gesundheitsdaten sein. Wir verarbeiten sie nur, weil du hier zustimmst, und nur, um dir die Funktionen der App zu bieten. Du kannst die Zustimmung jederzeit widerrufen, indem du dein Konto löschst."),
         ("Apple Health",
@@ -241,7 +241,7 @@ enum PrivacyPolicy {
         ("Keine Werbung, kein Tracking",
          "Keine Werbung, keine Analyse- oder Tracking-Dienste von Drittanbietern."),
         ("Löschen",
-         "Im Profil unter „Konto löschen“ entfernst du alle deine Daten – auf dem Gerät und auf dem Server. Lokale Daten verschwinden außerdem, wenn du die App löschst."),
+         "Im Profil unter „Konto löschen“ entfernst du alle deine Daten – auf dem Gerät und auf dem Server, auch die deines Instan-Kontos in InstanTrack. Lokale Daten verschwinden außerdem, wenn du die App löschst."),
         ("Deine Rechte",
          "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit, Widerspruch und Widerruf deiner Einwilligung (mit Wirkung für die Zukunft) – schreib uns an \(Impressum.email). Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei der Landesbeauftragten für den Datenschutz Niedersachsen."),
     ]

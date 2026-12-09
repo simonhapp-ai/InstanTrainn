@@ -6,7 +6,7 @@
   "scripts": {
     "gen:seed": "node scripts/generate_seed_sql.mjs",
     "gen:icon": "node scripts/generate_app_icon.mjs",
-    "test:rls": "node --test supabase/tests/rls/rls.test.mjs",
+    "test:rls": "node --test supabase/tests/rls/*.test.mjs",
     "test:functions": "node --test supabase/functions/gemini-parser/validate.test.ts",
     "test:remote": "node --test --test-concurrency=1 supabase/tests/remote/remote-smoke.test.mjs"
   },

@@ -43,6 +43,13 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 
 ## Data & sync
 
+* **This Supabase project is shared with InstanTrack** (sibling app, `../InstanTrack`): one Instan account for both
+  apps (Apple client IDs and redirect URLs for `instantrain://` and `instantrack://`). InstanTrack's tables live in
+  the schema **`track`** (exposed under Data API → Exposed schemas; `config.toml` lists it) and its migrations live
+  **here** in `supabase/migrations/` – never in the InstanTrack repo (one migration history per project).
+  `track.messages` is a delivery queue (the recipient's app fetches and deletes; photos in the private bucket
+  `track-chat`). `delete_my_account` removes the account in both apps. RLS tests: `supabase/tests/rls/track.test.mjs`.
+
 * Domain types in `InstanTrainKit` are also the Supabase row format (snake_case `CodingKeys`).
   Changing a field = change the type, the migration and the RLS tests together.
 * Client generates UUIDs; uploads are idempotent upserts on `id`; deletes are soft (`deleted_at`).
@@ -128,7 +135,7 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
   Maschinenfotos) and only prepared by `PhotoPrivacy` (faces pixelated + blurred, ≤ 1 024 px, JPEG ≤ 380 KB, no
   metadata); without consent only the read text. A photo answer never sets weight/reps, confidence < 0.5 is dropped.
   The key must come from the library. Always a proposal in the block, nothing changes before "Übernehmen"
-  (`WorkoutService.applyChange`; said weight/reps win). Bump `PrivacyPolicy.version` when this changes (now 1.2).
+  (`WorkoutService.applyChange`; said weight/reps win). Bump `PrivacyPolicy.version` when this changes (now 1.4).
   Exercise photos and setup notes ("Life Fitness · Sitz 4") live in `ExercisePhotoStore` – **on the device**, one per
   exercise, also shown in the plan.
 * Food will later come from the nutrition app / other trackers via an API; until then only the check-in status.
@@ -246,3 +253,22 @@ npm run test:remote
 
 Supabase CLI 3.x: run CLI commands in the user's terminal (login token is in the keychain);
 `npx supabase db push --linked --yes`, `npx supabase functions deploy <name> --use-api --yes`.
+
+## To-Do vor Release
+
+Offen (Stand 7 Dec 2026) – erledigte Punkte hier streichen:
+
+- [ ] `PrivacyPolicy.controller` ausfüllen (Verantwortlicher im Datenschutztext).
+- [ ] App Store Connect: Datenschutz-URL und Support-URL eintragen.
+- [ ] App Store Connect: Privacy-Labels nach `docs/app-store-privacy-labels.md` durchklicken.
+- [ ] Build archivieren, hochladen und der Version zuordnen.
+- [ ] `food_parse` aus der Edge Function `gemini-parser` entfernen (kein Ernährungs-Feature mehr).
+- [ ] UI zum Löschen von Sporteinheiten (`deleteSportActivity`) und Körpergewicht (`deleteBodyWeight`).
+- [ ] Sync-Pull vom Main Actor nehmen.
+- [ ] Vorschauen nachholen: Schritt „Phase & Stil“ im Plan-Setup und Satz-Logger mit „bis Versagen“
+      (eigene `-uiPreview`-Namen anlegen).
+- [ ] **Übungen flexibler tauschen** – ohne den Plan neu zu konfigurieren.
+- [ ] **Maschinenerkennung verbessern** – hinter einem BETA-Flag.
+- [ ] **KI-Trainingsbewertung** (optional, deterministische Regeln bleiben die Basis – Non-negotiable 6).
+- [ ] **Reihenfolge und Muskelversagen beachten** – Übungsreihenfolge und Sätze bis zum Versagen in
+      Startgewichten, Zielen und Volumen berücksichtigen.
