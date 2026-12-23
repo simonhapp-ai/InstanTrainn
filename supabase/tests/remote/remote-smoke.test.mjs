@@ -441,6 +441,33 @@ test('InstanTrack: friend code, message with photo, fetch-and-delete (skipped un
   assert.deepEqual((await trackRest(users.a, 'messages?select=id')).json, [])
 })
 
+test('InstanTrack: food-photo checks the input and answers or fails calmly (skipped until deployed)', async (t) => {
+  const call = (body, token = users.a.token) => fetch(`${URL_}/functions/v1/food-photo`, {
+    method: 'POST',
+    headers: { apikey: PUBLISHABLE, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const invalid = await call({ image: 'iVBORw0KGgo=' })
+  if (invalid.status === 404) {
+    t.skip('food-photo is not deployed yet')
+    return
+  }
+  assert.equal(invalid.status, 400, 'JPEG only')
+  assert.equal((await call({ image: GREY_JPEG, prompt: 'x' })).status, 400, 'fixed prompt')
+  assert.equal((await call({ image: GREY_JPEG }, PUBLISHABLE)).status, 401, 'signed-in users only')
+
+  const photo = await call({ image: GREY_JPEG })
+  const seen = await photo.json()
+  console.log(`  food-photo: HTTP ${photo.status}, ${JSON.stringify(seen.foods ?? seen.error)}`)
+  if (photo.status === 200) {
+    assert.ok(seen.foods.length <= 1, 'a grey square is no meal')
+    const scans = await trackRest(users.a, 'photo_scans?select=count')
+    assert.deepEqual(scans.json, [{ count: 1 }])
+  } else {
+    assert.ok([429, 502, 503, 504].includes(photo.status), `food-photo: ${photo.status}`)
+  }
+})
+
 // ---- account deletion (also the cleanup) -------------------------------------
 
 test('delete_my_account removes the user and all of their data', async () => {

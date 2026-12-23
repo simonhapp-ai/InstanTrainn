@@ -28,3 +28,7 @@ enable_confirmations = true
 # @supabase/server (auth: 'user'), so the platform check can stay on.
 [functions.gemini-parser]
 verify_jwt = true
+
+# InstanTrack: food photos → Gemma 4 on Cloudflare Workers AI.
+[functions.food-photo]
+verify_jwt = true

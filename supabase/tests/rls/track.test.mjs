@@ -115,6 +115,27 @@ test('expired messages disappear for the recipient; the sender cleans them up', 
   assert.equal((await as(A, 'delete from track.messages where id = $1', [old])).affectedRows, 1)
 })
 
+test('photo scans: only the edge function counts, per user and for everyone', async () => {
+  const claim = async (uid, user, total) =>
+    (await as('service', 'select track.claim_photo_scan($1, $2, $3) as r', [uid, user, total])).rows[0].r
+  assert.equal(await claim(A, 2, 10), 'ok')
+  assert.equal(await claim(A, 2, 10), 'ok')
+  assert.equal(await claim(A, 2, 10), 'user_limit')
+  assert.equal(await claim(B, 2, 3), 'ok')
+  assert.equal(await claim(B, 2, 3), 'total_limit')
+  // Everyone sees only their own counter and cannot change it or book for others.
+  assert.deepEqual((await as(A, 'select user_id, count from track.photo_scans')).rows, [{ user_id: A, count: 2 }])
+  await rejects(as(A, 'update track.photo_scans set count = 0'), /permission denied/)
+  await rejects(as(A, 'delete from track.photo_scans'), /permission denied/)
+  await rejects(as(A, `insert into track.photo_scans (user_id, day, count) values ($1, '2020-01-01', 0)`, [A]), /permission denied/)
+  await rejects(as(A, 'select track.claim_photo_scan($1, 99, 99)', [A]), /permission denied/)
+  await rejects(as(null, 'select * from track.photo_scans'), /permission denied/)
+  // Old days are cleaned up.
+  await as('service', `insert into track.photo_scans (user_id, day, count) values ($1, current_date - 30, 5)`, [B])
+  await claim(B, 5, 100)
+  assert.equal((await as(B, 'select * from track.photo_scans')).rows.length, 1)
+})
+
 test('ending a friendship stops new messages; account deletion removes everything', async () => {
   assert.equal((await as(B, 'delete from track.friendships')).affectedRows, 1)
   await rejects(as(A, `insert into track.messages (id, sender_id, recipient_id, kind, body, sent_at)
@@ -129,6 +150,7 @@ test('ending a friendship stops new messages; account deletion removes everythin
     const { rows } = await db.query(`select count(*)::int as n from ${table}`)
     assert.equal(rows[0].n, table === 'track.profiles' ? 2 : 0, `${table} after delete`)
   }
+  assert.equal((await db.query('select 1 from track.photo_scans where user_id = $1', [A])).rows.length, 0)
 })
 
 test('blocking ends the friendship and stops codes both ways, silently', async () => {
