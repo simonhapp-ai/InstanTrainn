@@ -470,6 +470,38 @@ test('InstanTrack: food-photo checks the input and answers or fails calmly (skip
 
 // ---- account deletion (also the cleanup) -------------------------------------
 
+test('InstanTrack: group chat and reaction (skipped until migration 20 is live)', async (t) => {
+  const group = id()
+  const created = await trackRest(users.a, 'rpc/create_group', { method: 'POST', body: { gid: group, group_name: 'Smoke', people: [users.b.upperId] } })
+  if (created.json?.code === 'PGRST202' || created.json?.code === 'PGRST106') {
+    t.skip('groups are not live yet (npx supabase db push)')
+    return
+  }
+  assert.equal(created.status, 204, JSON.stringify(created.json))
+  const mine = await trackRest(users.b, 'rpc/my_groups', { method: 'POST', body: {} })
+  assert.equal(mine.json.length, 1)
+  assert.deepEqual(mine.json[0].members.map((m) => m.display_name).sort(), ['Smoke A', 'Smoke B'])
+
+  const message = id()
+  const send = (user, mid, kind, body) => trackRest(user, 'rpc/send_to_group', { method: 'POST',
+    body: { gid: group, mid, message_kind: kind, message_body: body, photo: null, sent: iso() } })
+  for (let i = 0; i < 2; i++) {
+    const sent = await send(users.a, message, 'check_in', { slot: 'midday', kcal: 640, items: [{ emoji: '🥗', name: 'Bowl', amount: '420 g', kcal: 640 }] })
+    assert.equal(sent.status, 204, JSON.stringify(sent.json))
+  }
+  const inbox = await trackRest(users.b, `messages?select=*&recipient_id=eq.${users.b.id}`)
+  assert.equal(inbox.json.length, 1, 'a retry arrives once')
+  assert.equal(inbox.json[0].message_id.toLowerCase(), message.toLowerCase())
+  assert.equal(inbox.json[0].body.items[0].name, 'Bowl')
+  assert.equal((await send(users.b, id(), 'reaction', { target: message, emoji: '🔥', author: users.a.upperId })).status, 204)
+  const reactions = await trackRest(users.a, `messages?select=kind,body&recipient_id=eq.${users.a.id}`)
+  assert.equal(reactions.json[0].body.emoji, '🔥')
+  for (const user of [users.a, users.b]) {
+    assert.equal((await trackRest(user, 'rpc/leave_group', { method: 'POST', body: { gid: group } })).status, 204)
+  }
+  assert.deepEqual((await trackRest(users.a, 'rpc/my_groups', { method: 'POST', body: {} })).json, [])
+})
+
 test('delete_my_account removes the user and all of their data', async () => {
   for (const key of ['a', 'b']) {
     const { status } = await rest(users[key], 'rpc/delete_my_account', { method: 'POST', body: {} })

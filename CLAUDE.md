@@ -48,8 +48,9 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
   the schema **`track`** (exposed under Data API → Exposed schemas; `config.toml` lists it) and its migrations live
   **here** in `supabase/migrations/` – never in the InstanTrack repo (one migration history per project).
   `track.messages` is a delivery queue (the recipient's app fetches and deletes; photos in the private bucket
-  `track-chat`). `track.photo_scans` only counts scans for the edge function `food-photo` (Gemma 4 on Cloudflare Workers AI,
-  secrets `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_AI_TOKEN`; photos are never stored or logged). `delete_my_account` removes the account in both apps. RLS tests: `supabase/tests/rls/track.test.mjs`.
+  `track-chat`). Groups (`track.groups`, `track.group_members`) are only reachable through RPCs; `track.send_to_group` writes one
+  row per member. `track.photo_scans` only counts scans for the edge function `food-photo` (Gemma 4 on Cloudflare Workers AI,
+  secrets `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_AI_TOKEN`; photos are never stored or logged). `delete_my_account` removes the account in both apps. RLS tests: `supabase/tests/rls/track.test.mjs`, `track-groups.test.mjs`.
 
 * Domain types in `InstanTrainKit` are also the Supabase row format (snake_case `CodingKeys`).
   Changing a field = change the type, the migration and the RLS tests together.
