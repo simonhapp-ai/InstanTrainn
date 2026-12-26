@@ -1,4 +1,4 @@
-import AVFoundation
+@preconcurrency import AVFoundation
 import Foundation
 import Observation
 import Speech
@@ -7,8 +7,10 @@ import InstanTrainKit
 /// On-device speech → text for the guided voice onboarding (de-DE).
 ///
 /// The microphone runs for the whole conversation; every question gets its own segment
-/// (`nextSegment()` closes the answer and starts a fresh recognition request on the same audio
-/// stream). Long answers or pauses that end a recognition request are continued seamlessly.
+/// (`nextSegment()` waits for the last words and starts a fresh recognition on the same audio stream).
+/// Pauses never shorten an answer: iOS 26 uses Apple's dictation engine (`DictationSession`), older systems
+/// `SFSpeechRecognizer`, whose silent restarts after a pause are put back together by `TranscriptAssembler`.
+/// While no recogniser is connected the audio waits in `AudioFeed`. Same engine as in InstanTrack.
 ///
 /// Privacy: audio never leaves the device and is never stored. Recognition runs on the device
 /// whenever the recognizer supports it (`requiresOnDeviceRecognition`); only text is used.
@@ -55,15 +57,23 @@ final class SpeechOnboardingService {
     private(set) var levels: [Double] = Array(repeating: 0, count: 28)
     private(set) var isOnDevice = false
 
-    @ObservationIgnored private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "de-DE"))
+    private static let language = Locale(identifier: "de-DE")
+    @ObservationIgnored private lazy var recognizer = SFSpeechRecognizer(locale: Self.language)
     @ObservationIgnored private var engine: AVAudioEngine?
-    @ObservationIgnored private let requests = RequestBox()
+    @ObservationIgnored private let feed = AudioFeed()
+    @ObservationIgnored private var assembler = TranscriptAssembler()
+    /// `DictationSession` (iOS 26) – `AnyObject` because stored properties cannot be limited to a system version.
+    @ObservationIgnored private var dictation: AnyObject?
+    @ObservationIgnored private var request: SFSpeechAudioBufferRecognitionRequest?
+    @ObservationIgnored private var requestEnded = false
+    /// The answer is being closed: an ended request is not replaced.
+    @ObservationIgnored private var isClosing = false
+    @ObservationIgnored private var lastResult = Date.distantPast
     @ObservationIgnored private var task: SFSpeechRecognitionTask?
-    /// Text of earlier requests within the current answer (after a recognition restart).
-    @ObservationIgnored private var committed = ""
     /// Results of an older request are ignored.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var recentRestarts: [Date] = []
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     var isListening: Bool { state == .listening }
 
@@ -90,21 +100,36 @@ final class SpeechOnboardingService {
         guard state != .listening, state != .requesting else { return }
         state = .requesting
         guard await requestPermissions() else { state = .denied; return }
-        guard let recognizer, recognizer.isAvailable else {
-            state = .unavailable("Die Spracherkennung ist gerade nicht verfügbar.")
-            return
-        }
+        // Left the screen while iOS asked.
+        guard state == .requesting else { return }
         do {
-            committed = transcript
+            // The microphone first: what is said while the recogniser starts waits in the feed.
             try startAudio()
-            startRecognition(with: recognizer)
             state = .listening
             lastActivity = .now
         } catch {
             stopAudio()
             state = .unavailable("Das Mikrofon konnte nicht gestartet werden.")
+            return
         }
+        await startRecognition()
     }
+
+    /// "Fertig": waits for the last words, stops the microphone and returns everything that was said.
+    func finish() async -> String {
+        if state == .listening {
+            // The last syllable is still on its way.
+            try? await Task.sleep(for: .milliseconds(250))
+            if state == .listening {
+                stopMicrophone()
+                await closeRecognition()
+            }
+        }
+        stop()
+        return answer
+    }
+
+    private var answer: String { transcript.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     /// Pauses the microphone; the answer so far is kept.
     func pause() {
@@ -113,24 +138,21 @@ final class SpeechOnboardingService {
         state = .paused
     }
 
-    /// Closes the current answer and starts the next one (the microphone keeps running).
+    /// Closes the current answer – with its last words – and starts the next one. The microphone keeps running; what is
+    /// said meanwhile already belongs to the next answer.
     @discardableResult
-    func nextSegment() -> String {
-        let answer = String(transcript.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.maxCharacters))
-        committed = ""
+    func nextSegment() async -> String {
+        if state == .listening { await closeRecognition() }
+        let answer = answer
         transcript = ""
+        assembler = TranscriptAssembler()
         lastActivity = .now
-        if state == .listening, let recognizer {
-            requests.end()
-            task?.cancel()
-            startRecognition(with: recognizer)
-        }
+        if state == .listening { Task { await startRecognition() } }
         return answer
     }
 
     /// Stops listening and keeps the text recognised so far.
     func stop() {
-        requests.end()
         stopAudio()
         if state == .listening || state == .requesting || state == .paused { state = .finished }
     }
@@ -138,7 +160,7 @@ final class SpeechOnboardingService {
     func reset() {
         stop()
         transcript = ""
-        committed = ""
+        assembler = TranscriptAssembler()
         levels = Array(repeating: 0, count: levels.count)
         state = .idle
     }
@@ -166,27 +188,98 @@ final class SpeechOnboardingService {
         // Objective-C exception and kill the app – fail softly instead.
         guard format.sampleRate > 0, format.channelCount > 0 else { throw SpeechAudioError.noInput }
         input.installTap(onBus: 0, bufferSize: 1024, format: format,
-                         block: Self.makeTap(requests: requests) { [weak self] level in
+                         block: Self.makeTap(feed: feed) { [weak self] level in
                              Task { @MainActor in self?.push(level: level) }
                          })
         engine.prepare()
         try engine.start()
         self.engine = engine
+        observeInterruptions(of: engine)
     }
 
-    private func startRecognition(with recognizer: SFSpeechRecognizer) {
+    /// Results of the closed answer must not reach the next one: `generation` moves on.
+    private func closeRecognition() async {
+        isClosing = true
+        // The recogniser may still be starting (a short answer) – its audio is waiting in the feed.
+        await wait(upTo: .seconds(2)) { self.dictation != nil || self.request != nil || self.state != .listening }
+        feed.hold()
+        if #available(iOS 26.0, *), let session = dictation as? DictationSession {
+            var isWritten = false
+            Task { await session.finish(); isWritten = true }
+            await wait(upTo: .seconds(2)) { isWritten }
+        } else if let request {
+            request.endAudio()
+            await wait(upTo: .seconds(2)) { self.requestEnded || self.state != .listening }
+        }
+        isClosing = false
+        endRecognition()
+    }
+
+    private func wait(upTo limit: Duration, until done: () -> Bool) async {
+        let deadline = ContinuousClock.now + limit
+        while !done(), ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(40)) }
+    }
+
+    private func startRecognition() async {
+        assembler.closePart()
         generation += 1
         let current = generation
+        if #available(iOS 26.0, *), let session = await DictationSession(language: Self.language, vocabulary: Self.vocabulary) {
+            guard current == generation, state == .listening else { return session.cancel() }
+            do {
+                try await session.start(feed: feed) { [weak self] piece, isFinal in
+                    guard let self, current == self.generation else { return }
+                    if isFinal { self.assembler.append(final: piece) } else { self.assembler.set(volatile: piece) }
+                    self.publish()
+                } onFailure: { [weak self] in
+                    guard let self, current == self.generation, self.state == .listening, !self.isClosing else { return }
+                    // The text stays; the older recogniser goes on from here.
+                    self.dictation = nil
+                    self.feed.hold()
+                    self.startRequest()
+                }
+                guard current == generation else { return session.cancel() }
+                dictation = session
+                isOnDevice = true
+                return
+            } catch {
+                session.cancel()
+            }
+        }
+        guard current == generation, state == .listening else { return }
+        startRequest()
+    }
+
+    private func startRequest() {
+        guard let recognizer else {
+            stop()
+            state = .unavailable("Die Spracherkennung ist gerade nicht verfügbar.")
+            return
+        }
+        generation += 1
+        let current = generation
+        assembler.closePart()
+        requestEnded = false
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
         request.addsPunctuation = true
+        request.taskHint = .dictation
         request.contextualStrings = Self.vocabulary
         isOnDevice = recognizer.supportsOnDeviceRecognition
-        if isOnDevice { request.requiresOnDeviceRecognition = true }
-        requests.set(request)
-        task = recognizer.recognitionTask(with: request, resultHandler: Self.makeResultHandler { [weak self] text, isFinal in
-            Task { @MainActor in self?.receive(text: text, isFinal: isFinal, generation: current) }
+        request.requiresOnDeviceRecognition = isOnDevice
+        self.request = request
+        nonisolated(unsafe) let sink = request
+        let connection = feed.connect { sink.append($0) }
+        task = recognizer.recognitionTask(with: request, resultHandler: Self.makeResultHandler(feed: feed, connection: connection) { [weak self] result in
+            Task { @MainActor in self?.receive(result, generation: current) }
         })
+    }
+
+    private func publish() {
+        let text = String(assembler.text.prefix(Self.maxCharacters))
+        guard text != transcript else { return }
+        transcript = text
+        lastActivity = .now
     }
 
     private func push(level: Double) {
@@ -194,39 +287,85 @@ final class SpeechOnboardingService {
         levels.append(level)
     }
 
-    private func receive(text: String?, isFinal: Bool, generation: Int) {
+    private func receive(_ result: SpeechResult, generation: Int) {
         guard generation == self.generation else { return }
-        if let text, !text.isEmpty {
-            let joined = committed.isEmpty ? text : committed + " " + text
-            if joined != transcript {
-                transcript = String(joined.prefix(Self.maxCharacters))
-                lastActivity = .now
-            }
+        if let text = result.text {
+            assembler.update(text, endsUtterance: result.endsUtterance, pause: Date.now.timeIntervalSince(lastResult))
+            lastResult = .now
+            publish()
         }
-        // A request ended (time limit, long pause, error): keep listening with a new one.
-        guard isFinal, state == .listening, let recognizer else { return }
-        committed = transcript
+        guard result.isLast else { return }
+        requestEnded = true
+        // A request ended (time limit, long pause, error): go on with a new one, the audio waits meanwhile.
+        guard state == .listening, !isClosing else { return }
         recentRestarts = recentRestarts.filter { $0.timeIntervalSinceNow > -3 } + [.now]
         if recentRestarts.count > 5 {
             stop()
             state = .unavailable("Die Spracherkennung hat gerade Probleme. Schreib deine Antworten einfach.")
             return
         }
-        startRecognition(with: recognizer)
+        startRequest()
     }
 
-    private func stopAudio() {
+    /// Headphones in or out stop the engine silently; a call takes the microphone away.
+    private func observeInterruptions(of engine: AVAudioEngine) {
+        let center = NotificationCenter.default
+        observers = [
+            center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.restartMicrophone() }
+            },
+            center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+                let began = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue
+                if began { Task { @MainActor in self?.pause() } }
+            },
+        ]
+    }
+
+    private func restartMicrophone() {
+        guard state == .listening, !isClosing else { return }
+        stopMicrophone()
+        do { try startAudio() } catch { return pause() }
+        // The old recogniser takes only one audio format per request.
+        if request != nil {
+            feed.hold()
+            request?.endAudio()
+            startRequest()
+        }
+    }
+
+    private func stopMicrophone() {
+        observers.forEach(NotificationCenter.default.removeObserver)
+        observers = []
         engine?.stop()
         engine?.inputNode.removeTap(onBus: 0)
         engine = nil
+    }
+
+    private func endRecognition() {
         generation += 1
+        if #available(iOS 26.0, *) { (dictation as? DictationSession)?.cancel() }
+        dictation = nil
         task?.cancel()
         task = nil
-        requests.set(nil)
+        request = nil
+        assembler.closePart()
+    }
+
+    private func stopAudio() {
+        stopMicrophone()
+        endRecognition()
+        feed.clear()
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     // MARK: Background callbacks (never main-actor isolated)
+
+    nonisolated private struct SpeechResult: Sendable {
+        var text: String?
+        /// The recogniser closed an utterance: after a pause it starts over with an empty text.
+        var endsUtterance: Bool
+        var isLast: Bool
+    }
 
     nonisolated private static func requestSpeechAuthorization() async -> SFSpeechRecognizerAuthorizationStatus {
         await withCheckedContinuation { continuation in
@@ -234,13 +373,13 @@ final class SpeechOnboardingService {
         }
     }
 
-    /// Audio tap: feeds the current recognition request and reports a smoothed RMS level (0…1).
+    /// Audio tap: feeds the recogniser and reports a smoothed RMS level (0…1).
     nonisolated private static func makeTap(
-        requests: RequestBox,
+        feed: AudioFeed,
         onLevel: @escaping @Sendable (Double) -> Void
     ) -> AVAudioNodeTapBlock {
         { buffer, _ in
-            requests.append(buffer)
+            feed.append(buffer)
             guard let samples = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return }
             let count = Int(buffer.frameLength)
             var sum: Float = 0
@@ -253,29 +392,15 @@ final class SpeechOnboardingService {
     }
 
     nonisolated private static func makeResultHandler(
-        onText: @escaping @Sendable (String?, Bool) -> Void
+        feed: AudioFeed, connection: Int, onResult: @escaping @Sendable (SpeechResult) -> Void
     ) -> (SFSpeechRecognitionResult?, Error?) -> Void {
         { result, error in
-            onText(result?.bestTranscription.formattedString, (result?.isFinal ?? false) || error != nil)
+            let isLast = (result?.isFinal ?? false) || error != nil
+            // Right here, not on the main thread: the next words already wait for the next request.
+            if isLast { feed.hold(connection) }
+            onResult(SpeechResult(text: result?.bestTranscription.formattedString,
+                                  endsUtterance: result?.speechRecognitionMetadata != nil, isLast: isLast))
         }
-    }
-}
-
-/// The recognition request the audio tap feeds – swapped per answer while the audio keeps running.
-nonisolated final class RequestBox: @unchecked Sendable {
-    private let lock = NSLock()
-    private var request: SFSpeechAudioBufferRecognitionRequest?
-
-    func set(_ request: SFSpeechAudioBufferRecognitionRequest?) {
-        lock.withLock { self.request = request }
-    }
-
-    func append(_ buffer: AVAudioPCMBuffer) {
-        lock.withLock { request }?.append(buffer)
-    }
-
-    func end() {
-        lock.withLock { request }?.endAudio()
     }
 }
 

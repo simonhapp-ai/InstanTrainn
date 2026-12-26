@@ -1,12 +1,12 @@
-// food-photo – what is on a food photo and roughly how much (InstanTrack).
+// food-photo – what is on a food photo, or what somebody said they ate, and roughly how much (InstanTrack).
 //
-// POST /functions/v1/food-photo   { "image": "<base64 JPEG ≤ 380 KB, no metadata>" }
+// POST /functions/v1/food-photo   { "image": "<base64 JPEG ≤ 380 KB, no metadata>" } or { "text": "Zwei Brote mit …" }
 // -> { "success": true, "model": "…", "foods": [{ "name", "grams", "min", "max", "sure", "kcal", "protein", "carbs", "fat" }] }
 // -> { "success": false, "error": { "code": "…", "message": "…" } }
 //
-// Gemma 4 on Cloudflare Workers AI. Signed-in users only, with their consent (asked in the app). The photo is passed
+// Gemma 4 on Cloudflare Workers AI. Signed-in users only, with their consent (asked in the app). The photo or text is passed
 // on and forgotten: nothing is stored or logged, only a counter per user and day. Every failure is fine for the app –
-// it falls back to the classifier on the iPhone.
+// it says why there is no result. There is no weaker AI behind this one.
 
 import { fromSupabaseUrl, withSupabase } from 'npm:@supabase/server@1'
 import { AIError, loadConfiguration, recognize } from './cloudflare.ts'
@@ -55,7 +55,7 @@ export default {
       if (claim !== 'ok') return failure(429, 'daily_limit', 'No scans left for today.')
 
       try {
-        const foods = validateFoods(await recognize(request.value.image, config))
+        const foods = validateFoods(await recognize(request.value, config), 'text' in request.value ? request.value.text : undefined)
         if (!foods.ok) return failure(502, 'ai_invalid_response', foods.error)
         return Response.json({ success: true, model: config.model, foods: foods.value })
       } catch (error) {

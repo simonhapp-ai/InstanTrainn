@@ -17,6 +17,7 @@ struct TrainingEntryView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var speech = SpeechOnboardingService()
+    @State private var isFinishing = false
     @State private var typed = ""
     @State private var blocks: [Block] = []
     @State private var date = Date.now
@@ -115,9 +116,15 @@ struct TrainingEntryView: View {
     }
 
     private func takeOver() {
-        let text = speech.transcript
-        speech.reset()
-        add(from: text)
+        guard !isFinishing else { return }
+        isFinishing = true
+        Task {
+            // Waits for the last spoken words.
+            let text = await speech.finish()
+            speech.reset()
+            isFinishing = false
+            add(from: text)
+        }
     }
 
     private func takeOverTyped() {

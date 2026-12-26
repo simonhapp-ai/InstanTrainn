@@ -10,6 +10,9 @@ supabase/.temp/
 *.p12
 *.mobileprovision
 
+# --- Own food photos for `npm run eval:food` (private) ---
+food-eval/
+
 # --- Xcode ---
 DerivedData/
 build/

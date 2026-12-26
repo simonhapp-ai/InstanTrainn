@@ -1,6 +1,6 @@
 // Minimal client for Cloudflare Workers AI (OpenAI-compatible chat endpoint).
 // Account id and token are function secrets – never in the app.
-import { parseModelText, RESPONSE_SCHEMA, SYSTEM_PROMPT, USER_PROMPT } from './validate.ts'
+import { type Input, parseModelText, RESPONSE_SCHEMA, SYSTEM_PROMPT, TEXT_SYSTEM_PROMPT, USER_PROMPT } from './validate.ts'
 
 export interface Configuration {
   accountId: string
@@ -9,6 +9,8 @@ export interface Configuration {
   model: string
   timeoutMs: number
   maxTokens: number
+  /** A whole day in one text has more foods than one plate. */
+  maxTextTokens: number
   /** Scans per account and day, and for everyone together (cost guard on a paid plan; the free plan stops by itself). */
   userDailyLimit: number
   totalDailyLimit: number
@@ -25,6 +27,7 @@ export function loadConfiguration(env: (key: string) => string | undefined): Con
     model: env('FOOD_PHOTO_MODEL') || '@cf/google/gemma-4-26b-a4b-it',
     timeoutMs: Number(env('FOOD_PHOTO_TIMEOUT_MS') || 20_000),
     maxTokens: Number(env('FOOD_PHOTO_MAX_TOKENS') || 1400),
+    maxTextTokens: Number(env('FOOD_TEXT_MAX_TOKENS') || 2600),
     userDailyLimit: Number(env('FOOD_PHOTO_USER_DAILY') || 20),
     totalDailyLimit: Number(env('FOOD_PHOTO_TOTAL_DAILY') || 1000),
     endpoint: env('CLOUDFLARE_ENDPOINT') || 'https://api.cloudflare.com/client/v4',
@@ -45,12 +48,12 @@ export class AIError extends Error {
 /** Cloudflare: 3036 = the free daily allocation is used up. */
 const DAILY_ALLOCATION_USED = 3036
 
-/** One photo → the model's JSON, not validated yet. No retries on limits: the app falls back to the iPhone at once. */
-export async function recognize(image: string, config: Configuration, fetchImpl: typeof fetch = fetch): Promise<unknown> {
+/** One photo or text → the model's JSON, not validated yet. No retries on limits: the app tells the user at once. */
+export async function recognize(input: Input, config: Configuration, fetchImpl: typeof fetch = fetch): Promise<unknown> {
   const deadline = Date.now() + config.timeoutMs
-  let response = await call(image, true, config, deadline, fetchImpl)
+  let response = await call(input, true, config, deadline, fetchImpl)
   // A model that rejects the schema still gets the format from the prompt.
-  if (response.status === 400) response = await call(image, false, config, deadline, fetchImpl)
+  if (response.status === 400) response = await call(input, false, config, deadline, fetchImpl)
   if (response.status !== 200) throw failure(response.status, response.body)
 
   const envelope = response.body as { result?: unknown } | null
@@ -70,8 +73,18 @@ function failure(status: number, body: unknown): AIError {
   return new AIError('ai_unavailable', 503, 'The model is not available.')
 }
 
+const messages = (input: Input) => 'text' in input
+  ? [{ role: 'system', content: TEXT_SYSTEM_PROMPT }, { role: 'user', content: `Das wurde gesagt:\n"""\n${input.text}\n"""` }]
+  : [{ role: 'system', content: SYSTEM_PROMPT }, {
+      role: 'user',
+      content: [
+        { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${input.image}` } },
+        { type: 'text', text: USER_PROMPT },
+      ],
+    }]
+
 async function call(
-  image: string,
+  input: Input,
   withSchema: boolean,
   config: Configuration,
   deadline: number,
@@ -85,18 +98,9 @@ async function call(
       headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: config.model,
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          {
-            role: 'user',
-            content: [
-              { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${image}` } },
-              { type: 'text', text: USER_PROMPT },
-            ],
-          },
-        ],
+        messages: messages(input),
         temperature: 0.1,
-        max_completion_tokens: config.maxTokens,
+        max_completion_tokens: 'text' in input ? config.maxTextTokens : config.maxTokens,
         // On by default: costs seconds and tokens for no better answer here.
         chat_template_kwargs: { enable_thinking: false },
         ...(withSchema && { response_format: { type: 'json_schema', json_schema: { name: 'foods', schema: RESPONSE_SCHEMA } } }),

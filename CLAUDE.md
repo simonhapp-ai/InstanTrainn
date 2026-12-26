@@ -49,8 +49,11 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
   **here** in `supabase/migrations/` – never in the InstanTrack repo (one migration history per project).
   `track.messages` is a delivery queue (the recipient's app fetches and deletes; photos in the private bucket
   `track-chat`). Groups (`track.groups`, `track.group_members`) are only reachable through RPCs; `track.send_to_group` writes one
-  row per member. `track.photo_scans` only counts scans for the edge function `food-photo` (Gemma 4 on Cloudflare Workers AI,
-  secrets `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_AI_TOKEN`; photos are never stored or logged). `delete_my_account` removes the account in both apps. RLS tests: `supabase/tests/rls/track.test.mjs`, `track-groups.test.mjs`.
+  row per member. `track.photo_scans` only counts scans for the edge function `food-photo` (photo or spoken text; Gemma 4 on Cloudflare Workers AI,
+  secrets `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_AI_TOKEN`; photos are never stored or logged). Amounts are measured with `npm run eval:weighed` (30 weighed
+  Nutrition5k plates in the git-ignored `food-eval/`): tune the prompt only on the `tune` half, judge it on `check`. `delete_my_account` removes the account in both apps. Unfetched messages go after 7 days by themselves: hourly pg_cron jobs (migration 21) delete the rows and call
+  the edge function `track-cleanup` for the photos (token only in the vault). Migration 22: the Track Score (one point per message row with a photo, trigger) and profile pictures (`track.avatars`,
+  ≤ 80 000 base64 characters, visible to friends and shared groups, never across a block). RLS tests: `supabase/tests/rls/track*.test.mjs`.
 
 * Domain types in `InstanTrainKit` are also the Supabase row format (snake_case `CodingKeys`).
   Changing a field = change the type, the migration and the RLS tests together.
@@ -125,6 +128,9 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
   (no auto-added suggestion). One more set only explicitly via "…" → "Satz dazu". No drop sets for now.
 * Wechseln shows the alternatives **in the block** as a grid that fills the width and grows downwards
   (`AlternativesGrid`, up to 8 + "Alle Übungen").
+* **Nothing said may get lost**: `SpeechOnboardingService` uses Apple's dictation engine on iOS 26 (`DictationSession`), otherwise
+  `SFSpeechRecognizer` + `TranscriptAssembler` (Kit; it restarts with an empty text after a pause). `AudioFeed` keeps the audio in
+  between; always take the text from `await finish()`/`nextSegment()`, never from `transcript`. Same files as in InstanTrack – change both.
 * **Microphone only stops by hand** (no silence timers anywhere); the whole transcript is evaluated, never a
   prefix (`GeminiParserRequest.maxInputLength` 4 000). English gym terms go to the recogniser as
   `contextualStrings` (`SpeechOnboardingService.vocabulary`).

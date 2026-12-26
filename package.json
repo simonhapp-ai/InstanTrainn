@@ -7,7 +7,9 @@
     "gen:seed": "node scripts/generate_seed_sql.mjs",
     "gen:icon": "node scripts/generate_app_icon.mjs",
     "test:rls": "node --test supabase/tests/rls/*.test.mjs",
-    "test:functions": "node --test supabase/functions/gemini-parser/validate.test.ts supabase/functions/food-photo/food-photo.test.ts",
+    "test:functions": "node --test supabase/functions/gemini-parser/validate.test.ts supabase/functions/food-photo/food-photo.test.ts supabase/functions/track-cleanup/cleanup.test.ts",
+    "eval:food": "node supabase/tests/remote/food-eval.mjs",
+    "eval:weighed": "node supabase/tests/remote/food-weighed.mjs",
     "test:remote": "node --test --test-concurrency=1 supabase/tests/remote/remote-smoke.test.mjs"
   },
   "dependencies": {

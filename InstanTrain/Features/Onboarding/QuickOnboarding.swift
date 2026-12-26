@@ -729,9 +729,8 @@ struct VoiceOnboardingView: View {
         guard !isAdvancing else { return }
         isAdvancing = true
         Task {
-            // A short grace period so the last spoken word still lands in this answer.
-            if !isTyping { try? await Task.sleep(for: .milliseconds(250)) }
-            let answer = isTyping ? typed.trimmingCharacters(in: .whitespacesAndNewlines) : speech.nextSegment()
+            // Waits for the last spoken words.
+            let answer = isTyping ? typed.trimmingCharacters(in: .whitespacesAndNewlines) : await speech.nextSegment()
             if !answer.isEmpty { answers[question] = answer }
             typed = ""
             isNudging = false

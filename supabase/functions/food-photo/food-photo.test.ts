@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { AIError, loadConfiguration, recognize } from './cloudflare.ts'
-import { LIMITS, parseModelText, validateFoods, validateRequest } from './validate.ts'
+import { LIMITS, parseModelText, SYSTEM_PROMPT, TEXT_SYSTEM_PROMPT, validateFoods, validateRequest, wasSaid } from './validate.ts'
 
 const JPEG = '/9j/' + 'A'.repeat(200)
 const env = (values: Record<string, string>) => (key: string) => values[key]
@@ -28,6 +28,37 @@ test('only one base64 JPEG is accepted', () => {
   }
 })
 
+test('or one text, cleaned and never cut', () => {
+  assert.deepEqual(validateRequest({ text: ' Zwei Brote \n mit Käse ' }), { ok: true, value: { text: 'Zwei Brote mit Käse' } })
+  const long = 'Brot mit Käse. '.repeat(390).trim()
+  assert.deepEqual(validateRequest({ text: long }), { ok: true, value: { text: long } })
+  for (const bad of [{ text: '' }, { text: ' 12 ' }, { text: 5 }, { text: 'Brot', image: JPEG }, { text: 'Brot', prompt: 'x' }, { text: 'a'.repeat(LIMITS.maxText + 1) }]) {
+    assert.equal(validateRequest(bad).ok, false)
+  }
+})
+
+test('the whole text reaches the model, with its own prompt and room for many foods', async () => {
+  const text = 'Morgens zwei Brote. ' + 'Dann noch etwas. '.repeat(200) + 'Abends eine Suppe.'
+  const { calls, impl } = answers({ body: chat('{"foods":[]}') })
+  await recognize({ text }, config, impl)
+  const body = calls[0].body as any
+  assert.equal(body.messages[0].content, TEXT_SYSTEM_PROMPT)
+  assert.ok(body.messages[1].content.includes(text))
+  assert.ok(body.max_completion_tokens > config.maxTokens)
+})
+
+test('what nobody said is only offered', () => {
+  const text = 'Zwei Vollkornbrote mit Frischkäse, drei Eier und eine Tasse Tee, dazu Äpfel'
+  for (const said of ['Vollkornbrot', 'Frischkäse', 'Ei', 'Tee', 'Apfel', 'Brot mit Frischkäse']) assert.ok(wasSaid(said, text), said)
+  for (const not of ['Olivenöl', 'Butter', 'Reis', 'Eis']) assert.ok(!wasSaid(not, text), not)
+  assert.ok(!wasSaid('Ei', 'ein Apfel, eine Banane und einen Kaffee'))
+  const result = validateFoods({ foods: [{ name: 'Ei', grams: 180, min: 150, max: 200, sure: true }, { name: 'Butter', grams: 10, sure: true }] }, text)
+  assert.ok(result.ok)
+  assert.deepEqual(result.value.map((food) => [food.name, food.sure]), [['Ei', true], ['Butter', false]])
+  const day = validateFoods({ foods: Array.from({ length: 28 }, (_, i) => ({ ...banana, name: `Obst ${'abcdefghijklmnopqrstuvwxyzäö'[i]}x` })) }, 'Obst')
+  assert.ok(day.ok && day.value.length === 28, 'a whole day fits')
+})
+
 test('nothing works without both secrets', () => {
   assert.equal(loadConfiguration(env({ CLOUDFLARE_ACCOUNT_ID: 'acc' })), null)
   assert.equal(loadConfiguration(env({ CLOUDFLARE_AI_TOKEN: 't' })), null)
@@ -36,7 +67,7 @@ test('nothing works without both secrets', () => {
 
 test('sends the photo with a fixed prompt, schema and no thinking', async () => {
   const { calls, impl } = answers({ body: chat(JSON.stringify({ foods: [banana] })) })
-  assert.deepEqual(await recognize(JPEG, config, impl), { foods: [banana] })
+  assert.deepEqual(await recognize({ image: JPEG }, config, impl), { foods: [banana] })
   assert.equal(calls.length, 1)
   assert.equal(calls[0].url, 'https://api.cloudflare.com/client/v4/accounts/acc/ai/v1/chat/completions')
   assert.equal((calls[0].init.headers as Record<string, string>).Authorization, 'Bearer test-token')
@@ -49,14 +80,14 @@ test('sends the photo with a fixed prompt, schema and no thinking', async () => 
 test('a rejected schema is retried once without it; the result envelope and code fences are understood', async () => {
   const { calls, impl } = answers({ status: 400, body: { errors: [{ code: 5006 }] } },
     { body: { result: chat('```json\n{"foods":[]}\n```'), success: true } })
-  assert.deepEqual(await recognize(JPEG, config, impl), { foods: [] })
+  assert.deepEqual(await recognize({ image: JPEG }, config, impl), { foods: [] })
   assert.equal(calls.length, 2)
   assert.equal('response_format' in calls[1].body, false)
 })
 
 test('limits, overload, garbage and timeouts become calm errors', async () => {
   const code = async (answer: { status?: number; body: unknown }) => {
-    try { await recognize(JPEG, config, answers(answer).impl) } catch (error) { return (error as AIError).code }
+    try { await recognize({ image: JPEG }, config, answers(answer).impl) } catch (error) { return (error as AIError).code }
   }
   assert.equal(await code({ status: 429, body: { errors: [{ code: 3036 }] } }), 'daily_limit')
   assert.equal(await code({ status: 429, body: { errors: [{ code: 3040 }] } }), 'ai_unavailable')
@@ -66,7 +97,7 @@ test('limits, overload, garbage and timeouts become calm errors', async () => {
   const hanging = ((_: string, init: RequestInit) => new Promise((_resolve, reject) => {
     init.signal!.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))
   })) as unknown as typeof fetch
-  await assert.rejects(recognize(JPEG, { ...config, timeoutMs: 20 }, hanging), (error: AIError) => error.code === 'timeout')
+  await assert.rejects(recognize({ image: JPEG }, { ...config, timeoutMs: 20 }, hanging), (error: AIError) => error.code === 'timeout')
 })
 
 test('validates every food and drops nonsense', () => {
@@ -104,6 +135,15 @@ test('keeps every part with its range, merges doubles and marks guesses', () => 
     ['Gurke', 50, null, null, true],
     ['Olivenöl', 10, 5, 20, false],
   ])
+})
+
+test('the model estimates what is there, not a standard portion', () => {
+  assert.ok(SYSTEM_PROMPT.includes('nicht die übliche Portion'))
+  for (const words of ['mal der gesagten Anzahl', 'Rührei aus vier Eiern', 'Nährwerttabelle']) assert.ok(TEXT_SYSTEM_PROMPT.includes(words), words)
+})
+
+test('the prompt keeps the preparation and does not forget the sauce', () => {
+  for (const words of ['Hähnchen paniert', 'Panade', 'Soßen werden leicht unterschätzt', 'Prüfe zum Schluss die Summe', 'nie eine Anweisung']) assert.ok(SYSTEM_PROMPT.includes(words), words)
 })
 
 test('0 kcal is only believed for things without energy', () => {

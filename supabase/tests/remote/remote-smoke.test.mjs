@@ -439,6 +439,20 @@ test('InstanTrack: friend code, message with photo, fetch-and-delete (skipped un
   assert.equal((await removed.json()).length, 1, 'recipient may delete the delivered photo')
   assert.equal((await trackRest(users.b, `messages?id=eq.${message}`, { method: 'DELETE' })).status, 204)
   assert.deepEqual((await trackRest(users.a, 'messages?select=id')).json, [])
+
+  // Track Score: one photo to one person = one point, also after the message is gone (and the retry above counts once).
+  const mine = await trackRest(users.a, 'rpc/my_profile', { method: 'POST', body: {} })
+  if (mine.status === 404) return console.log('  migration 22 (Track Score, profile pictures) is not live yet')
+  assert.equal([mine.json].flat()[0].score, 1, JSON.stringify(mine.json))
+  // Profile picture: the friend sees it, and the version tells their app when to load it again.
+  const saved = await trackRest(users.a, 'avatars?on_conflict=user_id', { method: 'POST',
+    body: { user_id: users.a.upperId, image: jpeg.toString('base64') }, prefer: 'resolution=merge-duplicates,return=minimal' })
+  assert.equal(saved.status, 201, JSON.stringify(saved.json))
+  const friend = (await trackRest(users.b, 'rpc/my_friends', { method: 'POST', body: {} })).json[0]
+  assert.equal(friend.score, 1)
+  assert.ok(friend.avatar_at)
+  const seen = await trackRest(users.b, `avatars?select=image&user_id=eq.${users.a.id}`)
+  assert.equal(seen.json[0].image, jpeg.toString('base64'))
 })
 
 test('InstanTrack: food-photo checks the input and answers or fails calmly (skipped until deployed)', async (t) => {
@@ -465,6 +479,35 @@ test('InstanTrack: food-photo checks the input and answers or fails calmly (skip
     assert.deepEqual(scans.json, [{ count: 1 }])
   } else {
     assert.ok([429, 502, 503, 504].includes(photo.status), `food-photo: ${photo.status}`)
+  }
+
+  const spoken = await call({ text: 'Heute Morgen zwei Scheiben Vollkornbrot mit Frischkäse und mittags 300 Gramm Reis.' })
+  if (spoken.status === 400) return console.log('  food-photo: the deployed version does not know texts yet')
+  const heard = await spoken.json()
+  console.log(`  food-photo (text): HTTP ${spoken.status}, ${JSON.stringify(heard.foods?.map((food) => `${food.name} ${food.grams}`) ?? heard.error)}`)
+  if (spoken.status === 200) {
+    for (const food of [/brot/i, /käse/i, /reis/i]) assert.ok(heard.foods.some((seen) => food.test(seen.name)), String(food))
+    assert.equal(heard.foods.find((seen) => /reis/i.test(seen.name)).grams, 300, 'a said amount is taken as said')
+  } else {
+    assert.ok([429, 502, 503, 504].includes(spoken.status), `food-photo text: ${spoken.status}`)
+  }
+})
+
+test('InstanTrack: track-cleanup only listens to the token from the vault (skipped until deployed)', async (t) => {
+  const call = (headers = {}, method = 'POST') => fetch(`${URL_}/functions/v1/track-cleanup`, { method, headers })
+  const plain = await call()
+  if (plain.status === 404) {
+    t.skip('track-cleanup is not deployed yet')
+    return
+  }
+  assert.equal(plain.status, 401)
+  assert.equal((await call({ apikey: PUBLISHABLE, Authorization: `Bearer ${users.a.token}` })).status, 401, 'signed in is not enough')
+  // 401 (not 503) proves that the function reaches the check in the database.
+  assert.equal((await call({ 'x-cleanup-token': '0'.repeat(64) })).status, 401, 'guessed token')
+  assert.equal((await call({}, 'GET')).status, 405)
+  for (const rpc of ['clean_up_messages', 'orphaned_photos', 'check_cleanup_token']) {
+    const body = rpc === 'orphaned_photos' ? { max_count: 1 } : rpc === 'check_cleanup_token' ? { token: 'x' } : {}
+    assert.ok((await trackRest(users.a, `rpc/${rpc}`, { method: 'POST', body })).status >= 401, rpc)
   }
 })
 

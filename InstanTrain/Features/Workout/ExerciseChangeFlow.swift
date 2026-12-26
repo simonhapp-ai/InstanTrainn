@@ -79,11 +79,10 @@ final class ExerciseChangeFlow {
 
     func finishListening(current: ExerciseDefinition?, library: [ExerciseDefinition], gemini: GeminiService, userId: UUID) async {
         guard phase == .listening else { return }
-        // A short grace period so the last spoken word still lands in the text.
-        try? await Task.sleep(for: .milliseconds(300))
-        guard phase == .listening else { return }
-        let text = speech.transcript.trimmingCharacters(in: .whitespacesAndNewlines)
-        speech.stop()
+        let thisRun = run
+        // Waits for the last spoken words.
+        let text = await speech.finish()
+        guard thisRun == run, phase == .listening else { return }
         guard !text.isEmpty else {
             phase = .notFound("Ich habe nichts gehört. Sag z. B. „Schrägbankdrücken mit 30 Kilo“.")
             return

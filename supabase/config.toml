@@ -32,3 +32,7 @@ verify_jwt = true
 # InstanTrack: food photos → Gemma 4 on Cloudflare Workers AI.
 [functions.food-photo]
 verify_jwt = true
+
+# InstanTrack: hourly photo clean-up, called by pg_cron with a token from the vault (checked by the function itself).
+[functions.track-cleanup]
+verify_jwt = false
