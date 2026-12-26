@@ -1,7 +1,7 @@
-# InstanTrack – Designprinzipien
+# InstanTrain – Designprinzipien
 
 Stand: 3. Dezember 2026. Gilt für alle neuen Screens. Quelle der Werte ist immer `Theme`
-(`InstanTrack/Core/DesignSystem/DesignSystem.swift`) – keine lokalen Farben, Radien oder Kurven.
+(`InstanTrain/Core/DesignSystem/DesignSystem.swift`) – keine lokalen Farben, Radien oder Kurven.
 
 ## Grundhaltung
 

@@ -24,7 +24,7 @@ test('rejects unknown tasks, extra fields, empty and oversized input', () => {
   assert.equal(validateRequest({ task: 'proxy', input: 'x' }).ok, false)
   assert.equal(validateRequest({ task: 'food_parse', input: 'x', url: 'https://evil' }).ok, false)
   assert.equal(validateRequest({ task: 'food_parse', input: '   ' }).ok, false)
-  assert.equal(validateRequest({ task: 'food_parse', input: 'a'.repeat(501) }).ok, false)
+  assert.equal(validateRequest({ task: 'food_parse', input: 'a'.repeat(4001) }).ok, false)
   assert.equal(validateRequest('not an object').ok, false)
   assert.equal(validateRequest({ task: 'food_parse', input: 'x', candidates: ['a'] }).ok, false)
 })
@@ -32,7 +32,7 @@ test('rejects unknown tasks, extra fields, empty and oversized input', () => {
 test('exercise_alternatives requires a bounded candidate list', () => {
   assert.equal(validateRequest({ task: 'exercise_alternatives', input: 'machine busy' }).ok, false)
   assert.equal(validateRequest({ task: 'exercise_alternatives', input: 'x', candidates: [1] }).ok, false)
-  const many = Array.from({ length: 81 }, (_, i) => `Exercise ${i}`)
+  const many = Array.from({ length: 251 }, (_, i) => `Exercise ${i}`)
   assert.equal(validateRequest({ task: 'exercise_alternatives', input: 'x', candidates: many }).ok, false)
   const result = validateRequest({ task: 'exercise_alternatives', input: 'x', candidates: ['Bench Press', 'Bench Press'] })
   assert.ok(result.ok)
@@ -215,9 +215,9 @@ test('generateStructured times out', async () => {
 test('onboarding_profile requests accept spoken text and optional exercise keys', () => {
   const result = validateRequest({ task: 'onboarding_profile', input: ' Ich bin 31 und trainiere 4x im Gym ', candidates: ['Bench Press', 'Squat', 'Bench Press'] })
   assert.deepEqual(result, { ok: true, value: { task: 'onboarding_profile', input: 'Ich bin 31 und trainiere 4x im Gym', candidates: ['Bench Press', 'Squat'] } })
-  assert.equal(validateRequest({ task: 'onboarding_profile', input: 'x'.repeat(501) }).ok, false)
+  assert.equal(validateRequest({ task: 'onboarding_profile', input: 'x'.repeat(4001) }).ok, false)
   assert.equal(validateRequest({ task: 'onboarding_profile', input: 'ok', candidates: [42] }).ok, false)
-  assert.equal(validateRequest({ task: 'onboarding_profile', input: 'ok', candidates: Array.from({ length: 81 }, (_, i) => `E${i}`) }).ok, false)
+  assert.equal(validateRequest({ task: 'onboarding_profile', input: 'ok', candidates: Array.from({ length: 251 }, (_, i) => `E${i}`) }).ok, false)
 })
 
 test('onboarding_profile schema restricts enums and exercise keys', () => {
@@ -280,7 +280,7 @@ test('exercise_change needs the exercise keys and keeps only offered ones', () =
   if (parsed.ok) {
     assert.equal(parsed.value.input, 'LIFE FITNESS CHEST PRESS')
     const schema = responseSchema(parsed.value) as { properties: { exercise_key: { enum: string[] } } }
-    assert.deepEqual(schema.properties.exercise_key.enum, ['Machine Chest Press', 'Bench Press'])
+    assert.deepEqual(schema.properties.exercise_key.enum, ['Machine Chest Press', 'Bench Press', 'NEW'], 'NEW = no offered exercise fits')
   }
   const keys = ['Machine Chest Press', 'Bench Press']
   const good = validateExerciseChangeResult({ exercise_key: 'machine chest press', weight_kg: 50, reps: 10, setup: 'Life Fitness' }, keys)
@@ -309,4 +309,23 @@ test('machine_photo needs a base64 JPEG, keys and returns no training values', (
   const result = validateMachinePhotoResult({ exercise_key: 'leg press', confidence: 0.8, weight_kg: 100, reps: 10, setup: 'Panatta' }, keys)
   assert.deepEqual(result, { ok: true, value: { exercise_key: 'Leg Press', confidence: 0.8, setup: 'Panatta' } })
   assert.equal(validateMachinePhotoResult({ exercise_key: 'Leg Press' }, keys).ok, false, 'confidence required')
+})
+
+test('exercise_change may propose a new exercise when nothing in the list fits', () => {
+  const keys = ['Bench Press', 'Lat Pulldown']
+  const created = validateExerciseChangeResult({ exercise_key: 'NEW', new_exercise: { name: ' Pendulum Squat ', muscle_group: 'quads', equipment: 'machine' }, reps: 10 }, keys)
+  assert.equal(created.ok, true)
+  if (created.ok) {
+    assert.deepEqual(created.value.new_exercise, { name: 'Pendulum Squat', muscle_group: 'quads', equipment: 'machine' })
+    assert.equal(created.value.reps, 10)
+  }
+  assert.equal(validateExerciseChangeResult({ exercise_key: 'NEW' }, keys).ok, false, 'NEW needs a proposal')
+  assert.equal(validateExerciseChangeResult({ exercise_key: 'NEW', new_exercise: { name: 'X', muscle_group: 'quads', equipment: 'machine' } }, keys).ok, false)
+  assert.equal(validateExerciseChangeResult({ exercise_key: 'NEW', new_exercise: { name: 'Pendulum', muscle_group: 'legs', equipment: 'machine' } }, keys).ok, false)
+  assert.equal(validateMachinePhotoResult({ exercise_key: 'NEW', new_exercise: { name: 'Pendulum Squat', muscle_group: 'quads', equipment: 'machine' }, confidence: 0.9 }, keys).ok, false)
+})
+
+test('long spoken answers are accepted whole', () => {
+  const long = 'Ich mache Lat Pulldown, '.repeat(120)
+  assert.equal(validateRequest({ task: 'onboarding_profile', input: long }).ok, true)
 })

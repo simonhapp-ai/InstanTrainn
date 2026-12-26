@@ -1,11 +1,11 @@
 # Supabase CLI configuration (local development + function settings).
 # Remote project: link with `npx supabase link --project-ref <ref>`.
-project_id = "instantrack"
+project_id = "instantrain"
 
 [api]
 enabled = true
 port = 54321
-schemas = ["public"]
+schemas = ["public", "track"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
@@ -15,8 +15,8 @@ major_version = 17
 
 [auth]
 enabled = true
-site_url = "instantrack://auth-callback"
-additional_redirect_urls = ["instantrack://auth-callback"]
+site_url = "instantrain://auth-callback"
+additional_redirect_urls = ["instantrain://auth-callback"]
 enable_signup = true
 minimum_password_length = 8
 
@@ -28,3 +28,11 @@ enable_confirmations = true
 # @supabase/server (auth: 'user'), so the platform check can stay on.
 [functions.gemini-parser]
 verify_jwt = true
+
+# InstanTrack: food photos → Gemma 4 on Cloudflare Workers AI.
+[functions.food-photo]
+verify_jwt = true
+
+# InstanTrack: hourly photo clean-up, called by pg_cron with a token from the vault (checked by the function itself).
+[functions.track-cleanup]
+verify_jwt = false

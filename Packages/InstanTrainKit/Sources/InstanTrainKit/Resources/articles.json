@@ -1,0 +1,214 @@
+[
+  {
+    "id": "A1000000-0000-4000-8000-000000000001",
+    "slug": "progressive-ueberlastung",
+    "title": "Progression: So wirst du jede Woche ein bisschen stärker",
+    "summary": "Erst mehr Wiederholungen, dann mehr Gewicht – die doppelte Progression.",
+    "body": "> Erst Wiederholungen sammeln, dann Gewicht erhöhen. Mehr Regel brauchst du nicht.\n\nDein Körper passt sich nur an, wenn er etwas mehr leisten muss als gewohnt. Das nennt man **progressive Überlastung**. Am einfachsten und verlässlichsten klappt das mit der **doppelten Progression**.\n\n::: visual double-progression\n\n### So funktioniert sie\n1. Jede Übung hat einen Wiederholungsbereich, z. B. 6–10 bei Grundübungen oder 8–15 bei Isolationsübungen.\n2. Bleib beim Gewicht und hol dir jedes Training eine Wiederholung mehr.\n3. Schaffst du in **allen Arbeitssätzen** das obere Ende, erhöhst du das Gewicht: 2,5 kg bei Oberkörper-Übungen, 5 kg bei Kniebeuge, Kreuzheben und Beinpresse, 1–2 kg pro Hand bei Kurzhanteln.\n4. Mit dem neuen Gewicht startest du wieder am unteren Ende.\n\n### Wenn es mal nicht klappt\n- Ein schlechter Tag ist normal – wiederhol das Gewicht.\n- Liegst du deutlich unter dem Bereich, nimm etwa 10 % weniger und arbeite dich wieder hoch.\n\nGenau diese Regel nutzt die App für ihre Vorschläge. Du entscheidest trotzdem immer selbst.",
+    "tags": [
+      "progression",
+      "grundlagen",
+      "training"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000002",
+    "slug": "wie-muskeln-wachsen",
+    "title": "Wie Muskeln wachsen",
+    "summary": "Spannung, genug harte Sätze und Erholung – mehr braucht Muskelaufbau nicht.",
+    "body": "> Muskeln wachsen durch harte Sätze nah am Muskelversagen – egal ob mit 6 oder 15 Wiederholungen.\n\nDer wichtigste Reiz ist **mechanische Spannung**: Die Muskelfasern arbeiten gegen einen Widerstand, der sie wirklich fordert. Entscheidend sind die letzten, schweren Wiederholungen eines Satzes.\n\n::: visual rep-range\n\n### Was die Forschung zeigt\n- Zwischen etwa 6 und 30 Wiederholungen wachsen Muskeln ähnlich gut, solange du nah ans Muskelversagen gehst.\n- Praktisch sind **6–10 Wiederholungen** für Grundübungen und **8–15** für Isolationsübungen: schwer genug, aber nicht endlos lang.\n- Unter 5 Wiederholungen trainierst du vor allem Maximalkraft.\n\n### Was es nicht braucht\n- Kein „Muskelkater-Jagen“: Muskelkater ist kein Maß für Wachstum.\n- Keine ständig neuen Übungen: Wiederholbare Übungen machen Fortschritt messbar.\n\nWachstum passiert in der **Erholung** – mit genug Eiweiß und Schlaf.",
+    "tags": [
+      "hypertrophie",
+      "grundlagen",
+      "biologie"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000003",
+    "slug": "rir-intensitaet",
+    "title": "RIR: Wie nah ans Muskelversagen?",
+    "summary": "Wie nah ans Muskelversagen? Für Muskeln näher, für Kraft fast egal – das zeigt eine Meta-Regression von 2024.",
+    "body": "> Beende die meisten Sätze mit 1–3 Wiederholungen im Tank. Willst du Muskeln, geh bei Isolation ruhig näher ran.\n\n**RIR** (Reps in Reserve) beschreibt, wie viele saubere Wiederholungen du am Satzende noch geschafft hättest. RIR 2 heißt: Zwei wären noch gegangen.\n\n::: visual rir\n\n### Was die Studien sagen\nRobinson et al. haben 2024 alle Studien zur Nähe am Muskelversagen zusammen ausgewertet – und dabei RIR als fließenden Wert betrachtet statt nur „Versagen ja/nein“:\n\n::: visual failure-curve\n\n- **Muskelaufbau** wird besser, je näher du ans Versagen gehst. Sätze mit 5+ RIR sind deutlich weniger wirksam.\n- **Kraft** steigt über einen weiten RIR-Bereich praktisch gleich. Für Kraft musst du nicht ans Limit.\n- Die ACSM-Empfehlung 2026 bestätigt: Echtes Muskelversagen ist für die meisten **kein Muss**.\n\n### Empfehlung nach Ziel\n- **Muskelaufbau:** Grundübungen RIR 1–3, Isolation RIR 0–2.\n- **Maximalkraft:** schwere Sätze mit RIR 2–3 – du bleibst frisch für mehr gute Sätze.\n- **Fit bleiben:** RIR 2–4 reicht, Hauptsache regelmäßig.\n\n### So lernst du es\nDie meisten unterschätzen anfangs, wie viel noch geht – besonders bei vielen Wiederholungen. Schätze nach jedem Satz deine RIR; die App fragt bei neuen Übungen „0 · 1–2 · 3+ hätte ich noch geschafft“ und lernt daraus.\n\n### Quellen\n- Robinson ZP et al. (2024): Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy – A Series of Meta-Regressions. Sports Medicine 54(9).\n- Refalo MC et al. (2023): Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy – A Systematic Review with Meta-analysis. Sports Medicine 53.\n- ACSM Position Stand 2026 (Medicine & Science in Sports & Exercise).",
+    "tags": [
+      "progression",
+      "intensität",
+      "training"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 3
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000011",
+    "slug": "wochenvolumen",
+    "title": "Wie viele Sätze pro Woche?",
+    "summary": "Wie viele harte Sätze pro Muskel – und ab wann mehr nichts mehr bringt. Stand: ACSM 2026.",
+    "body": "> Zähl harte Sätze pro Muskel und Woche – ab etwa 10 wächst du gut, über 18–20 bringt jeder weitere Satz kaum noch etwas.\n\nDas **Wochenvolumen** ist die Zahl harter Sätze (1–3 Wiederholungen vor dem Muskelversagen), die ein Muskel pro Woche bekommt. Es ist der stärkste Hebel für Muskelaufbau, den du selbst steuern kannst.\n\n::: visual weekly-volume\n\n### Was die Studien sagen\n- Die neue **Empfehlung des American College of Sports Medicine (2026)** wertet 137 Übersichtsarbeiten mit über 30 000 Teilnehmenden aus: Für Muskelaufbau sind **mindestens etwa 10 Sätze pro Muskel und Woche** sinnvoll.\n- Eine große Meta-Regression (Pelland et al.) zeigt: Mehr Sätze bringen mehr – aber mit **abnehmendem Ertrag**. Der zehnte Satz bringt weniger als der zweite, ab rund 18–20 Sätzen ist der Zusatznutzen klein.\n- Für **Maximalkraft** zählt Volumen weniger: Schon 2–3 schwere Sätze pro Übung, zweimal pro Woche, bringen den Großteil.\n\n### Richtwerte in der App\n- **Neu dabei:** 6–10 Sätze – am Anfang wächst du auch mit wenig.\n- **Unter 1 Jahr:** 8–12 Sätze.\n- **1–3 Jahre:** 10–16 Sätze.\n- **Über 3 Jahre:** 12–18 Sätze, mehr nur gezielt für einzelne Muskeln.\n- Verteile sie auf **mindestens zwei Tage** pro Woche.\n\n### Wie die App zählt\nEin Satz zählt voll für den Hauptmuskel und halb für mithelfende Muskeln: Bankdrücken ist 1 Satz Brust, ½ Trizeps und ½ Schulter. Genau diese „fraktionale“ Zählung hat in der Meta-Regression die Daten am besten erklärt. Tipp auf das **?** neben „Deine Woche“ im Plan, um deine Zahlen zu sehen.\n\n### Quellen\n- ACSM Position Stand 2026: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults – An Overview of Reviews. Medicine & Science in Sports & Exercise.\n- Pelland JC et al. (2024, Preprint SportRxiv; Sports Medicine): The Resistance Training Dose-Response – Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gain.",
+    "tags": [
+      "hypertrophie",
+      "volumen",
+      "training"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 3
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000004",
+    "slug": "brust-verstehen",
+    "title": "Brust: Bankdrücken, Schrägbank und Fliegende",
+    "summary": "Eine schwere Druckübung, eine Schrägbank-Variante und etwas Isolation – fertig.",
+    "body": "> Drücken bringt Kraft, Schrägbank die obere Brust, Fliegende die Dehnung.\n\nDie Brust bewegt den Oberarm nach vorne und zur Körpermitte. Deshalb funktionieren Druckübungen und Fliegende so gut.\n\n### Die Basis\n- **Bankdrücken** (Langhantel oder Kurzhantel): Hauptübung für Kraft und Masse. Schulterblätter zurück und unten, Füße fest am Boden.\n- **Schrägbankdrücken** (30–45°): betont den oberen Brustanteil.\n- **Fliegende** am Kabel oder mit Kurzhanteln: Spannung in der Dehnung, Arme leicht gebeugt.\n\n### Technik in 3 Punkten\n1. Kontrolliert absenken (ca. 2 Sekunden), ohne Abfedern.\n2. Ellbogen etwa 45–70° vom Körper, nicht 90°.\n3. Volle Bewegung, aber schmerzfrei.\n\nIst die Bank besetzt, schlägt dir die App eine Alternative mit umgerechnetem, bewusst vorsichtigem Startgewicht vor.",
+    "tags": [
+      "technik",
+      "übungen",
+      "brust"
+    ],
+    "muscle_groups": [
+      "chest"
+    ],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000005",
+    "slug": "ruecken-ziehen",
+    "title": "Rücken: Vertikal und horizontal ziehen",
+    "summary": "Latzug oder Klimmzug plus eine Ruderübung – das deckt den ganzen Rücken ab.",
+    "body": "> Ein vertikaler und ein horizontaler Zug pro Woche decken den ganzen Rücken ab.\n\nDer Rücken besteht aus vielen Muskeln. Du brauchst trotzdem nur zwei Bewegungen.\n\n### Vertikal ziehen\n**Latzug** oder **Klimmzug**: Brust raus, Ellbogen Richtung Hüfte ziehen. Fehlt die Kraft für Klimmzüge, nimm den Latzug oder die unterstützte Variante.\n\n### Horizontal ziehen\n**Rudern** am Kabel, mit der Kurzhantel oder brustgestützt: Schulterblätter zuerst nach hinten, dann die Arme nachziehen. Brustgestütztes Rudern entlastet den unteren Rücken.\n\n### Typische Fehler\n- Schwung statt Kontrolle – lieber etwas leichter.\n- Schultern hochziehen – denk an „Schultern in die Hosentaschen“.\n\nZiehen gleicht viel Sitzen und Drücken aus und unterstützt eine aufrechte Haltung.",
+    "tags": [
+      "technik",
+      "übungen",
+      "rücken",
+      "haltung"
+    ],
+    "muscle_groups": [
+      "back"
+    ],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000006",
+    "slug": "beine-grunduebungen",
+    "title": "Beine: Kniebeuge, Hüftbeuge und Po",
+    "summary": "Eine Kniebeuge-Variante, eine Hüftbeuge und etwas Einbeiniges reichen.",
+    "body": "> Kniebeuge für die Oberschenkel, Hüftbeuge für Beinbeuger und Po.\n\n### Kniebeuge-Muster\n**Kniebeuge**, **Beinpresse** oder **Goblet Squat** trainieren vor allem die vorderen Oberschenkel. Knie zeigen in Richtung Fußspitzen, der ganze Fuß bleibt am Boden. Geh so tief, wie du den Rücken neutral halten kannst.\n\n### Hüftbeuge\n**Rumänisches Kreuzheben** ist die beste Übung für die Beinbeuger: Hüfte nach hinten schieben, Rücken gerade, Stange nah am Bein, bis du eine deutliche Dehnung spürst. **Kreuzheben** trainiert zusätzlich Po und Rücken.\n\n### Einbeinig und Po\n**Bulgarische Kniebeuge** und **Ausfallschritte** gleichen Seitenunterschiede aus. Für den Po sind **Hip Thrusts** sehr effektiv.\n\n### Progression\nBei schweren Beinübungen steigerst du in 5-kg-Schritten, sobald alle Sätze das obere Ende des Wiederholungsbereichs erreichen.",
+    "tags": [
+      "technik",
+      "übungen",
+      "beine"
+    ],
+    "muscle_groups": [
+      "quads",
+      "hamstrings",
+      "glutes"
+    ],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000007",
+    "slug": "schultern-gesund",
+    "title": "Schultern stark und gesund trainieren",
+    "summary": "Drücken, Seitheben und die hintere Schulter – in dieser Balance bleiben Schultern gesund.",
+    "body": "> Drücken trainiert die vordere Schulter schon mit – Seitheben und hintere Schulter brauchen eigene Sätze.\n\nDie Schulter hat drei Anteile: vorne, seitlich, hinten. Die vordere arbeitet bei jedem Bankdrücken mit. Seite und hinten kommen oft zu kurz.\n\n### Die drei Bausteine\n- **Schulterdrücken** (Langhantel, Kurzhantel oder Maschine): Kraft für die vordere Schulter und den Trizeps.\n- **Seitheben**: für breite Schultern. Leichtes Gewicht, 10–15 Wiederholungen, Ellbogen führen.\n- **Reverse Flys** oder **Face Pulls**: für die hintere Schulter und eine aufrechte Haltung.\n\n### Gesund bleiben\n1. Pro Woche mindestens so viele Zug- wie Drucksätze.\n2. Schmerz ist ein Stoppsignal – Brennen im Muskel ist okay, Stechen im Gelenk nicht.\n3. Bei Problemen helfen Schulterpresse oder Kurzhanteln mit neutralem Griff.",
+    "tags": [
+      "technik",
+      "übungen",
+      "schultern",
+      "haltung"
+    ],
+    "muscle_groups": [
+      "shoulders"
+    ],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000008",
+    "slug": "core-stabilitaet",
+    "title": "Core: Stabilität statt nur Crunches",
+    "summary": "Dein Core soll vor allem Bewegung verhindern – das trainierst du mit Planks und Dead Bugs.",
+    "body": "> Der Core stabilisiert – trainiere ihn mit Übungen, die gegen Bewegung arbeiten.\n\nBauch- und Rumpfmuskeln halten deine Wirbelsäule stabil, wenn Kräfte auf sie wirken. Deshalb sind **Anti-Bewegungs-Übungen** so wertvoll.\n\n### Die wichtigsten Übungen\n- **Plank (Unterarmstütz)**: Körper in einer Linie, Po leicht anspannen. Lieber 3 × 30 Sekunden sauber als 2 Minuten durchhängen.\n- **Seitstütz**: für die seitliche Rumpfmuskulatur.\n- **Dead Bug**: unterer Rücken bleibt am Boden, Arm und Bein bewegen sich gegengleich.\n- **Hängendes Beinheben** oder **Crunch am Kabel**: wenn du den geraden Bauchmuskel gezielt kräftigen willst.\n\n### Wie viel?\nKniebeuge, Kreuzheben und Rudern trainieren den Core schon mit. 2–3 direkte Sätze pro Training reichen meist.",
+    "tags": [
+      "technik",
+      "übungen",
+      "core"
+    ],
+    "muscle_groups": [
+      "core"
+    ],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000009",
+    "slug": "schlaf-regeneration",
+    "title": "Erholung: Warum du in der Pause stärker wirst",
+    "summary": "Training setzt den Reiz, die Erholung macht dich stärker – Schlaf ist dabei der größte Hebel.",
+    "body": "> Training ist der Reiz – stärker wirst du in der Pause danach.\n\nNach einem harten Training sinkt deine Leistung kurz ab. In den folgenden ein bis drei Tagen repariert der Körper die Muskeln und passt sich an. Das vereinfachte Modell dafür heißt **Superkompensation**.\n\n::: visual supercompensation\n\n### Was die Erholung wirklich steuert\n- **Schlaf:** 7–9 Stunden. Zu wenig Schlaf senkt Kraft, Muskelaufbau und Motivation messbar.\n- **Eiweiß und Kalorien:** Ohne Baumaterial keine Anpassung.\n- **Abstand:** Denselben Muskel wieder trainieren, wenn er sich erholt anfühlt – meist nach 48–72 Stunden.\n\n### Warnzeichen für zu wenig Erholung\n- Die Leistung sinkt über mehrere Trainings.\n- Du schläfst schlecht und hast keine Lust.\n\nDann hilft eine leichtere Woche mit etwa der Hälfte der Sätze. Das Modell ist eine Vereinfachung, der Kern stimmt aber: ohne Pause kein Fortschritt.",
+    "tags": [
+      "regeneration",
+      "erholung",
+      "schlaf"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000010",
+    "slug": "eiweiss-kalorien",
+    "title": "Eiweiß und Kalorien im Aufbau und in der Diät",
+    "summary": "Etwa 1,6–2,2 g Eiweiß pro kg Körpergewicht, verteilt auf 3–5 Mahlzeiten.",
+    "body": "> 1,6–2,2 g Eiweiß pro kg Körpergewicht – verteilt auf 3–5 Mahlzeiten.\n\n### Eiweiß\n- **Aufbau:** etwa 1,6 g pro kg Körpergewicht am Tag. Mehr als 2,2 g bringt kaum zusätzlichen Nutzen.\n- **Diät:** eher am oberen Ende (2–2,2 g), um Muskeln zu erhalten.\n- **Verteilung:** 3–5 Mahlzeiten mit je etwa 0,4 g pro kg, z. B. 30–40 g. Das Timing rund ums Training ist weniger wichtig als die Tagesmenge.\n\n::: visual protein-timing\n\n### Kalorien\n- **Aufbau:** ein kleiner Überschuss von 200–300 kcal am Tag. Mehr erhöht vor allem das Fett.\n- **Diät:** ein Defizit, mit dem du etwa 0,5–1 % deines Körpergewichts pro Woche verlierst.\n- **Erhalt:** Trainiere weiter schwer, dann bleiben Kraft und Muskeln.\n\n::: visual energy-balance\n\nDie App zeigt Nährwerte nur an, wenn sie bekannt sind – fehlende Werte bleiben „unbekannt“ statt geschätzt.",
+    "tags": [
+      "ernährung",
+      "eiweiß"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000012",
+    "slug": "ausdauer-und-kraft",
+    "title": "Ausdauer und Krafttraining kombinieren",
+    "summary": "Viel locker, wenig hart – so stört Cardio deinen Muskelaufbau nicht.",
+    "body": "> Locker laufen oder radeln stört deinen Muskelaufbau kaum – es macht dich sogar belastbarer.\n\nAusdauer verbessert Herz, Kreislauf und Erholung zwischen den Sätzen. Die Sorge, Cardio „frisst Muskeln“, ist meist unbegründet, solange du es richtig dosierst.\n\n::: visual cardio-zones\n\n### So kombinierst du beides\n- **Rund 80 % locker:** Du kannst dich dabei noch unterhalten (Zone 2).\n- **Rund 20 % intensiv:** Intervalle oder ein zügiger Lauf, ein- bis zweimal pro Woche.\n- **Reihenfolge:** Am selben Tag erst Kraft, dann Ausdauer – oder beides mit mindestens 6 Stunden Abstand.\n- **Beine schonen:** Radfahren stört Beintraining weniger als lange Läufe.\n\n### Dein Ausdauerprofil\nMit deiner 5-km-Zeit schätzt die App deine VO₂max und ein lockeres Lauftempo. Das ist eine Schätzung, kein Laborwert – dein Gefühl beim Laufen zählt genauso.",
+    "tags": [
+      "ausdauer",
+      "cardio",
+      "grundlagen"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 2
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000013",
+    "slug": "1rm-schaetzung",
+    "title": "Wie genau ist dein geschätztes Maximum?",
+    "summary": "Aus einem Satz das 1RM schätzen – wie gut das klappt und warum die Beinpresse anders rechnet.",
+    "body": "> Aus 3–10 Wiederholungen schätzt die App dein Maximum meist auf wenige Prozent genau. Je mehr Wiederholungen, desto ungenauer.\n\nDein **1RM** ist das Gewicht, das du genau einmal schaffst. Niemand muss das testen: Aus einem harten Satz lässt es sich gut schätzen. Die App nutzt dafür die bewährten Formeln von Brzycki (bis 10 Wdh.) und Epley (darüber).\n\n::: visual reps-percent\n\n### Was die Studien sagen\n- Eine Meta-Regression mit **952 Tests aus 269 Studien** (Nuzzo et al. 2024) zeigt: Bei 80 % deines Maximums schaffen die meisten etwa **8 Wiederholungen beim Bankdrücken – aber rund 13 an der Beinpresse**.\n- Geschlecht, Alter und Trainingserfahrung ändern diesen Zusammenhang kaum. Die **Übung** ist der größte Faktor.\n- Über ~15 Wiederholungen wird jede Schätzung unsicher. Die App zählt deshalb höchstens 15.\n\n### Was die App daraus macht\n- An der **Beinpresse** zählen deine Wiederholungen weniger stark: 200 kg × 13 ergibt ≈ 250 kg statt 290 kg. So werden Startgewichte für verwandte Übungen nicht zu schwer.\n- **Wiederholungen im Tank** zählen mit: 80 kg × 8 mit „2 wären noch gegangen“ wird wie ein 10er-Maximum gerechnet.\n- Dein eigenes Training gewinnt immer: Sobald du die Übung loggst, ersetzt dein echter Satz jede Schätzung.\n\n### Quellen\n- Nuzzo JL et al. (2024): Maximal Number of Repetitions at Percentages of the One Repetition Maximum – A Meta-Regression and Moderator Analysis of Sex, Age, Training Status, and Exercise. Sports Medicine 54(2): 303–321.\n- Schoenfeld BJ et al. (2021): Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance – A Re-Examination of the Repetition Continuum. Sports 9(2): 32.",
+    "tags": [
+      "kraft",
+      "grundlagen",
+      "1rm",
+      "progression"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 3
+  },
+  {
+    "id": "A1000000-0000-4000-8000-000000000014",
+    "slug": "acsm-2026-empfehlungen",
+    "title": "Was die Forschung 2026 empfiehlt",
+    "summary": "Was 137 Übersichtsarbeiten über Kraft, Muskelaufbau und Power sagen – und wie dein Plan das umsetzt.",
+    "body": "> Jeden großen Muskel zweimal pro Woche, das Ziel bestimmt Gewicht und Sätze – der Rest ist Geschmack.\n\nDas **American College of Sports Medicine** hat 2026 seine Empfehlung zum Krafttraining erneuert – die erste seit 2009. Grundlage sind 137 Übersichtsarbeiten mit über 30 000 Menschen.\n\n::: visual goal-dose\n\n### Für jedes Ziel\n- **Basis für alle:** alle großen Muskelgruppen an **mindestens 2 Tagen pro Woche**.\n- **Kraft:** schwer – etwa **80 % des Maximums** und mehr, also rund 4–8 Wiederholungen, **2–3 Sätze** pro Übung, wichtige Übungen zuerst.\n- **Muskelaufbau:** vor allem genug Volumen – **etwa 10 Sätze pro Muskel und Woche** und mehr; das Gewicht darf leicht oder schwer sein, solange der Satz hart ist.\n- **Power/Schnellkraft:** mittlere Lasten (30–70 %), so schnell wie möglich hochdrücken.\n\n### Was weniger wichtig ist als gedacht\n- Training **bis zum Muskelversagen** – kein Muss.\n- **Maschine oder Hantel** – beides funktioniert.\n- **Komplizierte Periodisierung** – für die meisten kein spürbarer Vorteil.\n- Zuhause mit Bändern oder Körpergewicht trainieren – wirkt ebenfalls.\n\n### So setzt dein Plan das um\nDein Ziel steuert die Wiederholungen (Kraft 4–6 bei den Hauptübungen, Muskelaufbau 6–12, Ausdauer 12–15), die Zahl der Tage sorgt für zweimal pro Woche pro Muskel, und das Wochenvolumen bleibt im Richtwert für deine Erfahrung. Tippe im Plan auf das **?**, um das für deinen Plan zu sehen.\n\n### Quellen\n- ACSM Position Stand 2026: Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults – An Overview of Reviews. Medicine & Science in Sports & Exercise.\n- Currier BS et al. (2023): Resistance training prescription for muscle strength and hypertrophy in healthy adults – a systematic review and Bayesian network meta-analysis. British Journal of Sports Medicine 57(18).",
+    "tags": [
+      "grundlagen",
+      "training",
+      "kraft",
+      "hypertrophie",
+      "plan"
+    ],
+    "muscle_groups": [],
+    "reading_minutes": 3
+  }
+]

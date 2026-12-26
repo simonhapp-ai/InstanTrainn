@@ -1,4 +1,4 @@
--- InstanTrack core schema.
+-- InstanTrain core schema.
 -- Conventions:
 --   * UUID primary keys generated on the client (idempotent upserts from the offline outbox).
 --   * updated_at is written by the client and drives last-write-wins.

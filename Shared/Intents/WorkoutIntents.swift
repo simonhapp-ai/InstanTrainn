@@ -1,5 +1,5 @@
 import AppIntents
-import InstanTrackKit
+import InstanTrainKit
 
 // Compiled into the app *and* the widget extension (the widget needs the types
 // for its buttons). `LiveActivityIntent`s always run in the app process, where

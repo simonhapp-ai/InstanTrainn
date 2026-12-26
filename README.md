@@ -1,8 +1,8 @@
-# InstanTrack
+# InstanTrain
 
 **You train. We remember everything.**
 
-InstanTrack is a native iOS workout tracker built around *training continuity*: open an
+InstanTrain is a native iOS workout tracker built around *training continuity*: open an
 exercise and last time is already there – weights, reps and a sensible next step –
 no matter which plan, gym, exercise or machine you use today. Logging a set is one tap,
 switching exercises gives an honest estimated starting weight, and everything is stored
@@ -16,7 +16,7 @@ The UI is German and follows the hand-drawn layout: **Heute · Plan · Verstehen
 profile button top right, daily streak and strength development top left.
 
 **MVP focus:** flexible, simple training tracking and the strength profile. Calorie tracking was taken out
-on 2 Dec 2026 and will become a separate app of the Instan series; the complete version is archived in
+on 2 Dec 2026 and will become the sibling app **InstanTrack** (calorie tracker, later connected to InstanTrain); the complete version is archived in
 `Archiv/InstanTrack-mit-Ernaehrung` (git tag `archiv/mit-ernaehrung`).
 
 | Area | What works |
@@ -31,7 +31,7 @@ on 2 Dec 2026 and will become a separate app of the Instan series; the complete 
 | Verstehen | Native **2D vector body map** with **21 fine muscles** (upper/mid/lower chest, front/side/rear delts, traps, mid back, lats, lower back, forearms …) in **9 grid areas**: "Gesamt | Oben | Unten", swipe to turn the body, tap an area to zoom in – the figure slides aside and the muscles appear next to it with strength as % of the biological limit, the main exercises with **10 reps + 1RM** (own best sets as they are) and an edit button. Colours show the strength profile (default) or this week's sets. Search with articles and a short Gemini answer (with account); 12 articles with illustrations and interactive mini diagrams |
 | Fortschritt | Multi-exercise charts (top weight / est. 1RM / volume), **manual history entry** for past training, body weight with 7-day average, workout history; 7-day sheet |
 | Profile | Current program (goal, until date), personal data, strength & endurance, bio-age calculator, settings, privacy, sign out, delete account |
-| First run | A one-time **logo animation** (the logo slams onto a blurred floor with shadow and a heavy haptic, "Willkommen bei InstanTrack", "Tracken war noch nie so flexibel und schnell.") → "Bereit zum Loslegen" → **privacy consent as a system alert** (versioned) → onboarding → profile photo → **saving the progress with an account comes last** (Apple, Google, e-mail or without account); one-time intros for Plan, Verstehen and Fortschritt; "Deine ersten Schritte" on Home with a **red "!"** on every action not tried yet (first workout, a muscle, an article, a profile photo – also on LOS, tabs and the avatar) |
+| First run | A one-time **logo animation** (the logo slams onto a blurred floor with shadow and a heavy haptic, "Willkommen bei InstanTrain", "Tracken war noch nie so flexibel und schnell.") → "Bereit zum Loslegen" → **privacy consent as a system alert** (versioned) → onboarding → profile photo → **saving the progress with an account comes last** (Apple, Google, e-mail or without account); one-time intros for Plan, Verstehen and Fortschritt; "Deine ersten Schritte" on Home with a **red "!"** on every action not tried yet (first workout, a muscle, an article, a profile photo – also on LOS, tabs and the avatar) |
 | Data | SwiftData local cache + outbox, Supabase Postgres with RLS, last-write-wins sync, offline-first; local profile without account |
 | System | Live Activity + Dynamic Island: workout timer, **rest countdown** ("Bereit für Satz N" when it ends), weight ± and reps ±, "Satz fertig", next exercise and **"Ändern" (opens the app at the set)** – all through App Intents into the one `WorkoutService`; home-screen widget, HealthKit **steps + sleep only** (read), daily reminder |
 | AI | `gemini-parser` Edge Function: onboarding, exercise alternatives, short explanations – structured output, validated on server *and* client |
@@ -39,16 +39,16 @@ on 2 Dec 2026 and will become a separate app of the Instan series; the complete 
 ## Architecture
 
 ```
-InstanTrack/                  iOS app (SwiftUI, Swift 6, iOS 17+)
+InstanTrain/                  iOS app (SwiftUI, Swift 6, iOS 17+)
   App/                        entry point, AppModel (auth phase, routing), SessionServices (per-user DI)
   Core/Persistence/           SwiftData cache (CachedRecord), outbox (SyncQueueItem), LocalStore, demo seed
   Core/Workout/               WorkoutService (single source of truth), repositories, insights
   Core/DesignSystem, Utilities
   Features/                   Onboarding, Auth, Home (Heute, check-in), Plan, Workout, Exercise, Understand, Progress, Profile
   Services/                   Supabase auth, Sync, Gemini, HealthKit, LiveActivity, Analytics, Notifications, Speech, Photos
-InstanTrackWidgets/           widget + Live Activity (WidgetKit/ActivityKit)
+InstanTrainWidgets/           widget + Live Activity (WidgetKit/ActivityKit)
 Shared/Intents/               App Intents compiled into app *and* widget; they forward to WorkoutService
-Packages/InstanTrackKit/      pure domain logic + models + exercise library (testable with `swift test`)
+Packages/InstanTrainKit/      pure domain logic + models + exercise library (testable with `swift test`)
 supabase/                     migrations, RLS tests, gemini-parser Edge Function
 scripts/                      seed generator
 ```
@@ -62,7 +62,7 @@ Key decisions:
 * **Single source of truth.** `WorkoutService` is used by SwiftUI, the Live Activity, the
   widget and App Intents (`WorkoutIntentBridge`). There is no workout logic in the extension.
 * **Deterministic engines** (history, progression, conversion, recommendation, nutrition,
-  rolling average) live in `InstanTrackKit` and have no UI or network dependencies.
+  rolling average) live in `InstanTrainKit` and have no UI or network dependencies.
 * **AI is optional.** Rules decide the UI; Gemini only interprets ambiguous text, its output
   is validated twice, and the app keeps working when it's unavailable.
 
@@ -130,7 +130,7 @@ Tables: `profiles`, `exercises`, `custom_exercises`, `workout_sessions`, `workou
 `user_conversion_preferences`, `training_plans`, `sport_activities`, `daily_checkins`, `articles`, `sync_metadata`, `sync_conflicts`.
 
 Content (exercise library, conversion rules, articles) lives in
-`Packages/InstanTrackKit/Sources/InstanTrackKit/Resources/*.json`. After editing, generate a **new**
+`Packages/InstanTrainKit/Sources/InstanTrainKit/Resources/*.json`. After editing, generate a **new**
 migration – applied migrations never change:
 
 ```bash
@@ -169,7 +169,7 @@ npx supabase functions deploy gemini-parser --use-api
 ### 4. Capabilities
 
 * **HealthKit** – read **steps and sleep only** (more later). Asked in the onboarding (optional) or from Home/Settings.
-* **App Groups** (`group.com.simonhapp.instantrack`) for the widget snapshot.
+* **App Groups** (`group.com.simonhapp.instantrain`) for the widget snapshot.
 * **Live Activities** (`NSSupportsLiveActivities`).
 * **Sign in with Apple** (`com.apple.developer.applesignin`).
 * Camera (barcodes, profile photo), microphone + speech recognition (voice onboarding, asked on an explainer screen first).
@@ -180,12 +180,12 @@ With your own team, Xcode registers these automatically (automatic signing).
 ### 5. Sign in with Apple & Google (Supabase Auth)
 
 The app signs in natively with Apple (ID token + nonce → `signInWithIdToken`) and with Google through the system
-browser sheet (`signInWithOAuth`, PKCE, redirect `instantrack://auth-callback`) – no Google SDK. Server side, once:
+browser sheet (`signInWithOAuth`, PKCE, redirect `instantrain://auth-callback`) – no Google SDK. Server side, once:
 
 **Apple**
-1. Apple Developer → Certificates, Identifiers & Profiles → Identifiers → the App ID `com.simonhapp.instantrack` →
+1. Apple Developer → Certificates, Identifiers & Profiles → Identifiers → the App ID `com.simonhapp.instantrain` →
    enable **Sign in with Apple** (automatic signing does this too when the team is set in `Config/Local.xcconfig`).
-2. Supabase Dashboard → Authentication → Sign In / Providers → **Apple** → enable, *Client IDs*: `com.simonhapp.instantrack`.
+2. Supabase Dashboard → Authentication → Sign In / Providers → **Apple** → enable, *Client IDs*: `com.simonhapp.instantrain`.
    The secret key is only needed for web sign-in, not for the native iOS flow.
 
 **Google**
@@ -195,14 +195,14 @@ browser sheet (`signInWithOAuth`, PKCE, redirect `instantrack://auth-callback`) 
    `https://<project-ref>.supabase.co/auth/v1/callback`.
 3. Supabase → Providers → **Google** → enable, paste client ID + client secret.
 
-**Both:** Supabase → Authentication → URL Configuration → add `instantrack://auth-callback` to the redirect URLs.
+**Both:** Supabase → Authentication → URL Configuration → add `instantrain://auth-callback` to the redirect URLs.
 Until a provider is enabled the app says "Diese Anmeldung ist auf dem Server noch nicht eingerichtet".
 
 ### App icon & logo
 
-The icon is a layered Icon Composer document (`InstanTrack/Resources/AppIcon.icon`, Liquid Glass on
+The icon is a layered Icon Composer document (`InstanTrain/Resources/AppIcon.icon`, Liquid Glass on
 iOS 26+; Xcode derives the flat icons for iOS 17/18). It is generated from one geometry together with
-the flat logo (`design/app-icon/InstanTrack-logo.svg`) and the SwiftUI `LogoMark`:
+the flat logo (`design/app-icon/InstanTrain-logo.svg`) and the SwiftUI `LogoMark`:
 
 ```bash
 npm run gen:icon
@@ -214,15 +214,15 @@ Xcode's `ictool` (`Icon Composer.app/Contents/Executables/ictool … --export-im
 ## Build & test
 
 ```bash
-xcodebuild -project InstanTrack.xcodeproj -scheme InstanTrack -destination 'platform=iOS Simulator,name=iPhone 17' build
+xcodebuild -project InstanTrain.xcodeproj -scheme InstanTrain -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
 ```bash
-xcodebuild test -project InstanTrack.xcodeproj -scheme InstanTrack -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -project InstanTrain.xcodeproj -scheme InstanTrain -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 ```bash
-cd Packages/InstanTrackKit && swift test
+cd Packages/InstanTrainKit && swift test
 ```
 
 ```bash
@@ -234,8 +234,8 @@ temporary users – run it deliberately after schema or function changes.
 
 | Suite | Count | Covers |
 |---|---|---|
-| `InstanTrackKitTests` (`swift test`) | 194 | lastPerformance, suggestNextWeight, calculateVolume, convertWeight, rankExercises, calculateDailyNutrition, calculateRollingAverage, Gemini validation (valid/malformed/missing/invalid), parsers, library, row encoding vs. SQL columns, secret scan |
-| `InstanTrackTests` (simulator) | 59 | WorkoutService, outbox/offline/retry/coalescing/LWW, analytics privacy, **full acceptance flow** (bench → switch with conversion → finish → sync → next workout) |
+| `InstanTrainKitTests` (`swift test`) | 194 | lastPerformance, suggestNextWeight, calculateVolume, convertWeight, rankExercises, calculateDailyNutrition, calculateRollingAverage, Gemini validation (valid/malformed/missing/invalid), parsers, library, row encoding vs. SQL columns, secret scan |
+| `InstanTrainTests` (simulator) | 59 | WorkoutService, outbox/offline/retry/coalescing/LWW, analytics privacy, **full acceptance flow** (bench → switch with conversion → finish → sync → next workout) |
 | RLS (`npm run test:rls`) | 23 | real migrations in embedded Postgres (PGlite): own data only, no cross-user reads/writes, parent ownership, LWW, service role, account deletion, plans, sports, `sport_activities` and `daily_checkins` |
 | Edge Function (`npm run test:functions`) | 18 | request validation, schema, result validation, rate limit, retry/timeout, model fallback, thinking-level handling, key handling |
 | Remote smoke (`npm run test:remote`) | 11 | **against the real project**: creates 2 temporary confirmed users, app-format upserts, idempotency, null clearing, LWW, cursor pull, RLS between users, `gemini-parser` with a real JWT, account deletion – then removes both users |

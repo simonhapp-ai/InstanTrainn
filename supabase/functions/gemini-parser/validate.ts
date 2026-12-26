@@ -8,8 +8,9 @@ export const FOOD_UNITS = ['g', 'ml', 'piece', 'slice', 'serving'] as const
 export type FoodUnit = (typeof FOOD_UNITS)[number]
 
 export const LIMITS = {
-  maxInputLength: 500,
-  maxCandidates: 80,
+  /** Whole spoken answers (onboarding, exercise change) – the full text is evaluated, never a cut. */
+  maxInputLength: 4000,
+  maxCandidates: 250,
   maxCandidateLength: 80,
   maxItems: 20,
   maxNameLength: 80,
@@ -22,7 +23,7 @@ export const LIMITS = {
   /** Base64 of a JPEG ≤ ~380 KB (scaled down, faces hidden on the device). */
   maxImageBase64: 520_000,
   /** Whole request body for text-only tasks / with a photo. */
-  maxTextBody: 8_192,
+  maxTextBody: 24_576,
   maxPhotoBody: 560_000,
 }
 
@@ -82,6 +83,18 @@ export interface ExerciseChangeResult {
   setup?: string
   /** machine_photo only: how sure the model is that the photo shows this exercise's equipment. */
   confidence?: number
+  /** exercise_change only: an exercise that is not in the library (exercise_key is then NEW_EXERCISE_KEY). */
+  new_exercise?: NewExercise
+}
+
+/** The key the model answers when no offered exercise fits; the app then creates its own exercise. */
+export const NEW_EXERCISE_KEY = 'NEW'
+export const MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'quads', 'hamstrings', 'glutes', 'calves', 'biceps', 'triceps', 'core'] as const
+export const EQUIPMENT = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'other'] as const
+export interface NewExercise {
+  name: string
+  muscle_group: (typeof MUSCLE_GROUPS)[number]
+  equipment: (typeof EQUIPMENT)[number]
 }
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string }
@@ -197,7 +210,16 @@ export function responseSchema(request: ParserRequest): Record<string, unknown> 
     return {
       type: 'OBJECT',
       properties: {
-        exercise_key: { type: 'STRING', enum: request.candidates ?? [] },
+        exercise_key: { type: 'STRING', enum: [...(request.candidates ?? []), NEW_EXERCISE_KEY] },
+        new_exercise: {
+          type: 'OBJECT',
+          properties: {
+            name: { type: 'STRING' },
+            muscle_group: { type: 'STRING', enum: [...MUSCLE_GROUPS] },
+            equipment: { type: 'STRING', enum: [...EQUIPMENT] },
+          },
+          required: ['name', 'muscle_group', 'equipment'],
+        },
         weight_kg: { type: 'NUMBER' },
         reps: { type: 'INTEGER' },
         setup: { type: 'STRING' },
@@ -292,16 +314,21 @@ export function systemInstruction(task: Task): string {
   }
   if (task === 'exercise_change') {
     return [
-      'Jemand ändert im laufenden Krafttraining die Übung. Der Text ist gesprochen (Spracherkennung, Deutsch)',
+      'Jemand ändert im laufenden Krafttraining die Übung. Der Text ist gesprochen (Spracherkennung, Deutsch –',
+      'englische Übungsnamen werden oft eingedeutscht falsch geschrieben, z. B. "Lett Pull Daun" = Lat Pulldown)',
       'oder die erkannte Schrift auf dem Schild einer Trainingsmaschine (OCR, oft Englisch, Herstellername).',
+      'Lies den GANZEN Text: die Person erklärt manchmal mehr oder korrigiert sich – das Letztgesagte zählt.',
       'Wähle genau EINE Übung, exercise_key exakt aus der Liste – die, die gemeint ist oder zur Maschine passt.',
+      `Nur wenn wirklich keine Übung der Liste passt: exercise_key "${NEW_EXERCISE_KEY}" und new_exercise mit`,
+      'einem kurzen deutschen Übungsnamen (wie im Gym üblich, englische Fachbegriffe erlaubt), Hauptmuskel und Ausstattung.',
       'weight_kg und reps nur, wenn ausdrücklich genannt. setup: Hersteller/Modell oder eine genannte Einstellung',
       '(z. B. "Life Fitness", "Sitz 4") – höchstens 60 Zeichen, nur was im Text steht. Nichts erfinden.',
     ].join(' ')
   }
   if (task === 'onboarding_profile') {
     return [
-      'Du liest eine kurze, gesprochene Selbstvorstellung für eine Krafttrainings-App (Deutsch, Spracherkennung, evtl. Tippfehler).',
+      'Du liest eine gesprochene Selbstvorstellung für eine Trainings-App (Deutsch, Spracherkennung, evtl. Tippfehler;',
+      'englische Gym-Begriffe werden oft eingedeutscht geschrieben). Lies den GANZEN Text bis zum Ende – Korrekturen am Ende zählen.',
       'Extrahiere NUR Angaben, die ausdrücklich gesagt wurden. Rate nie: unbekannte Felder lässt du weg.',
       'goal: muscle (Muskelaufbau), strength (Kraft), fitness (fit/gesund bleiben, abnehmen).',
       'experience_level: beginner (neu, < 1 Jahr), intermediate (1–3 Jahre), advanced (> 3 Jahre).',
@@ -480,22 +507,43 @@ export function validateOnboardingResult(raw: unknown, exerciseKeys: string[], i
 export function validateExerciseChangeResult(raw: unknown, exerciseKeys: string[]): Result<ExerciseChangeResult> {
   if (!isRecord(raw) || typeof raw.exercise_key !== 'string') return fail('Missing "exercise_key".')
   const allowed = new Map(exerciseKeys.map((key) => [key.toLowerCase(), key]))
-  const key = allowed.get(raw.exercise_key.trim().toLowerCase())
+  const rawKey = raw.exercise_key.trim()
+  if (rawKey === NEW_EXERCISE_KEY) {
+    const proposal = validateNewExercise(raw.new_exercise)
+    if (!proposal) return fail('Unknown exercise.')
+    return ok({ exercise_key: NEW_EXERCISE_KEY, new_exercise: proposal, ...changeNumbers(raw) })
+  }
+  const key = allowed.get(rawKey.toLowerCase())
   if (!key) return fail('Unknown exercise.')
-  const out: ExerciseChangeResult = { exercise_key: key }
+  return ok({ exercise_key: key, ...changeNumbers(raw) })
+}
+
+function validateNewExercise(raw: unknown): NewExercise | undefined {
+  if (!isRecord(raw) || typeof raw.name !== 'string') return undefined
+  const name = raw.name.trim().replace(/\s+/g, ' ')
+  if (name.length < 2 || name.length > LIMITS.maxNameLength) return undefined
+  const muscle = MUSCLE_GROUPS.find((m) => m === raw.muscle_group)
+  const equipment = EQUIPMENT.find((e) => e === raw.equipment) ?? 'other'
+  if (!muscle) return undefined
+  return { name, muscle_group: muscle, equipment }
+}
+
+function changeNumbers(raw: Record<string, unknown>): Omit<ExerciseChangeResult, 'exercise_key'> {
+  const out: Omit<ExerciseChangeResult, 'exercise_key'> = {}
   const kg = toNumber(raw.weight_kg)
   if (kg !== null && kg >= 0 && kg <= 500) out.weight_kg = kg
   const reps = toNumber(raw.reps)
   if (reps !== null && Number.isInteger(reps) && reps >= 1 && reps <= 50) out.reps = reps
   const setup = typeof raw.setup === 'string' ? raw.setup.trim() : ''
   if (setup.length > 0 && setup.length <= LIMITS.maxSetupLength) out.setup = setup
-  return ok(out)
+  return out
 }
 
 /** Validates a machine photo answer: like exercise_change, but never weights/reps, and a confidence is required. */
 export function validateMachinePhotoResult(raw: unknown, exerciseKeys: string[]): Result<ExerciseChangeResult> {
   const base = validateExerciseChangeResult(raw, exerciseKeys)
   if (!base.ok) return base
+  if (base.value.new_exercise) return fail('Unknown exercise.')
   const confidence = isRecord(raw) ? toNumber(raw.confidence) : null
   if (confidence === null || confidence < 0 || confidence > 1) return fail('Missing "confidence".')
   const out: ExerciseChangeResult = { exercise_key: base.value.exercise_key, confidence }

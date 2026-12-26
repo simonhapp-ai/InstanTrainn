@@ -1,10 +1,10 @@
-# InstanTrack – engineering rules
+# InstanTrain – engineering rules
 
 Product thesis: *You train. We remember everything.* The app must feel like a fast personal
 training assistant, never like a database.
 
 **MVP scope (since 2 Dec 2026):** flexible, simple training tracking with a clean structure and the
-strength profile. **No calorie tracking in this app** – it becomes a separate app of the Instan series.
+strength profile. **No calorie tracking in this app** – it becomes the sibling app **InstanTrack** (calorie tracker of the Instan series, later connected to InstanTrain).
 The full version with the calorie tracker is archived (`Archiv/InstanTrack-mit-Ernaehrung`, git tag
 `archiv/mit-ernaehrung`); the Supabase food tables stay but the app no longer shows them. Sleep, steps,
 food and feeling only appear condensed in the "Dein Tag" box on Heute – never as their own feature.
@@ -23,7 +23,7 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 5. **No invented data.** Unknown nutrition values stay `nil`/"unknown". Gemini never produces
    nutrition values or training data; its output is validated before use.
 6. **AI is optional.** Everything works without Gemini; deterministic rules decide the UI.
-7. **The app knows your general strength and endurance.** `StrengthProfileBuilder` (InstanTrackKit)
+7. **The app knows your general strength and endurance.** `StrengthProfileBuilder` (InstanTrainKit)
    turns history, benchmarks and the experience level into a profile and applies it to every
    exercise. Priority for starting weights: own history → conversion from today's set → strength
    profile. Always show the source (aus deinem Training / aus deinen Angaben / geschätzt).
@@ -43,12 +43,27 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 
 ## Data & sync
 
-* Domain types in `InstanTrackKit` are also the Supabase row format (snake_case `CodingKeys`).
+* **This Supabase project is shared with InstanTrack** (sibling app, `../InstanTrack`): one Instan account for both
+  apps (Apple client IDs and redirect URLs for `instantrain://` and `instantrack://`). InstanTrack's tables live in
+  the schema **`track`** (exposed under Data API → Exposed schemas; `config.toml` lists it) and its migrations live
+  **here** in `supabase/migrations/` – never in the InstanTrack repo (one migration history per project).
+  `track.messages` is a delivery queue (the recipient's app fetches and deletes; photos in the private bucket
+  `track-chat`). Groups (`track.groups`, `track.group_members`) are only reachable through RPCs; `track.send_to_group` writes one
+  row per member. `track.photo_scans` only counts scans for the edge function `food-photo` (photo or spoken text; Gemma 4 on Cloudflare Workers AI,
+  secrets `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_AI_TOKEN`; photos are never stored or logged). Amounts are measured with `npm run eval:weighed` (30 weighed
+  Nutrition5k plates in the git-ignored `food-eval/`): tune the prompt only on the `tune` half, judge it on `check`. `delete_my_account` removes the account in both apps. Unfetched messages go after 7 days by themselves: hourly pg_cron jobs (migration 21) delete the rows and call
+  the edge function `track-cleanup` for the photos (token only in the vault). Migration 22: the Track Score (one point per message row with a photo, trigger) and profile pictures (`track.avatars`,
+  ≤ 80 000 base64 characters, visible to friends and shared groups, never across a block). RLS tests: `supabase/tests/rls/track*.test.mjs`.
+
+* Domain types in `InstanTrainKit` are also the Supabase row format (snake_case `CodingKeys`).
   Changing a field = change the type, the migration and the RLS tests together.
 * Client generates UUIDs; uploads are idempotent upserts on `id`; deletes are soft (`deleted_at`).
 * Payloads go through `SyncCoding.encodeRow`, which sends every column (cleared optionals as
   explicit `null` – PostgREST upserts only touch columns present). New row fields need
   `CodingKeys: CaseIterable` entries; `SupabaseRowTests` checks them against the migration.
+* **Reads are cached per entity type** in `LocalStore` (decoded once, patched in place on writes); never bypass it
+  with raw fetches in views. Dates go through `SyncCoding.format/parse` (hand-written – no `ISO8601DateFormatter` per
+  row). `ResponsivenessTests` keep a year of history under one frame per render and a set under 50 ms.
 * `updated_at` (client) decides last-write-wins; `synced_at` (server trigger) is the pull cursor.
 * Schema changes only as new files in `supabase/migrations/` – never edit applied migrations,
   never create tables in the dashboard. Regenerate the seed with `npm run gen:seed` after editing
@@ -65,7 +80,7 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 * Swift 6, app targets default to `MainActor` isolation; mark pure/network types `nonisolated`.
 * Feature folders, small services behind protocols, dependency injection via `SessionServices`.
   No god objects, no third-party dependencies beyond `supabase-swift` without a strong reason.
-* Pure logic goes into `InstanTrackKit` with XCTest coverage.
+* Pure logic goes into `InstanTrainKit` with XCTest coverage.
 * UI: native SwiftUI, semantic colors, Dynamic Type, VoiceOver labels, ≥44 pt targets, spring
   animations only where they guide attention, respect Reduce Motion.
 * **One coherent look (Duolingo/Yazio-like, see `DesignSystem.swift`):** brand orange from the logo
@@ -77,7 +92,7 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 * **Tasteful, non-blocking gamification.** Allowed: the daily streak (training or check-in), volume
   progress rings, subtle PR celebrations (short glow + haptic on a new best), milestone cards in
   the workout summary, the coach/mascot on resting/overview screens (Heute – never in the set logger). Forbidden: blocking popups during a workout, extra mandatory taps, cluttered
-  screens. Streak/trend/PR logic is deterministic and lives in `InstanTrackKit`.
+  screens. Streak/trend/PR logic is deterministic and lives in `InstanTrainKit`.
 
 ## Heute, check-in & streak
 
@@ -113,27 +128,50 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
   (no auto-added suggestion). One more set only explicitly via "…" → "Satz dazu". No drop sets for now.
 * Wechseln shows the alternatives **in the block** as a grid that fills the width and grows downwards
   (`AlternativesGrid`, up to 8 + "Alle Übungen").
-* Voice/photo change (`ExerciseChangeFlow`): on the device first (`ExerciseChangeMatcher.fromSpeech` /
-  `MachineLabelReader` (Vision OCR) + `fromLabel`). Voice: only when that finds nothing one Gemini call
-  `exercise_change` with **text only** (never audio). Photo: "Fotografieren" turns the block into a live camera field
+* **Nothing said may get lost**: `SpeechOnboardingService` uses Apple's dictation engine on iOS 26 (`DictationSession`), otherwise
+  `SFSpeechRecognizer` + `TranscriptAssembler` (Kit; it restarts with an empty text after a pause). `AudioFeed` keeps the audio in
+  between; always take the text from `await finish()`/`nextSegment()`, never from `transcript`. Same files as in InstanTrack – change both.
+* **Microphone only stops by hand** (no silence timers anywhere); the whole transcript is evaluated, never a
+  prefix (`GeminiParserRequest.maxInputLength` 4 000). English gym terms go to the recogniser as
+  `contextualStrings` (`SpeechOnboardingService.vocabulary`).
+* Voice/photo change (`ExerciseChangeFlow`): voice → one Gemini call `exercise_change` with the **whole text only**
+  (never audio); the device matcher (`ExerciseChangeMatcher.fromSpeech`) is the offline/error fallback. No library
+  match → the AI answers `NEW` + `new_exercise` (name, muscle, equipment) and the proposal creates the user's own
+  exercise on "Übernehmen". Photo: device first (`MachineLabelReader` (Vision OCR) + `fromLabel`). Photo: "Fotografieren" turns the block into a live camera field
   (`MachinePhotoField` + `MachineCamera`, "Aus Fotos" fallback); the photo goes to Gemini (`machine_photo`) **only with
   consent** (`ExerciseChangeFlow.photoConsentKey`, asked once inside the block, toggle in Einstellungen →
   Maschinenfotos) and only prepared by `PhotoPrivacy` (faces pixelated + blurred, ≤ 1 024 px, JPEG ≤ 380 KB, no
   metadata); without consent only the read text. A photo answer never sets weight/reps, confidence < 0.5 is dropped.
   The key must come from the library. Always a proposal in the block, nothing changes before "Übernehmen"
-  (`WorkoutService.applyChange`; said weight/reps win). Bump `PrivacyPolicy.version` when this changes (now 1.2).
+  (`WorkoutService.applyChange`; said weight/reps win). Bump `PrivacyPolicy.version` when this changes (now 1.4).
   Exercise photos and setup notes ("Life Fitness · Sitz 4") live in `ExercisePhotoStore` – **on the device**, one per
   exercise, also shown in the plan.
 * Food will later come from the nutrition app / other trackers via an API; until then only the check-in status.
 * Colour rule: training = blue (`Theme.training`), brand orange for actions and the streak.
 
+* **Notifications** are local only (`NotificationPlanner` in Kit → `NotificationScheduler`): check-in morning, training on
+  plan days, streak only on an open free day, Sunday progress, one unread article a week. Rebuilt when the app becomes
+  active/goes to the background so done things are never reminded; opt-in, one toggle per kind.
+  The **first LOS** asks two in-app questions before the workout starts (`StartPermissionSheet`): Live Activity
+  (`LiveActivityController.enabledKey`, off until yes), then notifications (the iOS alert follows a yes). Asked once.
+
 ## Plans & adapted weeks
 
-* The plan setup (and the tap onboarding) asks **"Was willst du trainieren?" first** (`TrainingDiscipline`: Kraftsport,
-  Calisthenics, Laufen, Hyrox, Ausdauer, Mobility, Teamsport-Athletik; tap order = priority), then place + equipment
-  (`AvailableEquipment`, strength vs. cardio/Hyrox stations). The sports live on `profiles.disciplines` and
-  `training_plans.disciplines` – changing them in the profile offers `rebuildPlan`, so profile and plan never disagree.
-* `PlanGenerator` (InstanTrackKit) builds the plan from goals, days, minutes, equipment, injuries and an optional
+* **Slim configuration.** One slider **Bulk · Maingain · Cut** (`GoalPhase`, `PhaseSlider`) replaces goal, sub-goals and
+  phase – everyone wants to get stronger. Cut = least volume and keeps the weight (reps first), Maingain = middle (reps up
+  to the top of the range, then weight), Bulk = most volume and raises the weight earliest (`MuscleVolume.weeklyTarget(for:phase:)`,
+  `SetGoalEngine.goal(phase:)`). No wish weight in the onboarding.
+* Sports offered: **Gym & Gewichte and Hyrox only** (`TrainingDiscipline.offered`); team sport and running as sports are
+  gone (old values stay decodable). Calisthenics is a **place** (`TrainingLocation.park`: pull-up bar + dip bars), not a
+  sport. Running, cardio machines and mobility stay **loggable exercises** (`MovementPattern.cardio`/`.mobility`, never
+  counted as strength volume). Bring sports back only when users ask.
+* **Training style** is a switch in the plan (`TrainingStyle`: Volumen · Wenige Sätze bis zum Versagen), never in the
+  onboarding: `plan.applying(_:)`; failure style = warm-up, one top set to failure (squat/deadlift 1 RIR), one back-off
+  ~10 % lighter (`SetGoalEngine.backOff`), 2 sets per exercise, half the weekly volume. The set logger shows one hint line.
+* Plans can be generated or **self-built** (`PlanBuildMode`, in the onboarding after place and in the plan setup):
+  `CustomPlanBuilder` (Kit) saves the days exactly as picked (`CustomPlanBuildStep` + `PlanExercisePicker`, works without
+  an account; exercises created there live in `OnboardingDraft.customExercises` until the account exists).
+* `PlanGenerator` (InstanTrainKit) builds the plan from goals, days, minutes, equipment, injuries and an optional
   `PlanSplit` (Arnold, PPL, upper/lower, full body; unsuitable splits fall back to the recommendation). Weight training
   only = the classic path; any other mix goes through `SportWeekBuilder` (days per sport by priority, no same family
   twice in a row, long run last; Hyrox = simulation + strength + runs) and `SportSessionBuilder` (blocks with time/
@@ -147,7 +185,7 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
   `plan.forWeek(of:)` / `plan.day(on:)` (display only – always save the base plan).
 * Live Activity: weight/reps ± and "Satz fertig" run as `LiveActivityIntent`s through `WorkoutIntentBridge`; the rest
   timer comes from `WorkoutActivityState.restStartedAt/restSeconds`, `staleDate` = end of rest shows "Bereit";
-  "Ändern" deep-links to `instantrack://workout/edit`. Keep the lock-screen layout ≤ 160 pt.
+  "Ändern" deep-links to `instantrain://workout/edit`. Keep the lock-screen layout ≤ 160 pt.
 
 ## First run & sheets
 
@@ -160,7 +198,7 @@ food and feeling only appear condensed in the "Dein Tag" box on Heute – never 
 * The voice onboarding is a guided conversation: `OnboardingQuestion` bundles (basics → goal → training → time &
   equipment → strength → endurance → limitations), each answer parsed with its question as context
   (`GuidedOnboarding`), live green field chips, the microphone runs the whole time (one recognition segment per
-  question), the card hops after 5 s of silence and a tap moves on. Typing fallback uses the same questions.
+  question); only the arrow moves on (a quiet hint after 8 s of silence, never an automatic step). Typing fallback uses the same questions.
 * Permissions are explained before iOS asks (microphone + speech before the voice onboarding, camera on the photo
   step). Photos always via `PhotosPicker` (no library permission). Profile photos stay on the device (`ProfilePhotoStore`).
 * One-time tab intros: `TabIntro`; first steps: `FirstStep` + `.firstStepBadge(_:)` (derive "done" from data where possible).
@@ -186,6 +224,9 @@ the chevron goes one level up, a tap beside the body goes back to the whole body
   dumbbell, one stack plate). A known lift moves related families strongly and distant ones a little
   (`affinity`, weighted with the experience prior); reps in reserve count as reps. `StrengthRealismTests`
   keep typical people in realistic gym numbers – extend them when touching standards.
+* Rules follow current research (ACSM position stand 2026, Pelland 2024 volume, Robinson 2024 RIR, Nuzzo 2024
+  reps-at-%1RM): weekly volume `MuscleVolume.weeklyTarget` ≤ 18, leg press reps scaled (`ExerciseDefinition.repScale`).
+  `ScienceCheckTests` guard them; `PlanExplanation` (the "?" next to "Deine Woche") explains every plan with sources.
 * New exercises calibrate themselves: after the first set the logger shows "0 · 1–2 · 3+ hätte ich noch
   geschafft" (`WorkoutService.calibrate`), stored as `rir` – no pop-up, optional.
 * Building a training yourself: `TrainingEntryView` ("Eintragen", Home/Plan/Fortschritt) – dictated or picked,
@@ -204,15 +245,15 @@ the chevron goes one level up, a tap beside the body goes back to the whole body
   Remaining `List`/`Form` screens use `.themedList()` until they are rebuilt.
 
 
-Debug screenshots without tapping: launch with `-uiPreview home|plan|understand|progress|profile|week|checkin|calendar|workout|workout-next|workout-advance|workout-switch|workout-listening|workout-camera|workout-consent|workout-proposal|workout-notfound|onboarding|week-adjust|week-adjust-preview|plan-adapted|plan-sports|plan-setup|sport-session|welcome|login|intro-<plan|understand|progress>|entry|home-day`
-(onboarding stages: `onboarding-tap|anchors|voice|voicedemo|confirm|final|photo|account`, `tap` starts on the sport step; body map: `understand[-<zone>[-<muscle>]]`, e.g. `understand-chest-upperChest`; profile pages: `profile-goal|personal|settings`).
+Debug screenshots without tapping: launch with `-uiPreview home|plan|understand|progress|profile|week|checkin|calendar|workout|workout-next|workout-advance|workout-switch|workout-listening|workout-camera|workout-consent|workout-proposal|workout-notfound|onboarding|week-adjust|week-adjust-preview|plan-adapted|plan-sports|plan-setup|plan-why|permission-live|permission-notifications|article-<slug>|sport-session|welcome|login|intro-<plan|understand|progress>|entry|home-day`
+(onboarding stages: `onboarding-tap|planmode|build|anchors|voice|voicedemo|confirm|final|photo|account`, `tap` starts on the sport step; body map: `understand[-<zone>[-<muscle>]]`, e.g. `understand-chest-upperChest`; profile pages: `profile-goal|personal|settings`).
 After every UI change render the affected previews in light **and** dark mode and look at them.
 
 ## Verify after every change
 
 ```bash
-cd Packages/InstanTrackKit && swift test
-xcodebuild test -project InstanTrack.xcodeproj -scheme InstanTrack -destination 'platform=iOS Simulator,name=iPhone 17'
+cd Packages/InstanTrainKit && swift test
+xcodebuild test -project InstanTrain.xcodeproj -scheme InstanTrain -destination 'platform=iOS Simulator,name=iPhone 17'
 npm run test:rls && npm run test:functions
 # against the real project (creates + deletes 2 temporary users), after schema/function changes:
 npm run test:remote
@@ -220,3 +261,22 @@ npm run test:remote
 
 Supabase CLI 3.x: run CLI commands in the user's terminal (login token is in the keychain);
 `npx supabase db push --linked --yes`, `npx supabase functions deploy <name> --use-api --yes`.
+
+## To-Do vor Release
+
+Offen (Stand 7 Dec 2026) – erledigte Punkte hier streichen:
+
+- [ ] `PrivacyPolicy.controller` ausfüllen (Verantwortlicher im Datenschutztext).
+- [ ] App Store Connect: Datenschutz-URL und Support-URL eintragen.
+- [ ] App Store Connect: Privacy-Labels nach `docs/app-store-privacy-labels.md` durchklicken.
+- [ ] Build archivieren, hochladen und der Version zuordnen.
+- [ ] `food_parse` aus der Edge Function `gemini-parser` entfernen (kein Ernährungs-Feature mehr).
+- [ ] UI zum Löschen von Sporteinheiten (`deleteSportActivity`) und Körpergewicht (`deleteBodyWeight`).
+- [ ] Sync-Pull vom Main Actor nehmen.
+- [ ] Vorschauen nachholen: Schritt „Phase & Stil“ im Plan-Setup und Satz-Logger mit „bis Versagen“
+      (eigene `-uiPreview`-Namen anlegen).
+- [ ] **Übungen flexibler tauschen** – ohne den Plan neu zu konfigurieren.
+- [ ] **Maschinenerkennung verbessern** – hinter einem BETA-Flag.
+- [ ] **KI-Trainingsbewertung** (optional, deterministische Regeln bleiben die Basis – Non-negotiable 6).
+- [ ] **Reihenfolge und Muskelversagen beachten** – Übungsreihenfolge und Sätze bis zum Versagen in
+      Startgewichten, Zielen und Volumen berücksichtigen.

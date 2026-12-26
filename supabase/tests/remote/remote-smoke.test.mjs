@@ -40,7 +40,7 @@ async function admin(path, init = {}) {
 }
 
 async function createUser(label) {
-  const email = `instantrack-smoke-${label}-${randomBytes(4).toString('hex')}@example.com`
+  const email = `instantrain-smoke-${label}-${randomBytes(4).toString('hex')}@example.com`
   const password = randomBytes(18).toString('base64url')
   const created = await admin('users', { method: 'POST', body: JSON.stringify({ email, password, email_confirm: true }) })
   assert.equal(created.status, 200, `admin create user ${label}: ${created.status}`)
@@ -378,7 +378,172 @@ test('gemini-parser: onboarding, exercise change and machine photo stay inside t
   }
 })
 
+// ---- InstanTrack (schema `track`): friends, delivery queue, chat photos -----------
+
+/** PostgREST in the `track` schema (supabase-swift: client.schema("track")). */
+async function trackRest(user, path, { method = 'GET', body, prefer } = {}) {
+  const headers = { apikey: PUBLISHABLE, Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json',
+    'Accept-Profile': 'track', 'Content-Profile': 'track' }
+  if (prefer) headers.Prefer = prefer
+  const response = await fetch(`${URL_}/rest/v1/${path}`, { method, headers, body: body && JSON.stringify(body) })
+  const text = await response.text()
+  return { status: response.status, json: text ? JSON.parse(text) : null }
+}
+
+const storage = (user, path, init = {}) => fetch(`${URL_}/storage/v1/object/${path}`, {
+  ...init, headers: { apikey: PUBLISHABLE, Authorization: `Bearer ${user.token}`, ...init.headers },
+})
+
+test('InstanTrack: friend code, message with photo, fetch-and-delete (skipped until `track` is exposed)', async (t) => {
+  const probe = await trackRest(users.a, 'profiles?select=id')
+  if (probe.status === 406 || probe.json?.code === 'PGRST106') {
+    t.skip('schema track is not exposed yet (Dashboard → Data API → Exposed schemas)')
+    return
+  }
+  assert.equal(probe.status, 200, JSON.stringify(probe.json))
+  for (const [key, name] of [['a', 'Smoke A'], ['b', 'Smoke B']]) {
+    const created = await trackRest(users[key], 'profiles?select=friend_code', { method: 'POST', body: { id: users[key].upperId, display_name: name },
+      prefer: 'return=representation' })
+    assert.equal(created.status, 201, JSON.stringify(created.json))
+    users[key].code = created.json[0].friend_code
+    assert.match(users[key].code, /^[A-Z2-9]{8}$/)
+  }
+  const added = await trackRest(users.a, 'rpc/add_friend', { method: 'POST', body: { code: users.b.code.toLowerCase() } })
+  assert.equal(added.status, 200, JSON.stringify(added.json))
+  assert.equal(added.json[0].display_name, 'Smoke B')
+
+  // A sends a check-in with a photo, exactly like the app (lowercase path, upsert ignore-duplicates).
+  const message = id()
+  const path = `${users.a.id.toLowerCase()}/${message.toLowerCase()}.jpg`
+  const jpeg = Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=', 'base64')
+  const upload = await storage(users.a, `track-chat/${path}`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' } })
+  assert.equal(upload.status, 200, await upload.text())
+  const forged = await storage(users.a, `track-chat/${users.b.id}/x.jpg`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg' } })
+  assert.ok(forged.status >= 400, 'upload into someone else\'s folder')
+  const row = { id: message, sender_id: users.a.upperId, recipient_id: users.b.upperId, kind: 'check_in',
+    body: { slot: 'morning', title: 'Skyr', emojis: '🥣', kcal: 320, day_progress: 0.2 }, photo_path: path, sent_at: iso() }
+  for (let i = 0; i < 2; i++) {
+    const sent = await trackRest(users.a, 'messages?on_conflict=id', { method: 'POST', body: row, prefer: 'resolution=ignore-duplicates,return=minimal' })
+    assert.equal(sent.status, 201, JSON.stringify(sent.json))
+  }
+
+  // B fetches, downloads the photo, deletes both.
+  const inbox = await trackRest(users.b, `messages?select=id,sender_id,kind,body,photo_path,sent_at&recipient_id=eq.${users.b.id}`)
+  assert.equal(inbox.status, 200)
+  assert.equal(inbox.json.length, 1)
+  assert.equal(inbox.json[0].body.kcal, 320)
+  const download = await storage(users.b, `authenticated/track-chat/${path}`)
+  assert.equal(download.status, 200)
+  const removed = await storage(users.b, 'track-chat', { method: 'DELETE', body: JSON.stringify({ prefixes: [path] }), headers: { 'Content-Type': 'application/json' } })
+  assert.equal(removed.status, 200)
+  assert.equal((await removed.json()).length, 1, 'recipient may delete the delivered photo')
+  assert.equal((await trackRest(users.b, `messages?id=eq.${message}`, { method: 'DELETE' })).status, 204)
+  assert.deepEqual((await trackRest(users.a, 'messages?select=id')).json, [])
+
+  // Track Score: one photo to one person = one point, also after the message is gone (and the retry above counts once).
+  const mine = await trackRest(users.a, 'rpc/my_profile', { method: 'POST', body: {} })
+  if (mine.status === 404) return console.log('  migration 22 (Track Score, profile pictures) is not live yet')
+  assert.equal([mine.json].flat()[0].score, 1, JSON.stringify(mine.json))
+  // Profile picture: the friend sees it, and the version tells their app when to load it again.
+  const saved = await trackRest(users.a, 'avatars?on_conflict=user_id', { method: 'POST',
+    body: { user_id: users.a.upperId, image: jpeg.toString('base64') }, prefer: 'resolution=merge-duplicates,return=minimal' })
+  assert.equal(saved.status, 201, JSON.stringify(saved.json))
+  const friend = (await trackRest(users.b, 'rpc/my_friends', { method: 'POST', body: {} })).json[0]
+  assert.equal(friend.score, 1)
+  assert.ok(friend.avatar_at)
+  const seen = await trackRest(users.b, `avatars?select=image&user_id=eq.${users.a.id}`)
+  assert.equal(seen.json[0].image, jpeg.toString('base64'))
+})
+
+test('InstanTrack: food-photo checks the input and answers or fails calmly (skipped until deployed)', async (t) => {
+  const call = (body, token = users.a.token) => fetch(`${URL_}/functions/v1/food-photo`, {
+    method: 'POST',
+    headers: { apikey: PUBLISHABLE, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const invalid = await call({ image: 'iVBORw0KGgo=' })
+  if (invalid.status === 404) {
+    t.skip('food-photo is not deployed yet')
+    return
+  }
+  assert.equal(invalid.status, 400, 'JPEG only')
+  assert.equal((await call({ image: GREY_JPEG, prompt: 'x' })).status, 400, 'fixed prompt')
+  assert.equal((await call({ image: GREY_JPEG }, PUBLISHABLE)).status, 401, 'signed-in users only')
+
+  const photo = await call({ image: GREY_JPEG })
+  const seen = await photo.json()
+  console.log(`  food-photo: HTTP ${photo.status}, ${JSON.stringify(seen.foods ?? seen.error)}`)
+  if (photo.status === 200) {
+    assert.ok(seen.foods.length <= 1, 'a grey square is no meal')
+    const scans = await trackRest(users.a, 'photo_scans?select=count')
+    assert.deepEqual(scans.json, [{ count: 1 }])
+  } else {
+    assert.ok([429, 502, 503, 504].includes(photo.status), `food-photo: ${photo.status}`)
+  }
+
+  const spoken = await call({ text: 'Heute Morgen zwei Scheiben Vollkornbrot mit Frischkäse und mittags 300 Gramm Reis.' })
+  if (spoken.status === 400) return console.log('  food-photo: the deployed version does not know texts yet')
+  const heard = await spoken.json()
+  console.log(`  food-photo (text): HTTP ${spoken.status}, ${JSON.stringify(heard.foods?.map((food) => `${food.name} ${food.grams}`) ?? heard.error)}`)
+  if (spoken.status === 200) {
+    for (const food of [/brot/i, /käse/i, /reis/i]) assert.ok(heard.foods.some((seen) => food.test(seen.name)), String(food))
+    assert.equal(heard.foods.find((seen) => /reis/i.test(seen.name)).grams, 300, 'a said amount is taken as said')
+  } else {
+    assert.ok([429, 502, 503, 504].includes(spoken.status), `food-photo text: ${spoken.status}`)
+  }
+})
+
+test('InstanTrack: track-cleanup only listens to the token from the vault (skipped until deployed)', async (t) => {
+  const call = (headers = {}, method = 'POST') => fetch(`${URL_}/functions/v1/track-cleanup`, { method, headers })
+  const plain = await call()
+  if (plain.status === 404) {
+    t.skip('track-cleanup is not deployed yet')
+    return
+  }
+  assert.equal(plain.status, 401)
+  assert.equal((await call({ apikey: PUBLISHABLE, Authorization: `Bearer ${users.a.token}` })).status, 401, 'signed in is not enough')
+  // 401 (not 503) proves that the function reaches the check in the database.
+  assert.equal((await call({ 'x-cleanup-token': '0'.repeat(64) })).status, 401, 'guessed token')
+  assert.equal((await call({}, 'GET')).status, 405)
+  for (const rpc of ['clean_up_messages', 'orphaned_photos', 'check_cleanup_token']) {
+    const body = rpc === 'orphaned_photos' ? { max_count: 1 } : rpc === 'check_cleanup_token' ? { token: 'x' } : {}
+    assert.ok((await trackRest(users.a, `rpc/${rpc}`, { method: 'POST', body })).status >= 401, rpc)
+  }
+})
+
 // ---- account deletion (also the cleanup) -------------------------------------
+
+test('InstanTrack: group chat and reaction (skipped until migration 20 is live)', async (t) => {
+  const group = id()
+  const created = await trackRest(users.a, 'rpc/create_group', { method: 'POST', body: { gid: group, group_name: 'Smoke', people: [users.b.upperId] } })
+  if (created.json?.code === 'PGRST202' || created.json?.code === 'PGRST106') {
+    t.skip('groups are not live yet (npx supabase db push)')
+    return
+  }
+  assert.equal(created.status, 204, JSON.stringify(created.json))
+  const mine = await trackRest(users.b, 'rpc/my_groups', { method: 'POST', body: {} })
+  assert.equal(mine.json.length, 1)
+  assert.deepEqual(mine.json[0].members.map((m) => m.display_name).sort(), ['Smoke A', 'Smoke B'])
+
+  const message = id()
+  const send = (user, mid, kind, body) => trackRest(user, 'rpc/send_to_group', { method: 'POST',
+    body: { gid: group, mid, message_kind: kind, message_body: body, photo: null, sent: iso() } })
+  for (let i = 0; i < 2; i++) {
+    const sent = await send(users.a, message, 'check_in', { slot: 'midday', kcal: 640, items: [{ emoji: '🥗', name: 'Bowl', amount: '420 g', kcal: 640 }] })
+    assert.equal(sent.status, 204, JSON.stringify(sent.json))
+  }
+  const inbox = await trackRest(users.b, `messages?select=*&recipient_id=eq.${users.b.id}`)
+  assert.equal(inbox.json.length, 1, 'a retry arrives once')
+  assert.equal(inbox.json[0].message_id.toLowerCase(), message.toLowerCase())
+  assert.equal(inbox.json[0].body.items[0].name, 'Bowl')
+  assert.equal((await send(users.b, id(), 'reaction', { target: message, emoji: '🔥', author: users.a.upperId })).status, 204)
+  const reactions = await trackRest(users.a, `messages?select=kind,body&recipient_id=eq.${users.a.id}`)
+  assert.equal(reactions.json[0].body.emoji, '🔥')
+  for (const user of [users.a, users.b]) {
+    assert.equal((await trackRest(user, 'rpc/leave_group', { method: 'POST', body: { gid: group } })).status, 204)
+  }
+  assert.deepEqual((await trackRest(users.a, 'rpc/my_groups', { method: 'POST', body: {} })).json, [])
+})
 
 test('delete_my_account removes the user and all of their data', async () => {
   for (const key of ['a', 'b']) {

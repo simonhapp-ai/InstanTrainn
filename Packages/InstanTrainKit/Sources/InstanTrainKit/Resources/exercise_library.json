@@ -1,0 +1,5570 @@
+[
+  {
+    "id": "E1000000-0000-4000-8000-000000000001",
+    "name": "Bench Press",
+    "display_name": "Bankdrücken",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Augen unter der Stange. Stange kontrolliert zur Brustmitte senken und bis zur Streckung drücken.",
+    "aliases": [
+      "Barbell Bench Press",
+      "Flat Bench",
+      "Bankdrücken"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000002",
+    "name": "Incline Bench Press",
+    "display_name": "Schrägbankdrücken",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "movement_pattern": "incline_push",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Bank auf 30–45°. Stange zur oberen Brust senken, nach oben und leicht zurück drücken.",
+    "aliases": [
+      "Incline Barbell Press",
+      "Schrägbankdrücken"
+    ],
+    "conversion_group": "incline_press",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000003",
+    "name": "Dumbbell Bench Press",
+    "display_name": "Kurzhantel-Bankdrücken",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Flach liegen, je eine Kurzhantel. Bis auf Brusthöhe senken und drücken, bis die Arme gestreckt sind. Pro Hand eintragen.",
+    "aliases": [
+      "DB Bench Press",
+      "Kurzhantel Bankdrücken"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.75,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000004",
+    "name": "Incline Dumbbell Press",
+    "display_name": "Kurzhantel-Schrägbankdrücken",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "movement_pattern": "incline_push",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Bank auf 30–45°. Hanteln neben die obere Brust senken und nach oben drücken. Pro Hand eintragen.",
+    "aliases": [
+      "Incline DB Press",
+      "Schrägbank Kurzhantel"
+    ],
+    "conversion_group": "incline_press",
+    "relative_load": 0.75,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000005",
+    "name": "Machine Chest Press",
+    "display_name": "Brustpresse (Maschine)",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Griffe auf Brusthöhe einstellen. Nach vorne drücken, langsam zurückführen.",
+    "aliases": [
+      "Chest Press Machine",
+      "Brustpresse"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000006",
+    "name": "Cable Chest Press",
+    "display_name": "Brustpresse am Kabel",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Zwischen den Kabeln stehen, Griffe auf Brusthöhe. Nach vorne und zusammen drücken, kontrolliert zurück.",
+    "aliases": [
+      "Standing Cable Press"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.6,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": true
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000007",
+    "name": "Cable Fly",
+    "display_name": "Fliegende am Kabel",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "chest_fly",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Ellbogen leicht gebeugt. Griffe in einem weiten Bogen vor der Brust zusammenführen.",
+    "aliases": [
+      "Cable Crossover",
+      "Kabelzug Fliegende"
+    ],
+    "conversion_group": "chest_fly",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000008",
+    "name": "Lat Pulldown",
+    "display_name": "Latzug",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Griff etwas breiter als schulterbreit. Stange zur oberen Brust ziehen, Ellbogen nach unten und hinten.",
+    "aliases": [
+      "Pulldown",
+      "Latzug"
+    ],
+    "conversion_group": "vertical_pull",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000009",
+    "name": "Pull-Up",
+    "display_name": "Klimmzug",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Mit gestreckten Armen hängen. Hochziehen, bis das Kinn über der Stange ist, ganz absenken. Zusatzgewicht eintragen, 0 für Körpergewicht.",
+    "aliases": [
+      "Pullup",
+      "Klimmzug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000010",
+    "name": "Assisted Pull-Up",
+    "display_name": "Klimmzug mit Unterstützung",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "assistance",
+    "unit_type": "weight_reps",
+    "instructions": "Auf das Polster knien. Trage die Unterstützung ein – weniger Unterstützung bedeutet mehr Arbeit.",
+    "aliases": [
+      "Assisted Pullup",
+      "Klimmzug unterstützt"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000011",
+    "name": "Seated Cable Row",
+    "display_name": "Rudern am Kabel",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Aufrecht sitzen, Brust raus. Griff zum Bauch ziehen, Schulterblätter zusammen, langsam zurück.",
+    "aliases": [
+      "Cable Row",
+      "Rudern am Kabel"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000012",
+    "name": "Chest Supported Row",
+    "display_name": "Brustgestütztes Rudern",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Brust ans Polster. Griffe nach hinten ziehen, Ellbogen eng, kurz halten.",
+    "aliases": [
+      "Machine Row",
+      "T-Bar Row Machine"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000013",
+    "name": "One Arm Dumbbell Row",
+    "display_name": "Einarmiges Kurzhantelrudern",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Eine Hand und ein Knie auf der Bank. Hantel zur Hüfte ziehen, kontrolliert ablassen. Pro Seite eintragen.",
+    "aliases": [
+      "DB Row",
+      "Single Arm Row",
+      "Kurzhantelrudern"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 1,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000014",
+    "name": "Barbell Row",
+    "display_name": "Langhantelrudern",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Mit geradem Rücken nach vorne beugen. Stange zu den unteren Rippen ziehen, kontrolliert ablassen.",
+    "aliases": [
+      "Bent Over Row",
+      "Langhantelrudern"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000015",
+    "name": "Deadlift",
+    "display_name": "Kreuzheben",
+    "muscle_group": "glutes",
+    "secondary_muscles": [
+      "hamstrings",
+      "back"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Stange über der Fußmitte. Rumpf anspannen, Boden wegdrücken, aufrichten und mit geradem Rücken absenken.",
+    "aliases": [
+      "Conventional Deadlift",
+      "Kreuzheben"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000016",
+    "name": "Overhead Press",
+    "display_name": "Schulterdrücken (Langhantel)",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Aufrecht stehen, Stange auf den vorderen Schultern. Über Kopf drücken, Kopf am Ende durch die Arme.",
+    "aliases": [
+      "OHP",
+      "Military Press",
+      "Schulterdrücken"
+    ],
+    "conversion_group": "vertical_press",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000017",
+    "name": "Dumbbell Shoulder Press",
+    "display_name": "Kurzhantel-Schulterdrücken",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Sitzend oder stehend, Hanteln auf Schulterhöhe. Nach oben drücken, bis die Arme gestreckt sind. Pro Hand eintragen.",
+    "aliases": [
+      "DB Shoulder Press",
+      "Kurzhantel Schulterdrücken"
+    ],
+    "conversion_group": "vertical_press",
+    "relative_load": 0.8,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000018",
+    "name": "Machine Shoulder Press",
+    "display_name": "Schulterpresse (Maschine)",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Griffe auf Schulterhöhe. Nach oben drücken, langsam zurück, ohne unten abzulegen.",
+    "aliases": [
+      "Shoulder Press Machine"
+    ],
+    "conversion_group": "vertical_press",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000019",
+    "name": "Lateral Raise",
+    "display_name": "Seitheben",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [],
+    "movement_pattern": "shoulder_abduction",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Ellbogen leicht gebeugt. Hanteln seitlich bis Schulterhöhe heben, langsam senken. Pro Hand eintragen.",
+    "aliases": [
+      "Side Raise",
+      "Seitheben"
+    ],
+    "conversion_group": "lateral_raise",
+    "relative_load": 1,
+    "increment_kg": 1,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000020",
+    "name": "Cable Lateral Raise",
+    "display_name": "Seitheben am Kabel",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [],
+    "movement_pattern": "shoulder_abduction",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Kabel ganz unten, ein Arm. Bis Schulterhöhe heben. Pro Seite eintragen.",
+    "aliases": [
+      "Cable Side Raise",
+      "Seitheben Kabel"
+    ],
+    "conversion_group": "lateral_raise",
+    "relative_load": 0.6,
+    "increment_kg": 1,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000021",
+    "name": "Reverse Fly",
+    "display_name": "Reverse Flys",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "rear_delt_fly",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Vorgebeugt oder am Butterfly rückwärts. Arme weit öffnen, hintere Schulter anspannen. Pro Hand eintragen.",
+    "aliases": [
+      "Rear Delt Fly",
+      "Reverse Butterfly"
+    ],
+    "conversion_group": "rear_delt",
+    "relative_load": 1,
+    "increment_kg": 1,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000022",
+    "name": "Squat",
+    "display_name": "Kniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "rack"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Stange auf dem oberen Rücken. Zwischen die Hüften absetzen, mindestens bis parallel, kraftvoll hoch.",
+    "aliases": [
+      "Back Squat",
+      "Kniebeuge"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000023",
+    "name": "Leg Press",
+    "display_name": "Beinpresse",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Füße schulterbreit auf der Platte. Bis etwa 90° im Knie absenken, drücken, ohne die Knie durchzustrecken.",
+    "aliases": [
+      "Beinpresse"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 2,
+    "increment_kg": 5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000024",
+    "name": "Romanian Deadlift",
+    "display_name": "Rumänisches Kreuzheben",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Knie leicht gebeugt, Hüfte nach hinten schieben, Stange an den Beinen entlang bis zur Dehnung, aufrichten.",
+    "aliases": [
+      "RDL",
+      "Rumänisches Kreuzheben"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 0.8,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000025",
+    "name": "Leg Curl",
+    "display_name": "Beinbeuger",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [],
+    "movement_pattern": "knee_flexion",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Polster über den Fersen. So weit wie möglich beugen, langsam ablassen.",
+    "aliases": [
+      "Hamstring Curl",
+      "Beinbeuger"
+    ],
+    "conversion_group": "leg_curl",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000026",
+    "name": "Leg Extension",
+    "display_name": "Beinstrecker",
+    "muscle_group": "quads",
+    "secondary_muscles": [],
+    "movement_pattern": "knee_extension",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Polster auf den unteren Schienbeinen. Knie ganz strecken, langsam ablassen.",
+    "aliases": [
+      "Beinstrecker"
+    ],
+    "conversion_group": "leg_extension",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000027",
+    "name": "Bulgarian Split Squat",
+    "display_name": "Bulgarische Kniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Hinterer Fuß auf der Bank. Gerade nach unten, bis der vordere Oberschenkel etwa parallel ist. Pro Hand eintragen.",
+    "aliases": [
+      "Split Squat",
+      "Bulgarische Kniebeuge"
+    ],
+    "conversion_group": "lunge",
+    "relative_load": 1,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000028",
+    "name": "Hip Thrust",
+    "display_name": "Hip Thrust",
+    "muscle_group": "glutes",
+    "secondary_muscles": [],
+    "movement_pattern": "hip_extension",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Oberer Rücken an der Bank, Stange über der Hüfte. Hüfte hochdrücken, Po anspannen, kontrolliert senken.",
+    "aliases": [
+      "Barbell Hip Thrust",
+      "Hüftstoßen"
+    ],
+    "conversion_group": "hip_thrust",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000029",
+    "name": "Calf Raise",
+    "display_name": "Wadenheben",
+    "muscle_group": "calves",
+    "secondary_muscles": [],
+    "movement_pattern": "calf_raise",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Fußballen auf der Kante. So hoch wie möglich, kurz halten, tief in die Dehnung.",
+    "aliases": [
+      "Standing Calf Raise",
+      "Wadenheben"
+    ],
+    "conversion_group": "calf_raise",
+    "relative_load": 1,
+    "increment_kg": 5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000030",
+    "name": "Barbell Curl",
+    "display_name": "Langhantel-Curl",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Ellbogen am Körper. Stange ohne Schwung hochcurlen, langsam senken.",
+    "aliases": [
+      "EZ Bar Curl",
+      "Langhantel Curl"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000031",
+    "name": "Dumbbell Curl",
+    "display_name": "Kurzhantel-Curl",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Handflächen nach vorne, Ellbogen ruhig. Hochcurlen, langsam senken. Pro Hand eintragen.",
+    "aliases": [
+      "DB Curl",
+      "Bizeps Curl"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.8,
+    "increment_kg": 2,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000032",
+    "name": "Hammer Curl",
+    "display_name": "Hammer-Curl",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Neutraler Griff, Daumen oben. Ohne Schwung hochcurlen. Pro Hand eintragen.",
+    "aliases": [
+      "Hammercurl"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.9,
+    "increment_kg": 2,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000033",
+    "name": "Cable Curl",
+    "display_name": "Curl am Kabel",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Kabel ganz unten. Griff hochcurlen, Ellbogen fixiert.",
+    "aliases": [
+      "Kabel Curl"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000034",
+    "name": "Triceps Pushdown",
+    "display_name": "Trizepsdrücken am Kabel",
+    "muscle_group": "triceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_extension",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Ellbogen eng am Körper. Seil oder Stange nach unten drücken, bis die Arme gestreckt sind.",
+    "aliases": [
+      "Cable Pushdown",
+      "Trizepsdrücken am Kabel"
+    ],
+    "conversion_group": "triceps_extension",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000035",
+    "name": "Overhead Triceps Extension",
+    "display_name": "Trizepsstrecken über Kopf",
+    "muscle_group": "triceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_extension",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Mit dem Rücken zum Kabel, Seil hinter dem Kopf. Arme über Kopf strecken.",
+    "aliases": [
+      "Overhead Cable Extension",
+      "French Press"
+    ],
+    "conversion_group": "triceps_extension",
+    "relative_load": 0.8,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000036",
+    "name": "Dips",
+    "display_name": "Dips",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "chest",
+      "shoulders"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "bodyweight",
+    "needs": [
+      "dip_bars"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Absenken, bis die Oberarme etwa parallel sind, hochdrücken. Zusatzgewicht eintragen, 0 für Körpergewicht.",
+    "aliases": [
+      "Bar Dips",
+      "Barrenstütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000037",
+    "name": "Cable Crunch",
+    "display_name": "Crunch am Kabel",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Vor dem Kabel knien, Seil am Kopf. Wirbelsäule einrollen und nach unten crunchen.",
+    "aliases": [
+      "Kneeling Cable Crunch",
+      "Kabel Crunch"
+    ],
+    "conversion_group": "core_flexion",
+    "relative_load": 1,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000038",
+    "name": "Hanging Leg Raise",
+    "display_name": "Hängendes Beinheben",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "An der Stange hängen. Beine heben, indem du das Becken einrollst, langsam senken.",
+    "aliases": [
+      "Leg Raise",
+      "Beinheben hängend"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000039",
+    "name": "Ab Crunch",
+    "display_name": "Bauchcrunch (Maschine)",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Crunch-Maschine oder Matte. Oberkörper Richtung Hüfte einrollen, oben ausatmen.",
+    "aliases": [
+      "Crunch Machine",
+      "Bauchmaschine"
+    ],
+    "conversion_group": "core_flexion",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000040",
+    "name": "Plank",
+    "display_name": "Unterarmstütz (Plank)",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Unterarme unter den Schultern, Körper in einer Linie. Halten. Sekunden eintragen.",
+    "aliases": [
+      "Front Plank",
+      "Unterarmstütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 60,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000041",
+    "name": "Hack Squat",
+    "display_name": "Hackenschmidt-Kniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Rücken ans Polster. Absenken, bis die Oberschenkel etwa parallel sind, hochdrücken.",
+    "aliases": [
+      "Hackenschmidt"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 1.1,
+    "increment_kg": 5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000042",
+    "name": "Push-Up",
+    "display_name": "Liegestütz",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Hände unter den Schultern, Körper gerade. Brust zum Boden senken, hochdrücken.",
+    "aliases": [
+      "Pushup",
+      "Liegestütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000043",
+    "name": "Goblet Squat",
+    "display_name": "Goblet Squat",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Eine Kurzhantel vor der Brust halten. Tief zwischen die Knie absetzen, aufrecht bleiben, hochdrücken.",
+    "aliases": [
+      "Goblet Kniebeuge"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 0.4,
+    "increment_kg": 2,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000044",
+    "name": "Dumbbell Romanian Deadlift",
+    "display_name": "Rumänisches Kreuzheben (Kurzhantel)",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Hanteln vor den Oberschenkeln. Hüfte nach hinten, Hanteln an den Beinen entlang bis zur Dehnung, aufrichten. Pro Hand eintragen.",
+    "aliases": [
+      "DB RDL",
+      "Kurzhantel RDL"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 0.7,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000045",
+    "name": "Glute Bridge",
+    "display_name": "Glute Bridge",
+    "muscle_group": "glutes",
+    "secondary_muscles": [],
+    "movement_pattern": "hip_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Rückenlage, Füße aufgestellt. Hüfte hochdrücken, Po anspannen, langsam senken.",
+    "aliases": [
+      "Beckenheben",
+      "Hip Bridge"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000046",
+    "name": "Reverse Lunge",
+    "display_name": "Ausfallschritt rückwärts",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Großer Schritt nach hinten, hinteres Knie Richtung Boden, über das vordere Bein zurück. Zusatzgewicht eintragen, 0 ohne.",
+    "aliases": [
+      "Ausfallschritte",
+      "Lunge"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000047",
+    "name": "Pike Push-Up",
+    "display_name": "Pike-Liegestütz",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Hüfte hoch, Körper wie ein umgedrehtes V. Kopf zwischen die Hände Richtung Boden senken, hochdrücken.",
+    "aliases": [
+      "Pike Pushup"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000048",
+    "name": "Inverted Row",
+    "display_name": "Australian Pull-Up",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Unter einer stabilen Stange oder Tischkante liegen. Brust zur Stange ziehen, Körper gerade halten.",
+    "aliases": [
+      "Australian Pull-Up",
+      "Körperrudern"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000049",
+    "name": "Chin-Up",
+    "display_name": "Klimmzug im Untergriff",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Untergriff, schulterbreit. Hochziehen, bis das Kinn über der Stange ist. Zusatzgewicht eintragen, 0 für Körpergewicht.",
+    "aliases": [
+      "Chinup",
+      "Untergriff Klimmzug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000050",
+    "name": "Side Plank",
+    "display_name": "Seitstütz",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Seitlich auf dem Unterarm stützen, Körper in einer Linie. Halten, Seite wechseln. Sekunden pro Seite eintragen.",
+    "aliases": [
+      "Seitlicher Unterarmstütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000051",
+    "name": "Dead Bug",
+    "display_name": "Dead Bug",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Rückenlage, Arme und Beine in der Luft. Gegengleich Arm und Bein strecken, unterer Rücken bleibt am Boden.",
+    "aliases": [
+      "Deadbug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000052",
+    "name": "Dumbbell Fly",
+    "display_name": "Kurzhantel-Fliegende",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "chest_fly",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Auf der Bank liegen, Arme leicht gebeugt. Hanteln im weiten Bogen öffnen und über der Brust zusammenführen. Pro Hand eintragen.",
+    "aliases": [
+      "DB Fly",
+      "Kurzhantel Fliegende"
+    ],
+    "conversion_group": "chest_fly",
+    "relative_load": 1,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "aliases": [
+      "Diamond Pushup",
+      "Enge Liegestütze"
+    ],
+    "conversion_group": null,
+    "display_name": "Diamant-Liegestütz",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000053",
+    "increment_kg": 2.5,
+    "instructions": "Hände eng unter der Brust, Daumen und Zeigefinger bilden ein Dreieck. Ellbogen nah am Körper beugen und strecken.",
+    "is_compound": false,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "elbow_extension",
+    "muscle_group": "triceps",
+    "name": "Diamond Push-Up",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "chest",
+      "shoulders"
+    ],
+    "symbol": "figure.strengthtraining.traditional",
+    "target_reps": 12,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Decline Pushup",
+      "Erhöhte Liegestütze"
+    ],
+    "conversion_group": null,
+    "display_name": "Liegestütz mit erhöhten Füßen",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000054",
+    "increment_kg": 2.5,
+    "instructions": "Füße auf Bank, Stuhl oder Bett, Hände schulterbreit. Brust kontrolliert zum Boden, kräftig hochdrücken – betont die obere Brust.",
+    "is_compound": true,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "incline_push",
+    "muscle_group": "chest",
+    "name": "Decline Push-Up",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "symbol": "figure.strengthtraining.traditional",
+    "target_reps": 12,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Archer Pushup",
+      "Bogenschützen-Liegestütz"
+    ],
+    "conversion_group": null,
+    "display_name": "Archer-Liegestütz",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000055",
+    "increment_kg": 2.5,
+    "instructions": "Hände weit, Gewicht abwechselnd auf einen Arm verlagern, der andere bleibt fast gestreckt. Schwere Variante für Kraft.",
+    "is_compound": true,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "horizontal_push",
+    "muscle_group": "chest",
+    "name": "Archer Push-Up",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "symbol": "figure.strengthtraining.traditional",
+    "target_reps": 8,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "HSPU",
+      "Handstand Pushup"
+    ],
+    "conversion_group": null,
+    "display_name": "Handstand-Liegestütz an der Wand",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000056",
+    "increment_kg": 2.5,
+    "instructions": "Im Handstand mit den Füßen an der Wand. Kopf kontrolliert zum Boden senken und hochdrücken. Einstieg: Pike-Liegestütz.",
+    "is_compound": true,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "vertical_push",
+    "muscle_group": "shoulders",
+    "name": "Wall Handstand Push-Up",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "symbol": "figure.gymnastics",
+    "target_reps": 6,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Air Squat",
+      "Freie Kniebeuge"
+    ],
+    "conversion_group": null,
+    "display_name": "Kniebeuge ohne Gewicht",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000057",
+    "increment_kg": 2.5,
+    "instructions": "Füße schulterbreit, Brust aufrecht. Tief in die Hocke, Knie folgen den Zehen, kräftig aufstehen. Langsam ablassen macht es schwerer.",
+    "is_compound": true,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "squat",
+    "muscle_group": "quads",
+    "name": "Bodyweight Squat",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "symbol": "figure.strengthtraining.functional",
+    "target_reps": 20,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Single Leg RDL",
+      "Einbeiniges RDL"
+    ],
+    "conversion_group": null,
+    "display_name": "Einbeiniges Kreuzheben",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000058",
+    "increment_kg": 2.5,
+    "instructions": "Auf einem Bein stehen, Hüfte nach hinten schieben, Oberkörper und freies Bein bilden eine Linie. Rücken gerade, kontrolliert aufrichten.",
+    "is_compound": true,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "hinge",
+    "muscle_group": "hamstrings",
+    "name": "Single-Leg Romanian Deadlift",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "symbol": "figure.strengthtraining.functional",
+    "target_reps": 12,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Nordic Curl",
+      "Nordics"
+    ],
+    "conversion_group": null,
+    "display_name": "Nordic Curl",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000059",
+    "increment_kg": 2.5,
+    "instructions": "Knien, Fersen unter Sofa oder Partner fixiert. Oberkörper gerade langsam nach vorne sinken lassen, mit den Händen abfangen.",
+    "is_compound": false,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "knee_flexion",
+    "muscle_group": "hamstrings",
+    "name": "Nordic Hamstring Curl",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "symbol": "figure.strengthtraining.functional",
+    "target_reps": 6,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Wadenheben einbeinig"
+    ],
+    "conversion_group": null,
+    "display_name": "Einbeiniges Wadenheben",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000060",
+    "increment_kg": 2.5,
+    "instructions": "Auf einem Bein auf einer Stufe, Ferse tief absenken, hoch auf den Ballen drücken, oben kurz halten.",
+    "is_compound": false,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "calf_raise",
+    "muscle_group": "calves",
+    "name": "Single-Leg Calf Raise",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [],
+    "symbol": "figure.step.training",
+    "target_reps": 15,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Y-Raise",
+      "Y Raise"
+    ],
+    "conversion_group": null,
+    "display_name": "Y-Heben in Bauchlage",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000061",
+    "increment_kg": 2.5,
+    "instructions": "Bauchlage, Arme in Y-Form nach vorne. Daumen nach oben, Arme und Brust leicht abheben, Schulterblätter nach unten ziehen.",
+    "is_compound": false,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "rear_delt_fly",
+    "muscle_group": "shoulders",
+    "name": "Prone Y-Raise",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "back"
+    ],
+    "symbol": "figure.flexibility",
+    "target_reps": 12,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "aliases": [
+      "Bodyweight Curl",
+      "Körpergewicht Curl"
+    ],
+    "conversion_group": null,
+    "display_name": "Bizepscurl mit Körpergewicht",
+    "equipment": "bodyweight",
+    "id": "E1000000-0000-4000-8000-000000000062",
+    "increment_kg": 2.5,
+    "instructions": "Unter einer tiefen Stange oder stabilen Tischkante im Untergriff hängen, Körper gerade. Nur die Ellbogen beugen und Stirn zur Stange ziehen.",
+    "is_compound": false,
+    "is_retired": false,
+    "is_system": true,
+    "load_type": "bodyweight",
+    "movement_pattern": "elbow_flexion",
+    "muscle_group": "biceps",
+    "name": "Bodyweight Biceps Curl",
+    "needs": [],
+    "relative_load": null,
+    "secondary_muscles": [
+      "back"
+    ],
+    "symbol": "figure.strengthtraining.traditional",
+    "target_reps": 10,
+    "unit_type": "bodyweight_reps"
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000063",
+    "name": "Decline Bench Press",
+    "display_name": "Negativ-Bankdrücken",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Bank leicht nach unten geneigt. Stange zur unteren Brust senken und kraftvoll hochdrücken.",
+    "aliases": [
+      "Decline Press",
+      "Negativbankdrücken",
+      "Negativ-Bankdrücken"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 1.05,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000064",
+    "name": "Smith Machine Bench Press",
+    "display_name": "Bankdrücken an der Multipresse",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "machine",
+    "needs": [
+      "machines",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Bank unter die Führung stellen, Stange zur Brustmitte senken und hochdrücken.",
+    "aliases": [
+      "Smith Bench",
+      "Multipresse Bankdrücken",
+      "Bankdrücken an der Multipresse"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.95,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000065",
+    "name": "Incline Machine Press",
+    "display_name": "Schrägbankdrücken an der Maschine",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "movement_pattern": "incline_push",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Griffe auf Höhe der oberen Brust, schräg nach oben drücken, langsam zurück.",
+    "aliases": [
+      "Incline Chest Press",
+      "Schrägdrücken Maschine",
+      "Schrägbankdrücken an der Maschine"
+    ],
+    "conversion_group": "incline_press",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000066",
+    "name": "Smith Machine Incline Press",
+    "display_name": "Schrägbankdrücken an der Multipresse",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "movement_pattern": "incline_push",
+    "equipment": "machine",
+    "needs": [
+      "machines",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Schrägbank unter die Führung, Stange zur oberen Brust senken und hochdrücken.",
+    "aliases": [
+      "Smith Incline",
+      "Multipresse schräg",
+      "Schrägbankdrücken an der Multipresse"
+    ],
+    "conversion_group": "incline_press",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000067",
+    "name": "Pec Deck",
+    "display_name": "Butterfly-Maschine",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "chest_fly",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Arme leicht gebeugt, Griffe vor der Brust zusammenführen, langsam öffnen.",
+    "aliases": [
+      "Butterfly",
+      "Pec Fly",
+      "Chest Fly Machine",
+      "Peck Deck",
+      "Butterfly-Maschine"
+    ],
+    "conversion_group": "chest_fly",
+    "relative_load": 1.0,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000068",
+    "name": "Incline Cable Fly",
+    "display_name": "Schräges Kabel-Fliegen",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "chest_fly",
+    "equipment": "cable",
+    "needs": [
+      "cables",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Kabel von unten nach oben vor der Brust zusammenführen, Ellbogen leicht gebeugt.",
+    "aliases": [
+      "Low to High Cable Fly",
+      "Kabelzug von unten",
+      "Schräges Kabel-Fliegen"
+    ],
+    "conversion_group": "chest_fly",
+    "relative_load": 0.8,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000069",
+    "name": "Incline Dumbbell Fly",
+    "display_name": "Schräges Kurzhantel-Fliegen",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "chest_fly",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Auf der Schrägbank die Hanteln im Bogen öffnen und über der Brust zusammenführen.",
+    "aliases": [
+      "Incline Fly",
+      "Schrägbank Fliegende",
+      "Schräges Kurzhantel-Fliegen"
+    ],
+    "conversion_group": "chest_fly",
+    "relative_load": 0.9,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000070",
+    "name": "Floor Press",
+    "display_name": "Bodendrücken",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Auf dem Boden liegend die Hanteln drücken, Oberarme tippen kurz den Boden an.",
+    "aliases": [
+      "Dumbbell Floor Press",
+      "Bodendrücken"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.7,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000071",
+    "name": "Svend Press",
+    "display_name": "Svend Press",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "other",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Hantelscheibe zwischen den Handflächen pressen und vor der Brust nach vorne strecken.",
+    "aliases": [
+      "Plate Press",
+      "Hantelscheiben-Drücken",
+      "Svend Press"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.2,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000072",
+    "name": "Close Grip Lat Pulldown",
+    "display_name": "Latziehen eng",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Enger Griff, Brust raus, Griff zur oberen Brust ziehen, langsam strecken.",
+    "aliases": [
+      "V-Bar Pulldown",
+      "Enges Latziehen",
+      "Close Grip Pulldown",
+      "Latziehen eng"
+    ],
+    "conversion_group": "vertical_pull",
+    "relative_load": 0.95,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000073",
+    "name": "Machine Lat Pulldown",
+    "display_name": "Latzug-Maschine",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Griffe von oben zur Brust ziehen, Schulterblätter nach unten.",
+    "aliases": [
+      "Plate Loaded Pulldown",
+      "Lat Machine",
+      "Latzug-Maschine"
+    ],
+    "conversion_group": "vertical_pull",
+    "relative_load": 1.0,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000074",
+    "name": "Straight Arm Pulldown",
+    "display_name": "Überzüge am Kabel",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Arme fast gestreckt, Stange im Bogen bis zu den Oberschenkeln ziehen.",
+    "aliases": [
+      "Straight Arm Lat Pulldown",
+      "Lat Pushdown",
+      "Pullover am Kabel",
+      "Überzüge am Kabel"
+    ],
+    "conversion_group": "vertical_pull",
+    "relative_load": 0.45,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000075",
+    "name": "Dumbbell Pullover",
+    "display_name": "Kurzhantel-Überzüge",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "chest",
+      "triceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Quer auf der Bank, Hantel im Bogen hinter den Kopf senken und zurückführen.",
+    "aliases": [
+      "Pullover",
+      "Kurzhantel-Überzüge"
+    ],
+    "conversion_group": "vertical_pull",
+    "relative_load": 0.35,
+    "increment_kg": 2,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000076",
+    "name": "Machine Row",
+    "display_name": "Rudermaschine",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Brust ans Polster, Griffe zum Körper ziehen, Schulterblätter zusammen.",
+    "aliases": [
+      "Seated Row Machine",
+      "Low Row",
+      "High Row",
+      "Rudern an der Maschine",
+      "Rudermaschine"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 0.95,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000077",
+    "name": "T-Bar Row",
+    "display_name": "T-Bar-Rudern",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Oberkörper vorgebeugt, Stange zum Bauch ziehen, Rücken gerade.",
+    "aliases": [
+      "T Bar Row",
+      "Landmine Row",
+      "T-Bar-Rudern"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000078",
+    "name": "Pendlay Row",
+    "display_name": "Pendlay-Rudern",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Oberkörper waagerecht, Stange vom Boden explosiv zum Bauch ziehen, wieder ablegen.",
+    "aliases": [
+      "Pendlay-Rudern"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000079",
+    "name": "Single Arm Cable Row",
+    "display_name": "Einarmiges Kabelrudern",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Einarmig zum Körper ziehen, Oberkörper stabil, langsam strecken.",
+    "aliases": [
+      "One Arm Cable Row",
+      "Einarmiges Kabelrudern"
+    ],
+    "conversion_group": "horizontal_row",
+    "relative_load": 0.5,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000080",
+    "name": "Rack Pull",
+    "display_name": "Rack Pull",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "rack"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Stange auf Kniehöhe im Rack, mit geradem Rücken bis in den Stand ziehen.",
+    "aliases": [
+      "Teilkreuzheben",
+      "Rack Pull"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 1.15,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000081",
+    "name": "Trap Bar Deadlift",
+    "display_name": "Kreuzheben mit Trap Bar",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "In der Trap Bar stehen, mit geradem Rücken aus den Beinen hochdrücken.",
+    "aliases": [
+      "Hex Bar Deadlift",
+      "Hexbar",
+      "Kreuzheben mit Trap Bar"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 1.05,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000082",
+    "name": "Sumo Deadlift",
+    "display_name": "Sumo-Kreuzheben",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "glutes",
+      "quads"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Breiter Stand, Hände innen, Hüfte nach vorn, Stange nah am Körper.",
+    "aliases": [
+      "Sumo",
+      "Sumo-Kreuzheben"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 1.0,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000083",
+    "name": "Back Extension",
+    "display_name": "Rückenstrecker",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "movement_pattern": "hip_extension",
+    "equipment": "bodyweight",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Hüfte am Polster, Oberkörper kontrolliert senken und bis in die Gerade heben.",
+    "aliases": [
+      "Hyperextension",
+      "Back Extensions",
+      "Hyperextensions",
+      "Rückenstrecker"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000084",
+    "name": "Shrug",
+    "display_name": "Schulterheben",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "other",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Hanteln seitlich, Schultern gerade nach oben zu den Ohren ziehen, kurz halten.",
+    "aliases": [
+      "Dumbbell Shrug",
+      "Shrugs",
+      "Nackenheben",
+      "Schulterheben"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000085",
+    "name": "Neutral Grip Pull-Up",
+    "display_name": "Klimmzüge neutral",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Handflächen zueinander, Brust zur Stange ziehen, kontrolliert ablassen.",
+    "aliases": [
+      "Hammer Grip Pull-Up",
+      "Parallelgriff Klimmzug",
+      "Klimmzüge neutral"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000086",
+    "name": "Australian Pull-Up",
+    "display_name": "Australische Klimmzüge",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Unter einer hüfthohen Stange, Körper gerade, Brust zur Stange ziehen.",
+    "aliases": [
+      "Body Row",
+      "Australische Klimmzüge"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000087",
+    "name": "Arnold Press",
+    "display_name": "Arnold-Press",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Hanteln vor dem Gesicht, beim Hochdrücken nach außen drehen.",
+    "aliases": [
+      "Arnold Presse",
+      "Arnold-Press"
+    ],
+    "conversion_group": "vertical_press",
+    "relative_load": 0.7,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000088",
+    "name": "Smith Machine Shoulder Press",
+    "display_name": "Schulterdrücken an der Multipresse",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "machine",
+    "needs": [
+      "machines",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Sitzend unter der Führung, Stange vor dem Kopf senken und hochdrücken.",
+    "aliases": [
+      "Smith Shoulder Press",
+      "Schulterdrücken an der Multipresse"
+    ],
+    "conversion_group": "vertical_press",
+    "relative_load": 0.95,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000089",
+    "name": "Landmine Press",
+    "display_name": "Landmine-Drücken",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "chest",
+      "triceps"
+    ],
+    "movement_pattern": "vertical_push",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Stangenende vor der Schulter, schräg nach oben vorne drücken.",
+    "aliases": [
+      "Landmine Shoulder Press",
+      "Landmine-Drücken"
+    ],
+    "conversion_group": "vertical_press",
+    "relative_load": 0.5,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000090",
+    "name": "Machine Lateral Raise",
+    "display_name": "Seitheben an der Maschine",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [],
+    "movement_pattern": "shoulder_abduction",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Arme an den Polstern seitlich bis Schulterhöhe heben, langsam senken.",
+    "aliases": [
+      "Lateral Raise Machine",
+      "Seitheben Maschine",
+      "Seitheben an der Maschine"
+    ],
+    "conversion_group": "lateral_raise",
+    "relative_load": 1.6,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000091",
+    "name": "Front Raise",
+    "display_name": "Frontheben",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "chest"
+    ],
+    "movement_pattern": "shoulder_abduction",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Hanteln mit fast gestreckten Armen vorne bis auf Schulterhöhe heben.",
+    "aliases": [
+      "Dumbbell Front Raise",
+      "Frontheben Kurzhantel",
+      "Frontheben"
+    ],
+    "conversion_group": "lateral_raise",
+    "relative_load": 1.1,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000092",
+    "name": "Face Pull",
+    "display_name": "Face Pull",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "rear_delt_fly",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Seil auf Gesichtshöhe ziehen, Ellbogen hoch, Hände nach außen.",
+    "aliases": [
+      "Facepull",
+      "Face Pulls",
+      "Face Pull"
+    ],
+    "conversion_group": "rear_delt",
+    "relative_load": 1.4,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000093",
+    "name": "Reverse Pec Deck",
+    "display_name": "Reverse Butterfly",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "rear_delt_fly",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Brust ans Polster, Arme seitlich nach hinten öffnen, langsam zurück.",
+    "aliases": [
+      "Reverse Fly Machine",
+      "Rear Delt Machine",
+      "Reverse Butterfly"
+    ],
+    "conversion_group": "rear_delt",
+    "relative_load": 1.8,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000094",
+    "name": "Upright Row",
+    "display_name": "Aufrechtes Rudern",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "shoulder_abduction",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Stange nah am Körper bis unter die Brust ziehen, Ellbogen führen.",
+    "aliases": [
+      "Aufrechtrudern",
+      "Aufrechtes Rudern"
+    ],
+    "conversion_group": "lateral_raise",
+    "relative_load": 2.4,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000095",
+    "name": "Front Squat",
+    "display_name": "Frontkniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "rack"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Stange vorne auf den Schultern, Ellbogen hoch, aufrecht tief beugen.",
+    "aliases": [
+      "Frontsquat",
+      "Frontkniebeuge"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 0.8,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000096",
+    "name": "Smith Machine Squat",
+    "display_name": "Kniebeuge an der Multipresse",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Füße leicht vor der Stange, tief beugen und aus den Fersen hochdrücken.",
+    "aliases": [
+      "Smith Squat",
+      "Multipresse Kniebeuge",
+      "Kniebeuge an der Multipresse"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000097",
+    "name": "Pendulum Squat",
+    "display_name": "Pendel-Kniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Rücken ans Polster, tief in die Knie, über den ganzen Fuß hochdrücken.",
+    "aliases": [
+      "Pendulum",
+      "Pendel-Kniebeuge"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 1.0,
+    "increment_kg": 5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000098",
+    "name": "Belt Squat",
+    "display_name": "Gürtel-Kniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Gewicht am Hüftgurt, aufrecht tief beugen, Knie über den Zehen.",
+    "aliases": [
+      "Beltsquat",
+      "Gürtel-Kniebeuge"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 1.1,
+    "increment_kg": 5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000099",
+    "name": "Sissy Squat",
+    "display_name": "Sissy Squat",
+    "muscle_group": "quads",
+    "secondary_muscles": [],
+    "movement_pattern": "squat",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Auf den Fußballen, Knie nach vorne schieben und den Körper gerade nach hinten lehnen.",
+    "aliases": [
+      "Sissy Squat"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000100",
+    "name": "Walking Lunge",
+    "display_name": "Ausfallschritte gehend",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Große Schritte nach vorne, hinteres Knie fast zum Boden, weitergehen.",
+    "aliases": [
+      "Walking Lunges",
+      "Lunges",
+      "Ausfallschritte gehend"
+    ],
+    "conversion_group": "lunge",
+    "relative_load": 0.9,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000101",
+    "name": "Step-Up",
+    "display_name": "Step-ups",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Ganzer Fuß auf der Bank, aus dem oberen Bein hochdrücken.",
+    "aliases": [
+      "Step Ups",
+      "Aufsteiger",
+      "Step-ups"
+    ],
+    "conversion_group": "lunge",
+    "relative_load": 0.8,
+    "increment_kg": 2,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.step.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000102",
+    "name": "Smith Machine Split Squat",
+    "display_name": "Split Squat an der Multipresse",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Schrittstellung unter der Stange, senkrecht tief und wieder hoch.",
+    "aliases": [
+      "Smith Split Squat",
+      "Split Squat an der Multipresse"
+    ],
+    "conversion_group": "lunge",
+    "relative_load": 1.4,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000103",
+    "name": "Seated Leg Curl",
+    "display_name": "Beinbeuger sitzend",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [],
+    "movement_pattern": "knee_flexion",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Polster über dem Knie fest, Unterschenkel nach unten hinten beugen.",
+    "aliases": [
+      "Seated Hamstring Curl",
+      "Beincurl sitzend",
+      "Beinbeuger sitzend"
+    ],
+    "conversion_group": "leg_curl",
+    "relative_load": 1.1,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000104",
+    "name": "Lying Leg Curl",
+    "display_name": "Beinbeuger liegend",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [],
+    "movement_pattern": "knee_flexion",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Bauchlage, Fersen zum Po ziehen, langsam strecken.",
+    "aliases": [
+      "Lying Hamstring Curl",
+      "Beincurl liegend",
+      "Beinbeuger liegend"
+    ],
+    "conversion_group": "leg_curl",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000105",
+    "name": "Good Morning",
+    "display_name": "Good Morning",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [
+      "back",
+      "glutes"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "rack"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Stange auf dem Rücken, Hüfte nach hinten, Oberkörper mit geradem Rücken neigen.",
+    "aliases": [
+      "Goodmorning",
+      "Good Morning"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 0.5,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000106",
+    "name": "Kettlebell Swing",
+    "display_name": "Kettlebell Swing",
+    "muscle_group": "glutes",
+    "secondary_muscles": [
+      "hamstrings",
+      "core"
+    ],
+    "movement_pattern": "hinge",
+    "equipment": "other",
+    "needs": [
+      "kettlebells"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Aus der Hüfte schwingen, Po fest anspannen, Arme nur führen.",
+    "aliases": [
+      "KB Swing",
+      "Swings",
+      "Kettlebell Swing"
+    ],
+    "conversion_group": "hinge",
+    "relative_load": 0.25,
+    "increment_kg": 4,
+    "target_reps": 15,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000107",
+    "name": "Glute Kickback",
+    "display_name": "Kickbacks am Kabel",
+    "muscle_group": "glutes",
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "movement_pattern": "hip_extension",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Bein mit Manschette gerade nach hinten oben drücken, Po anspannen.",
+    "aliases": [
+      "Cable Kickback",
+      "Glute Kickbacks",
+      "Kickbacks am Kabel"
+    ],
+    "conversion_group": "hip_thrust",
+    "relative_load": 0.25,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000108",
+    "name": "Hip Thrust Machine",
+    "display_name": "Hip-Thrust-Maschine",
+    "muscle_group": "glutes",
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "movement_pattern": "hip_extension",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Gurt über der Hüfte, Hüfte nach oben strecken, oben fest anspannen.",
+    "aliases": [
+      "Glute Drive",
+      "Machine Hip Thrust",
+      "Hip-Thrust-Maschine"
+    ],
+    "conversion_group": "hip_thrust",
+    "relative_load": 0.9,
+    "increment_kg": 5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000109",
+    "name": "Hip Abduction",
+    "display_name": "Abduktoren-Maschine",
+    "muscle_group": "glutes",
+    "secondary_muscles": [],
+    "movement_pattern": "other",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Knie gegen die Polster nach außen drücken, langsam zurück.",
+    "aliases": [
+      "Abductor Machine",
+      "Abduktoren",
+      "Hip Abductor",
+      "Abduktoren-Maschine"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000110",
+    "name": "Hip Adduction",
+    "display_name": "Adduktoren-Maschine",
+    "muscle_group": "quads",
+    "secondary_muscles": [],
+    "movement_pattern": "other",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Beine gegen die Polster nach innen zusammendrücken, langsam öffnen.",
+    "aliases": [
+      "Adductor Machine",
+      "Adduktoren",
+      "Hip Adductor",
+      "Adduktoren-Maschine"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000111",
+    "name": "Seated Calf Raise",
+    "display_name": "Wadenheben sitzend",
+    "muscle_group": "calves",
+    "secondary_muscles": [],
+    "movement_pattern": "calf_raise",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Polster auf den Knien, Fersen tief senken und hoch auf die Ballen.",
+    "aliases": [
+      "Seated Calf",
+      "Wadenmaschine sitzend",
+      "Wadenheben sitzend"
+    ],
+    "conversion_group": "calf_raise",
+    "relative_load": 0.6,
+    "increment_kg": 2.5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000112",
+    "name": "Leg Press Calf Raise",
+    "display_name": "Wadenheben an der Beinpresse",
+    "muscle_group": "calves",
+    "secondary_muscles": [],
+    "movement_pattern": "calf_raise",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Ballen an der Plattform-Kante, nur aus den Füßen drücken.",
+    "aliases": [
+      "Calf Press",
+      "Wadenheben an der Beinpresse"
+    ],
+    "conversion_group": "calf_raise",
+    "relative_load": 1.2,
+    "increment_kg": 5,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000113",
+    "name": "EZ Bar Curl",
+    "display_name": "SZ-Curls",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "SZ-Stange schulterbreit, Ellbogen am Körper, hochcurlen.",
+    "aliases": [
+      "EZ Curl",
+      "SZ Curl",
+      "SZ-Stange Curl",
+      "SZ-Curls"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.95,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000114",
+    "name": "Preacher Curl",
+    "display_name": "Scott-Curls",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Oberarme auf dem Polster, Stange kontrolliert hochcurlen und tief senken.",
+    "aliases": [
+      "Scott Curl",
+      "Preacher",
+      "Scott-Curls"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.8,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000115",
+    "name": "Machine Curl",
+    "display_name": "Bizeps-Maschine",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Oberarme auf dem Polster, Griffe zu den Schultern beugen.",
+    "aliases": [
+      "Biceps Machine",
+      "Bizepsmaschine",
+      "Bizeps-Maschine"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.9,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000116",
+    "name": "Incline Dumbbell Curl",
+    "display_name": "Schrägbank-Curls",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells",
+      "bench"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Auf der Schrägbank zurückgelehnt, Arme hängen lassen und hochcurlen.",
+    "aliases": [
+      "Incline Curl",
+      "Schrägbank-Curls"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.65,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000117",
+    "name": "Concentration Curl",
+    "display_name": "Konzentrationscurls",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Sitzend, Ellbogen am Oberschenkel, Hantel langsam hochcurlen.",
+    "aliases": [
+      "Konzentrationscurl",
+      "Konzentrationscurls"
+    ],
+    "conversion_group": "curl",
+    "relative_load": 0.6,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000118",
+    "name": "Skull Crusher",
+    "display_name": "French Press",
+    "muscle_group": "triceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_extension",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Liegend, Stange zur Stirn beugen, Oberarme ruhig, wieder strecken.",
+    "aliases": [
+      "Skullcrusher",
+      "Lying Triceps Extension",
+      "Stirndrücken",
+      "French Press"
+    ],
+    "conversion_group": "triceps_extension",
+    "relative_load": 0.8,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000119",
+    "name": "Close Grip Bench Press",
+    "display_name": "Enges Bankdrücken",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "chest"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "barbell",
+    "needs": [
+      "barbell",
+      "bench"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Hände schulterbreit, Ellbogen nah am Körper, Stange zur unteren Brust.",
+    "aliases": [
+      "Close Grip Bench",
+      "Enges Bankdruecken",
+      "Enges Bankdrücken"
+    ],
+    "conversion_group": "horizontal_press",
+    "relative_load": 0.85,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000120",
+    "name": "Triceps Rope Pushdown",
+    "display_name": "Trizepsdrücken am Seil",
+    "muscle_group": "triceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_extension",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Seil nach unten drücken und unten auseinanderziehen, Ellbogen fest.",
+    "aliases": [
+      "Rope Pushdown",
+      "Seil Pushdown",
+      "Trizepsdrücken am Seil"
+    ],
+    "conversion_group": "triceps_extension",
+    "relative_load": 0.85,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000121",
+    "name": "Triceps Kickback",
+    "display_name": "Trizeps-Kickbacks",
+    "muscle_group": "triceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_extension",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Oberkörper vorgebeugt, Oberarm parallel, Unterarm nach hinten strecken.",
+    "aliases": [
+      "Kickback",
+      "Kickbacks",
+      "Trizeps-Kickbacks"
+    ],
+    "conversion_group": "triceps_extension",
+    "relative_load": 0.3,
+    "increment_kg": 1,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000122",
+    "name": "Machine Dip",
+    "display_name": "Dip-Maschine",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "chest"
+    ],
+    "movement_pattern": "elbow_extension",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Griffe seitlich, nach unten drücken bis die Arme gestreckt sind.",
+    "aliases": [
+      "Dip Machine",
+      "Seated Dip",
+      "Dip-Maschine"
+    ],
+    "conversion_group": "triceps_extension",
+    "relative_load": 1.6,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000123",
+    "name": "Bench Dip",
+    "display_name": "Bankdips",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "chest"
+    ],
+    "movement_pattern": "elbow_extension",
+    "equipment": "bodyweight",
+    "needs": [
+      "bench"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Hände auf der Bank hinter dir, Körper senken und hochdrücken.",
+    "aliases": [
+      "Bench Dips",
+      "Dips an der Bank",
+      "Bankdips"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.traditional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000124",
+    "name": "Wrist Curl",
+    "display_name": "Unterarm-Curls",
+    "muscle_group": "biceps",
+    "secondary_muscles": [],
+    "movement_pattern": "elbow_flexion",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "weight_reps",
+    "instructions": "Unterarme auf den Oberschenkeln, nur das Handgelenk beugen.",
+    "aliases": [
+      "Wrist Curls",
+      "Handgelenkcurls",
+      "Unterarm-Curls"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 1,
+    "target_reps": 15,
+    "is_compound": false,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000125",
+    "name": "Russian Twist",
+    "display_name": "Russian Twist",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Zurückgelehnt sitzen, Oberkörper abwechselnd zur Seite drehen.",
+    "aliases": [
+      "Russian Twists",
+      "Russian Twist"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 20,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000126",
+    "name": "Ab Wheel Rollout",
+    "display_name": "Ab Wheel",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Auf den Knien, Rad nach vorne rollen, Bauch fest, zurückziehen.",
+    "aliases": [
+      "Ab Roller",
+      "Rollout",
+      "Bauchroller",
+      "Ab Wheel"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000127",
+    "name": "Leg Raise",
+    "display_name": "Beinheben liegend",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Rückenlage, gestreckte Beine heben und langsam senken, Rücken unten.",
+    "aliases": [
+      "Lying Leg Raise",
+      "Beinheben",
+      "Beinheben liegend"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000128",
+    "name": "Captain's Chair Knee Raise",
+    "display_name": "Knieheben am Dip-Barren",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [
+      "dip_bars"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Auf den Unterarmen stützen, Knie zur Brust ziehen, langsam senken.",
+    "aliases": [
+      "Captains Chair",
+      "Knee Raise",
+      "Knieheben",
+      "Knieheben am Dip-Barren"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000129",
+    "name": "Pallof Press",
+    "display_name": "Pallof Press",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "anti_extension",
+    "equipment": "cable",
+    "needs": [
+      "cables"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Seitlich zum Kabel, Griff vor der Brust nach vorne strecken, nicht verdrehen.",
+    "aliases": [
+      "Pallof",
+      "Pallof Press"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000130",
+    "name": "Crunch",
+    "display_name": "Crunches",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Rückenlage, Schultern einrollen und den Bauch anspannen.",
+    "aliases": [
+      "Crunches",
+      "Sit-ups",
+      "Situps"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 20,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000131",
+    "name": "Mountain Climber",
+    "display_name": "Mountain Climbers",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Stütz, Knie abwechselnd zügig zur Brust ziehen.",
+    "aliases": [
+      "Mountain Climbers",
+      "Bergsteiger"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000132",
+    "name": "Hollow Body Hold",
+    "display_name": "Hollow Hold",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Rückenlage, Schultern und Beine leicht abheben, Rücken am Boden halten.",
+    "aliases": [
+      "Hollow Hold"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000133",
+    "name": "Muscle-Up",
+    "display_name": "Muscle-Up",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "triceps",
+      "chest"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Explosiver Klimmzug, über die Stange kippen und oben hochdrücken.",
+    "aliases": [
+      "Muscle Up",
+      "Muscleup",
+      "Muscle-Up"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 3,
+    "is_compound": true,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000134",
+    "name": "Pistol Squat",
+    "display_name": "Pistol Squat",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Auf einem Bein tief beugen, anderes Bein nach vorn gestreckt.",
+    "aliases": [
+      "Pistol",
+      "Einbeinige Kniebeuge",
+      "Pistol Squat"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000135",
+    "name": "Burpee",
+    "display_name": "Burpees",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "chest",
+      "core"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "In den Stütz springen, Liegestütz, Füße ran und hochspringen.",
+    "aliases": [
+      "Burpees"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 15,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000136",
+    "name": "Thruster",
+    "display_name": "Thruster",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "shoulders",
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "barbell",
+    "needs": [
+      "barbell"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Frontkniebeuge und aus dem Schwung direkt über Kopf drücken.",
+    "aliases": [
+      "Thrusters",
+      "Thruster"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 0.45,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000137",
+    "name": "Kettlebell Goblet Squat",
+    "display_name": "Goblet Squat mit Kettlebell",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "other",
+    "needs": [
+      "kettlebells"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Kettlebell vor der Brust, aufrecht tief beugen.",
+    "aliases": [
+      "KB Goblet Squat",
+      "Goblet Squat mit Kettlebell"
+    ],
+    "conversion_group": "squat",
+    "relative_load": 0.4,
+    "increment_kg": 4,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000138",
+    "name": "Farmer's Walk",
+    "display_name": "Farmer's Walk",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "other",
+    "equipment": "dumbbell",
+    "needs": [
+      "dumbbells"
+    ],
+    "load_type": "per_hand",
+    "unit_type": "duration",
+    "instructions": "Schwere Hanteln seitlich, aufrecht mit kurzen Schritten gehen.",
+    "aliases": [
+      "Farmers Walk",
+      "Farmer Carry",
+      "Bauernlauf",
+      "Farmer's Walk"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2,
+    "target_reps": 30,
+    "is_compound": true,
+    "symbol": "dumbbell.fill",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000139",
+    "name": "Wall Ball",
+    "display_name": "Wall Balls",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "other",
+    "needs": [
+      "medicine_ball"
+    ],
+    "load_type": "total",
+    "unit_type": "weight_reps",
+    "instructions": "Kniebeuge mit Ball vor der Brust, beim Hochkommen an die Wand werfen.",
+    "aliases": [
+      "Wall Balls",
+      "Wallball"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 1,
+    "target_reps": 20,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000140",
+    "name": "Sled Push",
+    "display_name": "Schlitten schieben",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes",
+      "calves"
+    ],
+    "movement_pattern": "other",
+    "equipment": "other",
+    "needs": [
+      "sled"
+    ],
+    "load_type": "total",
+    "unit_type": "duration",
+    "instructions": "Arme gestreckt, tief nach vorne gelehnt, kräftige Schritte.",
+    "aliases": [
+      "Sled",
+      "Prowler",
+      "Schlitten schieben"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 10,
+    "target_reps": 20,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000141",
+    "name": "Dragon Flag",
+    "display_name": "Dragon Flag",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Auf der Bank liegen, hinter dem Kopf festhalten. Körper gestreckt von den Schultern abheben und langsam absenken – nur Schultern berühren die Bank.",
+    "aliases": [
+      "Dragonflag",
+      "Dragon Flag"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 5,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000142",
+    "name": "L-Sit",
+    "display_name": "L-Sitz",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "triceps",
+      "quads"
+    ],
+    "movement_pattern": "anti_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Auf Barren, Parallettes oder Boden abstützen, Beine gestreckt waagerecht vor dir halten. Sekunden eintragen.",
+    "aliases": [
+      "L Sit",
+      "L-Sitz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 20,
+    "is_compound": false,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000143",
+    "name": "Toes to Bar",
+    "display_name": "Toes to Bar",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "An der Stange hängen, Füße kontrolliert bis zur Stange heben, langsam senken – ohne Schwung.",
+    "aliases": [
+      "T2B",
+      "Füße zur Stange",
+      "Toes to Bar"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000144",
+    "name": "Hanging Knee Raise",
+    "display_name": "Knieheben hängend",
+    "muscle_group": "core",
+    "secondary_muscles": [],
+    "movement_pattern": "core_flexion",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "An der Stange hängen, Knie zur Brust ziehen, Becken einrollen, langsam senken.",
+    "aliases": [
+      "Knee Raise",
+      "Knieheben",
+      "Knieheben hängend"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000145",
+    "name": "Tuck Front Lever",
+    "display_name": "Tuck Front Lever",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "core"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "An der Stange, Arme gestreckt, Körper waagerecht mit angezogenen Knien halten. Sekunden eintragen.",
+    "aliases": [
+      "Front Lever Tuck",
+      "Tuck Lever",
+      "Tuck Front Lever"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000146",
+    "name": "Archer Pull-Up",
+    "display_name": "Archer-Klimmzug",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Weiter Griff, zu einer Hand hochziehen, der andere Arm bleibt fast gestreckt. Seiten abwechseln.",
+    "aliases": [
+      "Archer Pullup",
+      "Bogenschützen-Klimmzug",
+      "Archer-Klimmzug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 4,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000147",
+    "name": "Negative Pull-Up",
+    "display_name": "Negativ-Klimmzug",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Mit Sprung oben ankommen und 3–5 Sekunden langsam ablassen. Der Weg zum ersten Klimmzug.",
+    "aliases": [
+      "Eccentric Pull-Up",
+      "Negative Klimmzüge",
+      "Negativ-Klimmzug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 5,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000148",
+    "name": "Scapula Pull-Up",
+    "display_name": "Schulterblatt-Klimmzug",
+    "muscle_group": "back",
+    "secondary_muscles": [],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Mit gestreckten Armen hängen, nur die Schulterblätter nach unten ziehen, Körper hebt sich wenige Zentimeter.",
+    "aliases": [
+      "Scap Pull-Up",
+      "Scapular Pull-Up",
+      "Schulterblatt-Klimmzug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": false,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000149",
+    "name": "Dead Hang",
+    "display_name": "Hängen an der Stange",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Locker mit gestreckten Armen an der Stange hängen, Schultern aktiv. Sekunden eintragen.",
+    "aliases": [
+      "Hang",
+      "Toter Hang",
+      "Hängen an der Stange"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000150",
+    "name": "Typewriter Pull-Up",
+    "display_name": "Typewriter-Klimmzug",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Oben angekommen den Körper an der Stange von Hand zu Hand schieben, dann ablassen.",
+    "aliases": [
+      "Typewriter",
+      "Typewriter-Klimmzug"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 4,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000151",
+    "name": "Skin the Cat",
+    "display_name": "Skin the Cat",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "shoulders",
+      "core"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Hängend Beine durch die Arme nach hinten führen, bis zur Dehnung der Schultern, kontrolliert zurück.",
+    "aliases": [
+      "Skin the Cat"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 5,
+    "is_compound": false,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000152",
+    "name": "Ring Dip",
+    "display_name": "Dips an den Ringen",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "chest",
+      "shoulders"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "needs": [
+      "rings"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Ringe nah am Körper, tief absenken und hochdrücken, Ringe ruhig halten.",
+    "aliases": [
+      "Ring Dips",
+      "Ringdips",
+      "Dips an den Ringen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000153",
+    "name": "Ring Row",
+    "display_name": "Rudern an den Ringen",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "movement_pattern": "horizontal_pull",
+    "equipment": "bodyweight",
+    "needs": [
+      "rings"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Schräg unter den Ringen, Körper gerade, Brust zu den Ringen ziehen. Je flacher, desto schwerer.",
+    "aliases": [
+      "Ring Rows",
+      "Ringrudern",
+      "Rudern an den Ringen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000154",
+    "name": "Straight Bar Dip",
+    "display_name": "Dips an der geraden Stange",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "chest"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "needs": [
+      "pull_up_bar"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Über der geraden Stange stützen, Oberkörper leicht vor, absenken bis zur Stange und hochdrücken.",
+    "aliases": [
+      "Bar Dip",
+      "Dips an der geraden Stange"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000155",
+    "name": "Support Hold",
+    "display_name": "Stütz halten",
+    "muscle_group": "triceps",
+    "secondary_muscles": [
+      "shoulders",
+      "core"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [
+      "dip_bars"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Auf dem Barren mit gestreckten Armen stützen, Schultern tief. Sekunden eintragen.",
+    "aliases": [
+      "Dip Hold",
+      "Stütz",
+      "Stütz halten"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000156",
+    "name": "Pseudo Planche Push-Up",
+    "display_name": "Pseudo-Planche-Liegestütz",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Hände auf Hüfthöhe, Finger nach außen, Schultern weit vor die Hände – dann Liegestütz.",
+    "aliases": [
+      "Planche Push-Up",
+      "PPPU",
+      "Pseudo-Planche-Liegestütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000157",
+    "name": "Handstand Hold",
+    "display_name": "Handstand halten",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "triceps",
+      "core"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Bauch zur Wand im Handstand, Arme gestreckt, Körper in einer Linie. Sekunden eintragen.",
+    "aliases": [
+      "Wall Handstand",
+      "Handstand",
+      "Handstand halten"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000158",
+    "name": "Crow Pose",
+    "display_name": "Krähe",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "core"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Hände schulterbreit, Knie auf die Oberarme, Gewicht nach vorne bis die Füße abheben. Sekunden eintragen.",
+    "aliases": [
+      "Crow",
+      "Frog Stand",
+      "Krähe"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 20,
+    "is_compound": false,
+    "symbol": "figure.gymnastics",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000159",
+    "name": "Hindu Push-Up",
+    "display_name": "Hindu-Liegestütz",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Aus dem herabschauenden Hund in einem Bogen nah am Boden nach vorne in die Kobra und zurück.",
+    "aliases": [
+      "Dive Bomber Push-Up",
+      "Hindu-Liegestütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 10,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000160",
+    "name": "Clap Push-Up",
+    "display_name": "Klatsch-Liegestütz",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "movement_pattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Explosiv hochdrücken, in der Luft klatschen, weich landen.",
+    "aliases": [
+      "Explosive Push-Up",
+      "Plyo Push-Up",
+      "Klatsch-Liegestütz"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000161",
+    "name": "Jump Squat",
+    "display_name": "Sprungkniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes",
+      "calves"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Tief beugen und explosiv nach oben springen, weich in die nächste Kniebeuge landen.",
+    "aliases": [
+      "Squat Jump",
+      "Sprungkniebeuge"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000162",
+    "name": "Shrimp Squat",
+    "display_name": "Shrimp Squat",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "squat",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Auf einem Bein, hinteren Fuß greifen, Knie kontrolliert zum Boden senken und hochdrücken.",
+    "aliases": [
+      "Shrimp",
+      "Shrimp Squat"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 6,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000163",
+    "name": "Cossack Squat",
+    "display_name": "Kosaken-Kniebeuge",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Weiter Stand, seitlich tief auf ein Bein, das andere gestreckt mit Zehen nach oben. Seiten wechseln.",
+    "aliases": [
+      "Cossack",
+      "Kosaken-Kniebeuge"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 8,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000164",
+    "name": "Copenhagen Plank",
+    "display_name": "Copenhagen Plank",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Seitstütz, oberes Bein auf einer Bank, unteres Bein frei. Sekunden pro Seite eintragen.",
+    "aliases": [
+      "Copenhagen",
+      "Adduktoren-Plank",
+      "Copenhagen Plank"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 20,
+    "is_compound": false,
+    "symbol": "figure.core.training",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000165",
+    "name": "Superman",
+    "display_name": "Superman",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "hip_extension",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "bodyweight_reps",
+    "instructions": "Bauchlage, Arme und Beine gleichzeitig abheben, kurz halten, ablegen.",
+    "aliases": [
+      "Superman Hold",
+      "Superman"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 2.5,
+    "target_reps": 12,
+    "is_compound": false,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000166",
+    "name": "Sled Pull",
+    "display_name": "Schlitten ziehen",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "hamstrings",
+      "biceps"
+    ],
+    "movement_pattern": "other",
+    "equipment": "other",
+    "needs": [
+      "sled"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Seil Hand über Hand heranziehen, tief stehen, Rücken gerade.",
+    "aliases": [
+      "Sled Row",
+      "Schlitten ziehen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000167",
+    "name": "Sandbag Lunge",
+    "display_name": "Sandsack-Ausfallschritte",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes",
+      "core"
+    ],
+    "movement_pattern": "lunge",
+    "equipment": "other",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Sandsack auf den Schultern, gehende Ausfallschritte, hinteres Knie berührt fast den Boden.",
+    "aliases": [
+      "Sandbag Lunges",
+      "Sandsack-Ausfallschritte"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 60,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000168",
+    "name": "Burpee Broad Jump",
+    "display_name": "Burpee mit Weitsprung",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "chest",
+      "core"
+    ],
+    "movement_pattern": "other",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Burpee, dann aus beiden Beinen so weit wie möglich nach vorne springen.",
+    "aliases": [
+      "Burpee Broad Jumps",
+      "Burpee mit Weitsprung"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 60,
+    "is_compound": true,
+    "symbol": "figure.strengthtraining.functional",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000169",
+    "name": "World's Greatest Stretch",
+    "display_name": "World's Greatest Stretch",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [
+      "glutes",
+      "back"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Ausfallschritt, Hand innen neben den Fuß, Ellbogen Richtung Boden, dann Arm zur Decke aufdrehen. Seiten wechseln.",
+    "aliases": [
+      "Worlds Greatest Stretch",
+      "Spiderman Stretch",
+      "World's Greatest Stretch"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 60,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000170",
+    "name": "Hip Flexor Stretch",
+    "display_name": "Hüftbeuger-Dehnung",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Kniestand im Ausfallschritt, Po anspannen, Hüfte leicht nach vorne schieben. Pro Seite.",
+    "aliases": [
+      "Kneeling Hip Flexor Stretch",
+      "Hüftbeuger-Dehnung"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000171",
+    "name": "Couch Stretch",
+    "display_name": "Couch Stretch",
+    "muscle_group": "quads",
+    "secondary_muscles": [],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Hinteres Schienbein an Wand oder Sofa, Knie am Boden, aufrichten und Po anspannen. Pro Seite.",
+    "aliases": [
+      "Sofa Stretch",
+      "Couch Stretch"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000172",
+    "name": "Pigeon Stretch",
+    "display_name": "Taube",
+    "muscle_group": "glutes",
+    "secondary_muscles": [],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Vorderes Bein angewinkelt quer vor dir, hinteres gestreckt, Oberkörper sinken lassen. Pro Seite.",
+    "aliases": [
+      "Pigeon Pose",
+      "Taube"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000173",
+    "name": "90/90 Hip Switch",
+    "display_name": "90/90-Hüftwechsel",
+    "muscle_group": "glutes",
+    "secondary_muscles": [],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Sitzend beide Beine im 90-Grad-Winkel, Knie ohne Hände von einer Seite zur anderen drehen.",
+    "aliases": [
+      "90 90",
+      "Hip 90/90",
+      "90/90-Hüftwechsel"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 60,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000174",
+    "name": "Deep Squat Hold",
+    "display_name": "Tiefe Hocke halten",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "So tief wie möglich in die Hocke, Fersen am Boden, Brust aufrecht. Sekunden eintragen.",
+    "aliases": [
+      "Deep Squat",
+      "Asian Squat",
+      "Hocke",
+      "Tiefe Hocke halten"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 60,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000175",
+    "name": "Cat-Cow",
+    "display_name": "Katze-Kuh",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "core"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Vierfüßlerstand, Rücken abwechselnd rund machen und ins Hohlkreuz sinken lassen.",
+    "aliases": [
+      "Cat Cow",
+      "Katzenbuckel",
+      "Katze-Kuh"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000176",
+    "name": "Thoracic Rotation",
+    "display_name": "Brustwirbelsäulen-Rotation",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Seitlage, Knie angewinkelt, oberen Arm im Bogen nach hinten öffnen, Blick folgt. Pro Seite.",
+    "aliases": [
+      "Open Book",
+      "T-Spine Rotation",
+      "Brustwirbelsäulen-Rotation"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000177",
+    "name": "Child's Pose",
+    "display_name": "Kindhaltung",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Kniend den Po zu den Fersen, Arme weit nach vorne, ruhig atmen.",
+    "aliases": [
+      "Childs Pose",
+      "Kindhaltung"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000178",
+    "name": "Hamstring Stretch",
+    "display_name": "Beinrückseiten-Dehnung",
+    "muscle_group": "hamstrings",
+    "secondary_muscles": [],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Ferse auf eine Erhöhung, Bein gestreckt, mit geradem Rücken aus der Hüfte nach vorne neigen.",
+    "aliases": [
+      "Standing Hamstring Stretch",
+      "Beinrückseiten-Dehnung"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000179",
+    "name": "Cobra Stretch",
+    "display_name": "Kobra",
+    "muscle_group": "core",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Bauchlage, Hände neben der Brust, Oberkörper sanft hochdrücken, Hüfte bleibt am Boden.",
+    "aliases": [
+      "Cobra",
+      "Upward Dog",
+      "Kobra"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000180",
+    "name": "Doorway Chest Stretch",
+    "display_name": "Brustdehnung im Türrahmen",
+    "muscle_group": "chest",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Unterarm am Türrahmen, Schulter auf Höhe, langsam nach vorne lehnen. Pro Seite.",
+    "aliases": [
+      "Chest Stretch",
+      "Türrahmen-Dehnung",
+      "Brustdehnung im Türrahmen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000181",
+    "name": "Shoulder Dislocates",
+    "display_name": "Schulterkreisen mit Band",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "other",
+    "needs": [
+      "bands"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Band weit greifen und mit gestreckten Armen über den Kopf nach hinten und zurück führen.",
+    "aliases": [
+      "Band Pass Through",
+      "Shoulder Pass Through",
+      "Schulterkreisen mit Band"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000182",
+    "name": "Wall Slide",
+    "display_name": "Wall Slides",
+    "muscle_group": "shoulders",
+    "secondary_muscles": [
+      "back"
+    ],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Rücken an der Wand, Arme in U-Form an die Wand, nach oben schieben ohne die Wand zu verlassen.",
+    "aliases": [
+      "Wall Slides",
+      "Wandrutschen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000183",
+    "name": "Knee to Wall",
+    "display_name": "Knie zur Wand (Sprunggelenk)",
+    "muscle_group": "calves",
+    "secondary_muscles": [],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Fuß vor der Wand, Knie über die Zehen zur Wand schieben, Ferse bleibt am Boden. Pro Seite.",
+    "aliases": [
+      "Ankle Mobility",
+      "Knee-to-Wall",
+      "Knie zur Wand (Sprunggelenk)"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 45,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000184",
+    "name": "Calf Stretch",
+    "display_name": "Wadendehnung",
+    "muscle_group": "calves",
+    "secondary_muscles": [],
+    "movement_pattern": "mobility",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Hände an die Wand, hinteres Bein gestreckt, Ferse in den Boden drücken. Pro Seite.",
+    "aliases": [
+      "Wadendehnung"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 30,
+    "is_compound": false,
+    "symbol": "figure.flexibility",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000185",
+    "name": "Outdoor Run",
+    "display_name": "Laufen",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "bodyweight",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Dauer eintragen. Für Pace und Distanz: Lauf als Sporteinheit speichern.",
+    "aliases": [
+      "Run",
+      "Joggen",
+      "Laufen draußen",
+      "Laufen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 1800,
+    "is_compound": false,
+    "symbol": "figure.run",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000186",
+    "name": "Treadmill Run",
+    "display_name": "Laufband",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [
+      "treadmill"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Dauer eintragen, Tempo nach Gefühl: locker = du kannst dich noch unterhalten.",
+    "aliases": [
+      "Treadmill",
+      "Laufband"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 1200,
+    "is_compound": false,
+    "symbol": "figure.run",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000187",
+    "name": "Incline Walk",
+    "display_name": "Laufband bergauf gehen",
+    "muscle_group": "glutes",
+    "secondary_muscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [
+      "treadmill"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Steigung hoch, zügig gehen ohne festhalten. Gut im Cut für mehr Schritte.",
+    "aliases": [
+      "Incline Walking",
+      "12-3-30",
+      "Laufband bergauf gehen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 1200,
+    "is_compound": false,
+    "symbol": "figure.walk",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000188",
+    "name": "Rowing Machine",
+    "display_name": "Rudergerät",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "quads",
+      "biceps"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [
+      "rower"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Beine – Rücken – Arme, zurück in umgekehrter Reihenfolge. Dauer eintragen.",
+    "aliases": [
+      "Rower",
+      "Concept2",
+      "Rudern",
+      "Rudergerät"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 600,
+    "is_compound": false,
+    "symbol": "figure.rower",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000189",
+    "name": "Ski Erg",
+    "display_name": "SkiErg",
+    "muscle_group": "back",
+    "secondary_muscles": [
+      "triceps",
+      "core"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [
+      "ski_erg"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Aus Hüfte und Armen kraftvoll nach unten ziehen. Hyrox-Station.",
+    "aliases": [
+      "Ski Ergometer",
+      "Skierg",
+      "SkiErg"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 300,
+    "is_compound": false,
+    "symbol": "figure.skiing.crosscountry",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000190",
+    "name": "Stationary Bike",
+    "display_name": "Ergometer",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [
+      "bike"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Sattel auf Hüfthöhe, gleichmäßig treten. Dauer eintragen.",
+    "aliases": [
+      "Bike",
+      "Spinning",
+      "Fahrrad",
+      "Ergometer"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 1200,
+    "is_compound": false,
+    "symbol": "figure.indoor.cycle",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000191",
+    "name": "Assault Bike",
+    "display_name": "Air Bike",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [
+      "bike"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Arme und Beine gleichzeitig, kurze harte Intervalle.",
+    "aliases": [
+      "Airbike",
+      "Echo Bike",
+      "Air Bike"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 300,
+    "is_compound": false,
+    "symbol": "figure.indoor.cycle",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000192",
+    "name": "Stair Climber",
+    "display_name": "Stepper",
+    "muscle_group": "glutes",
+    "secondary_muscles": [
+      "quads",
+      "calves"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Aufrecht steigen, Geländer nur leicht berühren.",
+    "aliases": [
+      "Stairmaster",
+      "Treppensteiger",
+      "Stepper"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 600,
+    "is_compound": false,
+    "symbol": "figure.stair.stepper",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000193",
+    "name": "Jump Rope",
+    "display_name": "Seilspringen",
+    "muscle_group": "calves",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "other",
+    "needs": [],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Locker auf den Fußballen springen, Handgelenke drehen das Seil.",
+    "aliases": [
+      "Skipping",
+      "Springseil",
+      "Seilspringen"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 300,
+    "is_compound": false,
+    "symbol": "figure.jumprope",
+    "is_system": true,
+    "is_retired": false
+  },
+  {
+    "id": "E1000000-0000-4000-8000-000000000194",
+    "name": "Elliptical",
+    "display_name": "Crosstrainer",
+    "muscle_group": "quads",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "movement_pattern": "cardio",
+    "equipment": "machine",
+    "needs": [
+      "machines"
+    ],
+    "load_type": "bodyweight",
+    "unit_type": "duration",
+    "instructions": "Gleichmäßig, gelenkschonend. Dauer eintragen.",
+    "aliases": [
+      "Cross Trainer",
+      "Crosstrainer"
+    ],
+    "conversion_group": null,
+    "relative_load": null,
+    "increment_kg": 0,
+    "target_reps": 1200,
+    "is_compound": false,
+    "symbol": "figure.elliptical",
+    "is_system": true,
+    "is_retired": false
+  }
+]

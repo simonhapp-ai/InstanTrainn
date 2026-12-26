@@ -1,13 +1,13 @@
 // Shared build configuration for all targets.
 // The app name and identifiers live here only, so they can be swapped in one place.
 
-APP_DISPLAY_NAME = InstanTrack
-APP_BUNDLE_ID = com.simonhapp.instantrack
-APP_GROUP_ID = group.com.simonhapp.instantrack
-APP_URL_SCHEME = instantrack
+APP_DISPLAY_NAME = InstanTrain
+APP_BUNDLE_ID = com.simonhapp.instantrain
+APP_GROUP_ID = group.com.simonhapp.instantrain
+APP_URL_SCHEME = instantrain
 
 // Apple team (not secret). Config/Local.xcconfig may override it.
-INSTANTRACK_DEVELOPMENT_TEAM = HA5SX636NC
+INSTANTRAIN_DEVELOPMENT_TEAM = HA5SX636NC
 
 // Supabase client configuration. Only the *publishable* key may be used in the app.
 // The publishable key is meant to be public (RLS protects the data) – so Xcode builds straight from git.
